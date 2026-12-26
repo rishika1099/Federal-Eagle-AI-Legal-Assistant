@@ -28,6 +28,11 @@ All results are structured, explainable, and designed to support human decision-
 
 ### High-level data flow
 
+![Federal Eagle architecture: Four agents run in order. Intake turns the story into facts and four to six search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Precedent search uses Tavily on trusted legal sites. The drafter writes the analysis. Plain code then looks up every citation and replaces each quote with the official text before the Streamlit app shows it.](docs/architecture.svg)
+
+<details>
+<summary>Same flow with file names, inputs and outputs</summary>
+
 ```
                               User scenario (free text)
                                          |
@@ -63,6 +68,8 @@ All results are structured, explainable, and designed to support human decision-
                                          v
         Streamlit tabs: Summary, Statutes, Elements, Precedents, Draft + export
 ```
+
+</details>
 
 ### Offline data preparation (run once before first use)
 

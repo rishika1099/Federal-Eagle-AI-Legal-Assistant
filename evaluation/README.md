@@ -27,7 +27,8 @@ All labels were written by AI models. Every held-out citation was checked to exi
 | Drafter | `citation_faithfulness` | The cited section came from the search step. |
 | Drafter | `excerpt_grounding_before_repair` | The model's own quote matches the official text, scored before the app swaps in the real wording. |
 | Drafter | schema, format | Required structure and plain-text draft rules. |
-| Drafter | LLM judge | A model checks whether "why relevant" claims follow from the facts and statute text. |
+| Drafter | LLM judge: `faithfulness` | "Why relevant" claims follow from the facts and statute text. |
+| Drafter | LLM judge: `specific`, `needless_doubt` | The claim ties a stated fact to a specific rule, and does not question something the facts already settle or a side issue. These stop `faithfulness` from being won with vague wording. |
 | Precedent | trusted source, opinion page | URL and title checks only. Holdings are not verified. |
 | Cost | tokens, dollars, seconds | Provider token counts on every call and measured stage times. No estimates. |
 

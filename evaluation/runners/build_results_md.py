@@ -175,6 +175,8 @@ def main() -> None:
     if "llm_judge" in held:
         j = held["llm_judge"]
         rows += [["LLM judge: \"why relevant\" claims supported by the facts and statute text", pct(j["faithfulness"])],
+                 ["LLM judge: explanation ties a stated fact to a specific rule", pct(j["specific"])],
+                 ["LLM judge: explanation raises a needless doubt (lower is better)", pct(j["needless_doubt"])],
                  ["LLM judge: draft addresses the question", pct(j["answer_relevance"])]]
     P += [table(["Check", "Result"], rows), "",
           "Quotes are scored as the model wrote them. The app then replaces every quote with the official text, so "
@@ -194,8 +196,7 @@ def main() -> None:
           f"{cost['llm_calls_per_case']:.1f} calls. Prices: ${price['prompt']:.2f} per million input tokens and "
           f"${price['completion']:.2f} per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists "
           f"double from January 1, 2027. Web search fees are not included. Cases ran {held['parallel_cases']} at a time, which can make "
-          "each one a little slower than running alone. The slowest cases made the same number of calls as the rest: the "
-          "model service was just slower to answer.", ""]
+          "each one a little slower than running alone. Time also depends on how fast the model service answers.", ""]
 
     P += ["## Limits of this evaluation", "",
           "- **The held-out scenarios and labels were written by an AI assistant (Claude), not a lawyer.** Each citation was "
@@ -203,6 +204,8 @@ def main() -> None:
           f"- {n} cases is still small. Use the ranges, not the single numbers.",
           "- The same author wrote each scenario and picked its statute, so these cases are probably easier than "
           "questions from real users.",
+          "- The drafter prompt was improved after an earlier run on these cases showed weak explanations. The changes were "
+          "designed and chosen on the development cases only.",
           "- Each case ran once. Results move a little between runs.",
           "- Scenarios are short and mostly involve one clear federal issue. Real situations are messier.",
           "- Nothing here measures whether the legal analysis is right.", "",

@@ -60,7 +60,6 @@ def mock_usc_top_statutes(case: Dict, k: int = 5, seed: int = 0) -> List[Dict]:
             "section_title": case["name"],
             "excerpt": f"Mock excerpt for {c} covering {case['name'].lower()}.",
             "content": f"Mock excerpt for {c} covering {case['name'].lower()}.",
-            "why_relevant_hint": "Matches user's described conduct.",
         })
     return out
 

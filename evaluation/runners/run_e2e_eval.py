@@ -82,10 +82,10 @@ def judge_runs(cases: List[Dict], runs: Dict[str, Dict], workers: int = 6) -> Di
         scored = list(pool.map(lambda i: evaluate_llm_judged([i]), items))
     good = [s for s in scored if s["n_judged"]]
     if not good:
-        return {"n_judged": 0, "judge_errors": len(scored), "faithfulness": None, "answer_relevance": None}
+        return {"n_judged": 0, "judge_errors": len(scored)}
     return {"n_judged": len(good), "judge_errors": len(scored) - len(good),
-            "faithfulness": sum(s["faithfulness"] for s in good) / len(good),
-            "answer_relevance": sum(s["answer_relevance"] for s in good) / len(good)}
+            **{m: sum(s[m] for s in good) / len(good)
+               for m in ("faithfulness", "answer_relevance", "specific", "needless_doubt")}}
 
 
 def score(cases: List[Dict], runs: Dict[str, Dict]) -> Dict[str, Any]:

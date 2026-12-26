@@ -48,6 +48,31 @@ def judge_faithfulness(claims: Sequence[str], contexts: Sequence[str]) -> Dict[s
 
 
 # ---------------------------------------------------------------------------
+# Explanation usefulness: stops faithfulness from being won with vague or reflexively hedged text
+# ---------------------------------------------------------------------------
+
+_USEFULNESS_SYSTEM = (
+    "Each EXPLANATION says why a statute may matter to the FACTS. For each one return two labels.\n"
+    "\"specific\": true only if it names a concrete fact from this matter AND says which rule or requirement "
+    "of the statute that fact goes to.\n"
+    "\"open_point\": some explanations name a point the facts leave open. Use \"none\" if it names no open point; "
+    "\"genuine\" if the point is an important requirement the FACTS really leave open; \"answered\" if the FACTS "
+    "already state or plainly show it; \"trivial\" if it is a side issue that does not decide whether the "
+    "statute covers this situation.\n"
+    "Return JSON: {\"judgments\": [{\"specific\": true|false, \"open_point\": \"none|genuine|answered|trivial\"}]} "
+    "in the same order."
+)
+
+
+def judge_usefulness(claims: Sequence[str], facts: str) -> Dict[str, float]:
+    """Share of explanations that are specific, and share that raise a needless doubt."""
+    parsed = _ask_json(_USEFULNESS_SYSTEM, f"FACTS: {facts}\n\nEXPLANATIONS:\n{json.dumps(list(claims))}")
+    judgments = parsed["judgments"]
+    return {"specific": mean(j["specific"] is True for j in judgments),
+            "needless_doubt": mean(j["open_point"] in ("answered", "trivial") for j in judgments)}
+
+
+# ---------------------------------------------------------------------------
 # Answer relevance
 # ---------------------------------------------------------------------------
 
@@ -76,19 +101,23 @@ def judge_answer_relevance(question: str, answer: str) -> Dict[str, float]:
 
 def evaluate_llm_judged(runs: List[Dict]) -> Dict[str, float]:
     """runs: [{case_id, question, answer, claims, contexts}]. Judge errors are reported, not scored."""
-    faith, rel, errors = [], [], 0
+    faith, rel, useful, errors = [], [], [], 0
     for r in runs:
         try:
             f = judge_faithfulness(r["claims"], r["contexts"])["faithfulness"]
             a = judge_answer_relevance(r["question"], r["answer"])["answer_relevance"]
+            u = judge_usefulness(r["claims"], r["question"])
         except Exception:
             errors += 1
             continue
         faith.append(f)
         rel.append(a)
+        useful.append(u)
     return {
         "n_judged": len(faith),
         "judge_errors": errors,
         "faithfulness": mean(faith) if faith else None,
         "answer_relevance": mean(rel) if rel else None,
+        "specific": mean(u["specific"] for u in useful) if useful else None,
+        "needless_doubt": mean(u["needless_doubt"] for u in useful) if useful else None,
     }

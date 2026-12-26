@@ -53,7 +53,8 @@ All results are structured, explainable, and designed to support human decision-
 |                 |                 c. LLM rerank, top 8                       |
 |                 v                                                            |
 |  3. Precedent Agent      <---->  Tavily search, trusted legal sites only     |
-|     Up to 3 federal opinions                                                 |
+|     Up to 3 federal opinions. The official text of each statute is then      |
+|     attached for the drafter (no LLM call)                                   |
 |                 |                                                            |
 |                 v                                                            |
 |  4. Legal Drafter Agent                                                      |

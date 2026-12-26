@@ -25,8 +25,7 @@ usc_section_task = Task(
 
         "Hard rules:\n"
         "- Use ONLY tool-returned metadata/text. Do not invent citations or wording.\n"
-        "- excerpt must be copied from the tool's excerpt or matching_passage and <= 600 chars.\n"
-        "- why_relevant_hint must be 1 sentence tied to the user facts (no advice).\n\n"
+        "- excerpt must be copied from the tool's excerpt or matching_passage and <= 600 chars.\n\n"
 
         "Output schema:\n"
         "{\n"
@@ -40,8 +39,7 @@ usc_section_task = Task(
         '      "chapter_title": "string",\n'
         '      "section_number": "string",\n'
         '      "section_title": "string",\n'
-        '      "excerpt": "string (<=600 chars)",\n'
-        '      "why_relevant_hint": "string (1 sentence)"\n'
+        '      "excerpt": "string (<=600 chars)"\n'
         "    }\n"
         "  ]\n"
         "}\n"
@@ -50,6 +48,6 @@ usc_section_task = Task(
         '{"query_used":["..."],'
         '"top_statutes":[{"citation":"...","title":"...","title_name":"...",'
         '"chapter":"...","chapter_title":"...","section_number":"...","section_title":"...",'
-        '"excerpt":"...","why_relevant_hint":"..."}]}'
+        '"excerpt":"..."}]}'
     ),
 )

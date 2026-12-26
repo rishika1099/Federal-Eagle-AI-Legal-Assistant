@@ -188,11 +188,11 @@ Results, charts and every individual case: **[evaluation/results](evaluation/res
 |---|---|
 | Search puts a right statute first | 92% (81% to 97%) |
 | Search puts a right statute in the top 5 | 100% (93% to 100%) |
-| Full pipeline lists a right statute first | 92% (81% to 97%) |
+| Full pipeline lists a right statute first | 94% (84% to 98%) |
 | Cited statutes that exist in the U.S. Code | 100% |
-| "Why relevant" explanations fully supported by the facts (LLM judge) | 56% |
-| LLM cost per case | $0.045 |
-| Time per case | 62s (median) |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 89% |
+| LLM cost per case | $0.047 |
+| Time per case | 56s (median) |
 <!-- /RESULTS -->
 
 The headline test set has 50 fact patterns that were never used for tuning. They were written by an AI assistant and have not been reviewed by a lawyer.

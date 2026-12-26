@@ -10,15 +10,15 @@ Model: `gemini-3.8-flash`. Run date: 2026-12-26. Search covers the full U.S. Cod
 |---|---|
 | Search: right statute ranked first | 92% (81% to 97%) |
 | Search: right statute in the top 5 | 100% (93% to 100%) |
-| Full pipeline: right statute listed first | 92% (81% to 97%) |
-| Full pipeline: right statute among those returned (up to 5) | 98% (90% to 100%) |
-| Case type correct (criminal, civil, administrative) | 96% |
+| Full pipeline: right statute listed first | 94% (84% to 98%) |
+| Full pipeline: right statute among those returned (up to 5) | 100% (93% to 100%) |
+| Case type correct (criminal, civil, administrative) | 98% |
 | Usable drafts | 50 of 50 |
 | Cited statutes that exist in the U.S. Code | 100% |
 | Cited statutes that came from the search step | 100% |
-| "Why relevant" explanations fully supported by the facts (LLM judge) | 56% |
-| LLM cost per case | $0.045 |
-| Time per case | 62s typical (median), 74s average, 237s slowest |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 89% |
+| LLM cost per case | $0.047 |
+| Time per case | 56s typical (median), 60s average, 105s slowest |
 
 ## Statute search
 
@@ -113,9 +113,11 @@ The domain and hooks scores compare words, so a correct answer phrased different
 | Output matches the required structure | 100% |
 | Statutes cited that the search step did not return | 0 |
 | Model's own quotes that match the official text, before repair | 100% |
-| Draft format rules followed | 97% |
-| LLM judge: "why relevant" claims supported by the facts and statute text | 56% |
-| LLM judge: draft addresses the question | 95% |
+| Draft format rules followed | 96% |
+| LLM judge: "why relevant" claims supported by the facts and statute text | 89% |
+| LLM judge: explanation ties a stated fact to a specific rule | 82% |
+| LLM judge: explanation raises a needless doubt (lower is better) | 2% |
+| LLM judge: draft addresses the question | 96% |
 
 Quotes are scored as the model wrote them. The app then replaces every quote with the official text, so users always see the real wording; that step is not counted as a score. A typical unsupported explanation says a statute applies although the facts leave one of its requirements open. The judge is the same model as the pipeline, which tends to be lenient.
 
@@ -124,8 +126,8 @@ Quotes are scored as the model wrote them. The app then replaces every quote wit
 | Check | Result |
 |---|---|
 | Cases with at least one precedent | 47 of 50 |
-| Links on trusted legal sites | 98% |
-| Links that look like court opinions | 71% |
+| Links on trusted legal sites | 97% |
+| Links that look like court opinions | 68% |
 
 Nobody has checked whether the holdings are described correctly. Search results also change over time.
 
@@ -135,13 +137,14 @@ Nobody has checked whether the holdings are described correctly. Search results 
 
 ![Cost](charts/stage_cost.png)
 
-Measured from the provider's token counts on every call: 32,190 input and 5,672 output tokens per case (thinking tokens included), over 8.7 calls. Prices: $0.75 per million input tokens and $3.75 per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists double from January 1, 2027. Web search fees are not included. Cases ran 4 at a time, which can make each one a little slower than running alone. The slowest cases made the same number of calls as the rest: the model service was just slower to answer.
+Measured from the provider's token counts on every call: 34,507 input and 5,700 output tokens per case (thinking tokens included), over 8.4 calls. Prices: $0.75 per million input tokens and $3.75 per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists double from January 1, 2027. Web search fees are not included. Cases ran 5 at a time, which can make each one a little slower than running alone. Time also depends on how fast the model service answers.
 
 ## Limits of this evaluation
 
 - **The held-out scenarios and labels were written by an AI assistant (Claude), not a lawyer.** Each citation was checked to exist, but the choice of main statute has not been reviewed by a person.
 - 50 cases is still small. Use the ranges, not the single numbers.
 - The same author wrote each scenario and picked its statute, so these cases are probably easier than questions from real users.
+- The drafter prompt was improved after an earlier run on these cases showed weak explanations. The changes were designed and chosen on the development cases only.
 - Each case ran once. Results move a little between runs.
 - Scenarios are short and mostly involve one clear federal issue. Real situations are messier.
 - Nothing here measures whether the legal analysis is right.

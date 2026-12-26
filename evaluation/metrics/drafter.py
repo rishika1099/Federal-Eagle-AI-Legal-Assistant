@@ -1,9 +1,9 @@
-"""Metrics for the final Drafter agent's JSON output, plus RAGAS-style groundedness."""
+"""Metrics for the final Drafter agent's JSON output."""
 from __future__ import annotations
 
 import re
 from statistics import mean
-from typing import Any, Dict, Iterable, List, Optional, Sequence
+from typing import Any, Dict, Iterable, List
 
 from .intake import parse_loose_json
 from .retrieval import normalize_citation
@@ -90,44 +90,24 @@ def citation_faithfulness(
     }
 
 
-def excerpt_substring_grounding(
-    drafter_statutes: Iterable[Dict],
-    upstream_top_statutes: Iterable[Dict],
-    min_overlap_ratio: float = 0.7,
-) -> Dict[str, float]:
-    """For each drafter excerpt, check whether a long substring (>= min_overlap_ratio of its length)
-    appears in the corresponding upstream excerpt/content. Catches paraphrase-as-quote.
+def excerpt_grounding(drafter_statutes: Iterable[Dict], official_text: Dict[str, str],
+                      min_overlap_ratio: float = 0.7) -> Dict[str, float]:
+    """Share of the drafter's OWN excerpts that really quote the U.S. Code.
 
-    Both sides are tokenised the same way (lowercased word tokens joined by single spaces) so
-    punctuation/whitespace differences don't break the substring check.
+    Must be given the draft as the model wrote it, before repair_drafter_excerpts() swaps in the
+    official text (after that step the score would be 1.0 by construction).
+    `official_text` maps normalized citation -> full section text from the parsed Code.
     """
-    upstream_by_cite = {
-        normalize_citation(s.get("citation", "")): _normalize_for_substring(
-            (s.get("excerpt") or s.get("content") or "")
-        )
-        for s in upstream_top_statutes or []
-    }
-    drafter_list = list(drafter_statutes or [])
-    if not drafter_list:
-        return {"excerpt_grounding": 0.0, "n_checked": 0}
-    grounded = 0
-    checked = 0
-    for s in drafter_list:
-        cite = normalize_citation(s.get("citation", ""))
-        excerpt = (s.get("excerpt") or "").strip()
-        if not cite or not excerpt:
-            continue
-        src = upstream_by_cite.get(cite, "")
-        if not src:
-            continue
-        checked += 1
-        ngrams = _ngrams(excerpt, n=8)
+    checked = grounded = 0
+    for s in drafter_statutes or []:
+        ngrams = _ngrams(s.get("excerpt") or "", n=8)
         if not ngrams:
             continue
-        hit = sum(1 for ng in ngrams if ng in src)
-        if hit / len(ngrams) >= min_overlap_ratio:
+        checked += 1
+        src = _normalize_for_substring(official_text.get(normalize_citation(s.get("citation", "")), ""))
+        if sum(ng in src for ng in ngrams) / len(ngrams) >= min_overlap_ratio:
             grounded += 1
-    return {"excerpt_grounding": (grounded / checked) if checked else 0.0, "n_checked": checked}
+    return {"excerpt_grounding": grounded / checked if checked else None, "n_checked": checked}
 
 
 def _normalize_for_substring(text: str) -> str:
@@ -196,84 +176,6 @@ def draft_quality(draft_document: Dict) -> Dict[str, Any]:
     }
 
 
-# ---------- RAGAS-style groundedness (token-overlap heuristic, no LLM) ----------
-
-def _sentences(text: str) -> List[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if s.strip()]
-
-
-def _token_set(text: str) -> set:
-    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
-
-
-def context_precision(
-    retrieved_contexts: Sequence[str],
-    relevant_contexts: Sequence[str],
-) -> float:
-    """Fraction of retrieved contexts that are relevant (ground truth)."""
-    if not retrieved_contexts:
-        return 0.0
-    rel = [_token_set(r) for r in relevant_contexts]
-    hits = 0
-    for c in retrieved_contexts:
-        tc = _token_set(c)
-        if not tc:
-            continue
-        if any((len(tc & r) / max(1, len(tc | r))) > 0.2 for r in rel):
-            hits += 1
-    return hits / len(retrieved_contexts)
-
-
-def context_recall(answer_facts: Sequence[str], retrieved_contexts: Sequence[str]) -> float:
-    """Fraction of answer facts that are supported by some retrieved context (token overlap).
-
-    Threshold is asymmetric: a short answer fact (e.g. 'wire fraud across state lines')
-    can be 'supported' if MOST of its tokens appear somewhere in the (much longer) context.
-    """
-    if not answer_facts:
-        return 0.0
-    src_tokens = set(re.findall(r"[a-z0-9]+", " ".join(retrieved_contexts).lower()))
-    supported = 0
-    for f in answer_facts:
-        ft = set(re.findall(r"[a-z0-9]+", (f or "").lower()))
-        if not ft:
-            continue
-        if (len(ft & src_tokens) / len(ft)) >= 0.6:  # 60% of fact tokens appear in context
-            supported += 1
-    return supported / len(answer_facts)
-
-
-def faithfulness(answer_claims: Sequence[str], retrieved_contexts: Sequence[str]) -> float:
-    """Fraction of claims in the answer that are entailed by retrieved context (token overlap proxy).
-
-    Same asymmetric strategy as context_recall: claim tokens should be a near-subset of context tokens.
-    """
-    if not answer_claims:
-        return 0.0
-    src_tokens = set(re.findall(r"[a-z0-9]+", " ".join(retrieved_contexts).lower()))
-    hits = 0
-    for c in answer_claims:
-        ct = set(re.findall(r"[a-z0-9]+", (c or "").lower()))
-        if not ct:
-            continue
-        if (len(ct & src_tokens) / len(ct)) >= 0.5:
-            hits += 1
-    return hits / len(answer_claims)
-
-
-def answer_relevance(question: str, answer: str) -> float:
-    """Token-overlap proxy for how on-topic the answer is given the question."""
-    return _bag_overlap(question, answer)
-
-
-def _bag_overlap(a: str, b: str) -> float:
-    ta = set(re.findall(r"[a-z0-9]+", (a or "").lower()))
-    tb = set(re.findall(r"[a-z0-9]+", (b or "").lower()))
-    if not ta or not tb:
-        return 0.0
-    return len(ta & tb) / max(len(ta), len(tb))
-
-
 # ---------- elements-analysis structure checks ----------
 
 ELEM_STATUS_ENUM = {"met", "unknown", "not_met"}
@@ -311,69 +213,51 @@ def elements_analysis_structure(elements_analysis: List[Dict], allowed_citations
 
 # ---------- aggregate ----------
 
-def evaluate_drafter_run(runs: List[Dict]) -> Dict[str, float]:
-    """runs: list of {case_id, drafter_output (str|dict), upstream_top_statutes, intake_question}"""
-    schema_scores, faith_scores, hall_counts, excerpt_scores = [], [], [], []
-    draft_quality_scores = []
-    el_valid_shares, el_status_shares, el_grounded_shares = [], [], []
-    ragas_faith, ragas_ans_rel, ragas_ctx_p, ragas_ctx_r = [], [], [], []
+def evaluate_drafter_run(runs: List[Dict]) -> Dict[str, Any]:
+    """runs: [{case_id, drafter_output (before repair), upstream_top_statutes, official_text}]
 
+    Cases with unusable output count in `failed_cases` and lower `schema_score`; the
+    faithfulness-type metrics are averaged over usable drafts only, so one broken draft
+    cannot be misread as a hallucination.
+    """
+    schema, faith, exists, excerpts, quality, el_valid, el_grounded = ([] for _ in range(7))
+    hallucinated, failed = 0, []
     for r in runs:
-        out = r["drafter_output"]
-        if isinstance(out, str):
-            ok, parsed = parse_loose_json(out)
-            if not ok or not isinstance(parsed, dict):
-                schema_scores.append(0.0)
-                continue
-            out = parsed
-        s = drafter_schema_validity(out)
-        schema_scores.append(s["score"])
-
-        f = citation_faithfulness(out.get("statutes", []), r.get("upstream_top_statutes", []))
-        faith_scores.append(f["faithfulness"])
-        hall_counts.append(f["n_hallucinated"])
-        e = excerpt_substring_grounding(out.get("statutes", []), r.get("upstream_top_statutes", []))
-        excerpt_scores.append(e["excerpt_grounding"])
-
-        draft_quality_scores.append(draft_quality(out.get("draft_document", {}))["score"])
-
-        ea = elements_analysis_structure(
-            out.get("elements_analysis", []),
-            [s.get("citation", "") for s in out.get("statutes", [])],
-        )
-        el_valid_shares.append(ea["valid_share"])
-        el_status_shares.append(ea["status_enum_share"])
-        el_grounded_shares.append(ea["citation_grounded_share"])
-
-        # RAGAS-style proxies
-        ctxs = [s.get("excerpt") or s.get("content") or "" for s in r.get("upstream_top_statutes", [])]
-        gt_ctxs = [s.get("excerpt") or "" for s in r.get("relevant_upstream", [])] or ctxs
-        claims = [
-            (out.get("summary") or {}).get("primary_issue", ""),
-            *((out.get("summary") or {}).get("federal_hook", []) or []),
-            *[st.get("why_relevant", "") for st in out.get("statutes", [])],
-        ]
-        ragas_faith.append(faithfulness([c for c in claims if c], ctxs))
-        ragas_ans_rel.append(answer_relevance(r.get("intake_question", ""), (out.get("summary") or {}).get("primary_issue", "")))
-        ragas_ctx_p.append(context_precision(ctxs, gt_ctxs))
-        ragas_ctx_r.append(context_recall([c for c in claims if c], ctxs))
+        ok, out = parse_loose_json(r["drafter_output"])
+        if not ok or not isinstance(out, dict) or not out.get("statutes"):
+            schema.append(drafter_schema_validity(out)["score"] if ok else 0.0)
+            failed.append(r["case_id"])
+            continue
+        statutes = [s for s in out["statutes"] if isinstance(s, dict)]
+        schema.append(drafter_schema_validity(out)["score"])
+        f = citation_faithfulness(statutes, r.get("upstream_top_statutes", []))
+        faith.append(f["faithfulness"])
+        hallucinated += f["n_hallucinated"]
+        official = r.get("official_text") or {}
+        if official:
+            cites = [normalize_citation(s.get("citation", "")) for s in statutes]
+            exists.append(mean(1.0 if c in official else 0.0 for c in cites))
+            e = excerpt_grounding(statutes, official)["excerpt_grounding"]
+            if e is not None:
+                excerpts.append(e)
+        quality.append(draft_quality(out.get("draft_document", {}))["score"])
+        ea = elements_analysis_structure(out.get("elements_analysis", []), [s.get("citation", "") for s in statutes])
+        el_valid.append(ea["valid_share"])
+        el_grounded.append(ea["citation_grounded_share"])
 
     return {
         "n_cases": len(runs),
-        "schema_score": _safe_mean(schema_scores),
-        "citation_faithfulness": _safe_mean(faith_scores),
-        "hallucinated_citations_per_case": _safe_mean(hall_counts),
-        "excerpt_grounding": _safe_mean(excerpt_scores),
-        "draft_quality_score": _safe_mean(draft_quality_scores),
-        "elements_block_validity": _safe_mean(el_valid_shares),
-        "elements_status_enum_share": _safe_mean(el_status_shares),
-        "elements_citation_grounded": _safe_mean(el_grounded_shares),
-        "ragas_faithfulness": _safe_mean(ragas_faith),
-        "ragas_answer_relevance": _safe_mean(ragas_ans_rel),
-        "ragas_context_precision": _safe_mean(ragas_ctx_p),
-        "ragas_context_recall": _safe_mean(ragas_ctx_r),
+        "failed_cases": failed,
+        "schema_score": _safe_mean(schema),
+        "citation_faithfulness": _safe_mean(faith),
+        "hallucinated_citations_total": hallucinated,
+        "citation_exists_in_code": _safe_mean(exists),
+        "excerpt_grounding_before_repair": _safe_mean(excerpts),
+        "draft_quality_score": _safe_mean(quality),
+        "elements_block_validity": _safe_mean(el_valid),
+        "elements_citation_grounded": _safe_mean(el_grounded),
     }
 
 
-def _safe_mean(xs: List[float]) -> float:
-    return mean(xs) if xs else 0.0
+def _safe_mean(xs: List[float]):
+    return mean(xs) if xs else None

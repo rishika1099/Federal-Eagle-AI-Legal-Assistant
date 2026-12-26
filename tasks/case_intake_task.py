@@ -1,9 +1,30 @@
 # tasks/case_intake_task.py
+from typing import List, Literal
+
 from crewai import Task
+from pydantic import BaseModel
+
 from agents.case_intake_agent import case_intake_agent
+
+
+class IntakeOutput(BaseModel):
+    """Enforced by the model API, so a dropped quote or key cannot break the pipeline."""
+    case_type: Literal["criminal", "civil", "administrative", "unclear"]
+    legal_domain: str
+    primary_issue: str
+    summary: str
+    key_facts: List[str]
+    relevant_entities: List[str]
+    locations: List[str]
+    dates: List[str]
+    federal_hooks: List[str]
+    missing_info_questions: List[str]
+    search_queries: List[str]
+
 
 case_intake_task = Task(
     agent=case_intake_agent,
+    output_pydantic=IntakeOutput,
     description=(
         "Output VALID JSON ONLY (no markdown, no code fences, no extra text).\n"
         "Return exactly the keys listed below. Do not add any other keys.\n\n"
@@ -13,54 +34,46 @@ case_intake_task = Task(
         "Do NOT give legal advice. Do NOT draft documents. Do NOT cite cases.\n\n"
         "Field rules:\n"
         "- case_type MUST be one of: criminal, civil, administrative, unclear\n"
-        "- legal_domain: 1–3 words. Pick the SPECIFIC domain — do not default to 'Fraud' when a more\n"
-        "  precise label applies. Suggested labels (use the best fit; not exhaustive):\n"
-        "    'Cybercrime', 'Espionage', 'Fraud', 'Securities Fraud', 'Wire Fraud',\n"
-        "    'Identity Theft', 'Drug Trafficking', 'Controlled Substances',\n"
-        "    'Money Laundering', 'Financial Crime', 'Tax', 'Bank Robbery', 'Violent Crime',\n"
-        "    'Kidnapping', 'Immigration', 'Employment', 'Environment'.\n"
-        "  Examples of WRONG defaults: a kidnapping case is NOT 'Fraud'; a money-laundering case is\n"
-        "  NOT 'Fraud'; a drug case is NOT 'Cybercrime'.\n"
+        "- legal_domain: 1 to 3 words naming the specific area of law. Use the most precise label that fits.\n"
         "- primary_issue: one short sentence (<= 18 words)\n"
-        "- summary: 2–4 plain-English sentences, neutral tone\n"
-        "- key_facts: 5–10 short fact strings (no speculation, no advice)\n"
+        "- summary: 2 to 4 plain-English sentences, neutral tone\n"
+        "- key_facts: 5 to 10 short fact strings (no speculation, no advice)\n"
         "- relevant_entities: people/orgs/systems involved (strings). Use generic labels if unknown (e.g., 'Employer', 'Bank')\n"
         "- locations: list of places mentioned; if none, use ['unknown']\n"
         "- dates: list of dates/timeframes mentioned; if none, use ['unknown']\n"
-        "- federal_hooks: 1–6 short strings explaining why federal law *might* apply.\n"
-        "  Each hook MUST be a FACT-SPECIFIC phrase drawn from the user's scenario — not a generic category.\n"
-        "  GOOD (specific):  'classified national defense documents transmitted to foreign contact',\n"
-        "                    'federally insured bank robbed with firearms',\n"
-        "                    'SSN used to open accounts across multiple states',\n"
-        "                    '50 kg cocaine moved Texas->New York via interstate highway',\n"
-        "                    'failure to report $800,000 income to IRS over 5 years',\n"
-        "                    'ransom email sent across state lines'.\n"
-        "  BAD (forbidden generic boilerplate — do NOT emit these exact strings):\n"
+        "- federal_hooks: 1 to 6 short strings explaining why federal law *might* apply.\n"
+        "  Each hook MUST be a FACT-SPECIFIC phrase drawn from the user's scenario, not a generic category.\n"
+        "  A good hook names the actor or object, what happened, and the federal connection.\n"
+        "  BAD (forbidden generic boilerplate, do NOT emit these exact strings):\n"
         "                    'cross-state conduct', 'federal agency involved', 'interstate communications',\n"
         "                    'wire transfers', 'federally insured bank' (alone), 'SSN/identity documents' (alone).\n"
         "  If the only available hook is generic, prefer to leave the list shorter.\n"
-        "- missing_info_questions: 0–8 questions ONLY if needed to improve accuracy\n\n"
-        "- search_queries: 4–6 short queries (<= 8 words each) that will work for USC search.\n"
+        "- missing_info_questions: 0 to 8 questions ONLY if needed to improve accuracy\n\n"
+        "- search_queries: 4 to 6 short queries (<= 8 words each) that will work for USC search.\n"
         "  Requirements for search_queries:\n"
-        "  (1) Include 1–2 statute-anchor queries ONLY when the matching statute is well-known.\n"
-        "      CRITICAL — title number must be correct. Common federal title -> domain mapping:\n"
-        "        Title 18: criminal procedure (fraud, theft, robbery, kidnapping, computer crime, ID theft, RICO)\n"
-        "        Title 21: drug enforcement / controlled substances (e.g., 21 U.S.C. § 841, § 846, § 952)\n"
-        "        Title 26: Internal Revenue Code / tax (e.g., 26 U.S.C. § 7201, § 7206, § 7202)\n"
-        "        Title 31: money & finance / BSA / structuring (e.g., 31 U.S.C. § 5324, § 5313)\n"
-        "        Title 15: securities / commerce; Title 8: immigration; Title 42: civil rights/health\n"
-        "      Do NOT default to title 18 for drug or tax cases. If unsure of the title number, OMIT the statute-anchor query.\n"
-        "  (2) Include at least 1 plain-English crime/claim label that matches statute titles:\n"
-        "      e.g. 'wire fraud', 'identity theft', 'computer fraud', 'money laundering', 'tax evasion'.\n"
-        "  (3) Include at least 1 context phrase tied to the facts:\n"
-        "      e.g. 'employee database unauthorized access', 'email scheme to defraud'.\n"
+        "  (1) Include 1 to 2 statute-anchor queries ONLY when the matching statute is well-known.\n"
+        "      The title number must be correct. U.S. Code titles: 1 General Provisions, 2 Congress,\n"
+        "      3 President, 4 Flag, 5 Government Organization and Employees, 6 Domestic Security, 7 Agriculture,\n"
+        "      8 Aliens and Nationality, 9 Arbitration, 10 Armed Forces, 11 Bankruptcy, 12 Banks and Banking,\n"
+        "      13 Census, 14 Coast Guard, 15 Commerce and Trade, 16 Conservation, 17 Copyrights, 18 Crimes,\n"
+        "      19 Customs Duties, 20 Education, 21 Food and Drugs, 22 Foreign Relations, 23 Highways,\n"
+        "      24 Hospitals, 25 Indians, 26 Internal Revenue Code, 27 Intoxicating Liquors, 28 Judiciary,\n"
+        "      29 Labor, 30 Mining, 31 Money and Finance, 32 National Guard, 33 Navigable Waters,\n"
+        "      34 Crime Control, 35 Patents, 36 Patriotic Societies, 37 Uniformed Services Pay,\n"
+        "      38 Veterans' Benefits, 39 Postal Service, 40 Public Buildings, 41 Public Contracts,\n"
+        "      42 Public Health and Welfare, 43 Public Lands, 44 Public Printing, 45 Railroads, 46 Shipping,\n"
+        "      47 Telecommunications, 48 Territories, 49 Transportation, 50 War and National Defense,\n"
+        "      51 Space Programs, 52 Voting and Elections, 54 National Park Service.\n"
+        "      If unsure of the title number, OMIT the statute-anchor query.\n"
+        "  (2) Include at least 1 plain-English crime/claim label in the words a statute title would use.\n"
+        "  (3) Include at least 1 context phrase tied to the facts.\n"
         "  Keep queries concrete; avoid vague single words like 'fraud' alone.\n\n"
         "Return JSON with exactly these keys (same order is preferred):\n"
         "case_type, legal_domain, primary_issue, summary, key_facts, relevant_entities, locations, dates,\n"
         "federal_hooks, missing_info_questions, search_queries"
     ),
     expected_output=(
-        '{"case_type":"unclear","legal_domain":"Fraud","primary_issue":"string","summary":"string",'
+        '{"case_type":"unclear","legal_domain":"string","primary_issue":"string","summary":"string",'
         '"key_facts":["..."],"relevant_entities":["..."],"locations":["unknown"],"dates":["unknown"],'
         '"federal_hooks":["..."],"missing_info_questions":["..."],"search_queries":["..."]}'
     ),

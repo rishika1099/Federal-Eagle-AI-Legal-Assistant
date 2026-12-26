@@ -29,6 +29,10 @@ def parse_loose_json(raw: str) -> Tuple[bool, Any]:
     s = raw.strip()
     s = re.sub(r"^```(?:json)?\s*", "", s, flags=re.IGNORECASE).strip()
     s = re.sub(r"\s*```$", "", s).strip()
+    try:
+        return True, json.loads(s)  # never "repair" valid JSON: statute text has curly quotes
+    except ValueError:
+        pass
     s = s.replace("“", '"').replace("”", '"').replace("’", "'")
     s = re.sub(r",(\s*[}\]])", r"\1", s)
     try:
@@ -187,13 +191,14 @@ def evaluate_intake_run(runs: List[Dict]) -> Dict[str, float]:
         schema_scores.append(s["score"])
         case_type_acc.append(1.0 if classification_correct(parsed.get("case_type", ""), r["expected"]["expected_case_type"]) else 0.0)
         domain_acc.append(1.0 if domain_match(parsed.get("legal_domain", ""), r["expected"]["expected_legal_domain"]) else 0.0)
-        f1 = hooks_f1(parsed.get("federal_hooks", []), r["expected"]["expected_federal_hooks"])
-        hooks_f1_scores.append(f1["f1"])
-        hooks_p.append(f1["precision"])
-        hooks_r.append(f1["recall"])
-        kw_cov.append(
-            search_query_keyword_coverage(parsed.get("search_queries", []), r["expected"]["expected_search_query_keywords"])
-        )
+        if r["expected"].get("expected_federal_hooks"):
+            f1 = hooks_f1(parsed.get("federal_hooks", []), r["expected"]["expected_federal_hooks"])
+            hooks_f1_scores.append(f1["f1"])
+            hooks_p.append(f1["precision"])
+            hooks_r.append(f1["recall"])
+        if r["expected"].get("expected_search_query_keywords"):
+            kw_cov.append(search_query_keyword_coverage(
+                parsed.get("search_queries", []), r["expected"]["expected_search_query_keywords"]))
 
     return {
         "n_cases": len(runs),
@@ -201,8 +206,8 @@ def evaluate_intake_run(runs: List[Dict]) -> Dict[str, float]:
         "schema_score": mean(schema_scores) if schema_scores else 0.0,
         "case_type_accuracy": mean(case_type_acc) if case_type_acc else 0.0,
         "legal_domain_accuracy": mean(domain_acc) if domain_acc else 0.0,
-        "federal_hooks_f1": mean(hooks_f1_scores) if hooks_f1_scores else 0.0,
-        "federal_hooks_precision": mean(hooks_p) if hooks_p else 0.0,
-        "federal_hooks_recall": mean(hooks_r) if hooks_r else 0.0,
-        "search_query_keyword_coverage": mean(kw_cov) if kw_cov else 0.0,
+        "federal_hooks_f1": mean(hooks_f1_scores) if hooks_f1_scores else None,
+        "federal_hooks_precision": mean(hooks_p) if hooks_p else None,
+        "federal_hooks_recall": mean(hooks_r) if hooks_r else None,
+        "search_query_keyword_coverage": mean(kw_cov) if kw_cov else None,
     }

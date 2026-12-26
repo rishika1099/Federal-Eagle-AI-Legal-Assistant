@@ -1,6 +1,2 @@
-# Extra deps for the eval harness (on top of repo's requirements.txt)
-tiktoken>=0.7.0          # accurate token counts; otherwise we fall back to char/4 heuristic
-
-# Optional, only needed if you use the synthetic generator or LegalBench adapter
-# openai>=1.40.0
-# datasets>=2.18.0
+# Extra dependency for the evaluation charts (on top of the repo's requirements.txt)
+matplotlib>=3.8

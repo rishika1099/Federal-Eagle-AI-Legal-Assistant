@@ -1,98 +1,1046 @@
 {
+ "heldout": {
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-26",
+  "dataset": "heldout",
+  "parallel_cases": 4,
+  "n_cases": 50,
   "retrieval": {
-    "precision@1": 1.0,
-    "recall@1": 0.24583333333333335,
-    "hit_rate@1": 1.0,
-    "ndcg@1": 1.0,
-    "precision@3": 0.75,
-    "recall@3": 0.5583333333333333,
-    "hit_rate@3": 1.0,
-    "ndcg@3": 0.810536201000832,
-    "precision@5": 0.45,
-    "recall@5": 0.5583333333333333,
-    "hit_rate@5": 1.0,
-    "ndcg@5": 0.7006544369755159,
-    "precision@10": 0.225,
-    "recall@10": 0.5583333333333333,
-    "hit_rate@10": 1.0,
-    "ndcg@10": 0.7006544369755159,
-    "mrr": 1.0,
-    "map": 0.5361111111111111,
-    "distractor_rate": 0.0,
-    "n_cases": 8
+   "primary_hit@1": 0.92,
+   "primary_hit@3": 0.98,
+   "primary_hit@5": 0.98,
+   "precision@1": 0.98,
+   "recall@1": 0.29633333333333334,
+   "hit_rate@1": 0.98,
+   "ndcg@1": 0.96,
+   "precision@3": 0.7733333333333333,
+   "recall@3": 0.6836666666666666,
+   "hit_rate@3": 1.0,
+   "ndcg@3": 0.8634309742012559,
+   "precision@5": 0.52,
+   "recall@5": 0.7566666666666667,
+   "hit_rate@5": 1.0,
+   "ndcg@5": 0.832331227283877,
+   "primary_hit@1_ci95": [
+    0.8116149745493629,
+    0.9684509967442093
+   ],
+   "primary_hit@3_ci95": [
+    0.8950431352816304,
+    0.9964608319110235
+   ],
+   "primary_hit@5_ci95": [
+    0.8950431352816304,
+    0.9964608319110235
+   ],
+   "primary_mrr": 0.95,
+   "mrr": 0.99,
+   "map": 0.7271388888888889,
+   "n_cases": 50
   },
   "intake": {
-    "n_cases": 8,
-    "json_validity": 1.0,
-    "schema_score": 1.0,
-    "case_type_accuracy": 0.875,
-    "legal_domain_accuracy": 1.0,
-    "federal_hooks_f1": 0.4363095238095238,
-    "federal_hooks_precision": 0.5416666666666666,
-    "federal_hooks_recall": 0.38541666666666663,
-    "search_query_keyword_coverage": 0.6
+   "n_cases": 50,
+   "json_validity": 1.0,
+   "schema_score": 1.0,
+   "case_type_accuracy": 0.96,
+   "legal_domain_accuracy": 0.82,
+   "federal_hooks_f1": null,
+   "federal_hooks_precision": null,
+   "federal_hooks_recall": null,
+   "search_query_keyword_coverage": null
   },
   "drafter": {
-    "n_cases": 8,
-    "schema_score": 1.0,
-    "citation_faithfulness": 1.0,
-    "hallucinated_citations_per_case": 0,
-    "excerpt_grounding": 1.0,
-    "draft_quality_score": 1.0,
-    "elements_block_validity": 1.0,
-    "elements_status_enum_share": 1.0,
-    "elements_citation_grounded": 1.0,
-    "ragas_faithfulness": 0.21666666666666667,
-    "ragas_answer_relevance": 0.14966310890105144,
-    "ragas_context_precision": 0.9583333333333334,
-    "ragas_context_recall": 0.0744047619047619
+   "n_cases": 50,
+   "failed_cases": [],
+   "schema_score": 1.0,
+   "citation_faithfulness": 1.0,
+   "hallucinated_citations_total": 0,
+   "citation_exists_in_code": 1.0,
+   "excerpt_grounding_before_repair": 1.0,
+   "draft_quality_score": 0.9716666666666667,
+   "elements_block_validity": 1.0,
+   "elements_citation_grounded": 1.0
   },
   "precedent": {
-    "n_cases": 8,
-    "cases_with_precedents": 8,
-    "schema_validity": 1.0,
-    "dedup_correct_share": 1.0,
-    "no_guessing_compliance": 1.0,
-    "trusted_source_precision": 1.0,
-    "opinion_page_precision": 0.8333333333333334,
-    "court_tier_share": {
-      "scotus": 0.7727272727272727,
-      "circuit": 0.0,
-      "district": 0.13636363636363635,
-      "unknown": 0.09090909090909091
-    }
+   "n_cases": 50,
+   "cases_with_precedents": 47,
+   "schema_validity": 1.0,
+   "dedup_correct_share": 1.0,
+   "no_guessing_compliance": 0.7966666666666666,
+   "trusted_source_precision": 0.975177304964539,
+   "opinion_page_precision": 0.7092198581560284,
+   "court_tier_share": {
+    "scotus": 0.15503875968992248,
+    "circuit": 0.0,
+    "district": 0.09302325581395349,
+    "unknown": 0.751937984496124
+   }
   },
   "cost_latency": {
-    "n_cases": 8,
-    "duration_s": {
-      "mean": 72.22125924500017,
-      "median": 63.658046063000256,
-      "max": 119.59894600000007
-    },
-    "cost_usd": {
-      "mean": 0.0019853437499999997,
-      "median": 0.00198075,
-      "total": 0.015882749999999998
-    },
-    "tokens": {
-      "prompt_mean": 2647.125,
-      "completion_mean": 2647.125,
-      "total_prompt": 21177,
-      "total_completion": 21177
-    },
-    "per_stage_duration_s_mean": {
-      "case_intake": 18.055314811250042,
-      "usc_retrieval": 18.055314811250042,
-      "precedent_search": 18.055314811250042,
-      "drafter": 18.055314811250042
-    },
-    "per_stage_cost_usd_mean": {
-      "case_intake": 0.00017934374999999998,
-      "usc_retrieval": 0.0004025625,
-      "precedent_search": 0.00022143749999999998,
-      "drafter": 0.0011819999999999999
-    }
+   "n_cases": 50,
+   "duration_s": {
+    "mean": 74.17400749579996,
+    "median": 61.608137770499525,
+    "max": 236.57964029199866
+   },
+   "cost_usd": {
+    "mean": 0.04541079,
+    "max": 0.0600555,
+    "total": 2.2705395
+   },
+   "tokens_per_case": {
+    "prompt": 32189.62,
+    "completion": 5671.62
+   },
+   "llm_calls_per_case": 8.7,
+   "per_stage_duration_s_mean": {
+    "case_intake": 8.743959755897523,
+    "usc_retrieval": 18.61392734050751,
+    "precedent_search": 21.321264910697938,
+    "drafter": 25.471685156822204
+   },
+   "per_stage_cost_usd_mean": {
+    "case_intake": 0.0033857849999999997,
+    "usc_retrieval": 0.007700460000000003,
+    "usc_rerank": 0.003837809999999999,
+    "precedent_search": 0.013326165,
+    "drafter": 0.017160569999999997
+   }
   },
-  "n_cases": 8,
-  "mock": false
+  "per_case": [
+   {
+    "case_id": "newborn_leave",
+    "expected_statutes": {
+     "primary": [
+      "29 U.S.C. § 2615"
+     ],
+     "secondary": [
+      "29 U.S.C. § 2612",
+      "29 U.S.C. § 2614",
+      "29 U.S.C. § 2617"
+     ]
+    },
+    "retrieved": [
+     "29 U.S.C. § 2614",
+     "29 U.S.C. § 2615",
+     "29 U.S.C. § 2612",
+     "29 U.S.C. § 2617"
+    ]
+   },
+   {
+    "case_id": "unpaid_extra_hours",
+    "expected_statutes": {
+     "primary": [
+      "29 U.S.C. § 207"
+     ],
+     "secondary": [
+      "29 U.S.C. § 203",
+      "29 U.S.C. § 206",
+      "29 U.S.C. § 211",
+      "29 U.S.C. § 216"
+     ]
+    },
+    "retrieved": [
+     "29 U.S.C. § 207",
+     "29 U.S.C. § 216",
+     "29 U.S.C. § 213",
+     "29 U.S.C. § 254"
+    ]
+   },
+   {
+    "case_id": "wheelchair_job",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 12112"
+     ],
+     "secondary": [
+      "42 U.S.C. § 12111",
+      "42 U.S.C. § 12117",
+      "42 U.S.C. § 12203"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 12112",
+     "42 U.S.C. § 12111",
+     "42 U.S.C. § 12113",
+     "42 U.S.C. § 12117"
+    ]
+   },
+   {
+    "case_id": "passed_over_religion",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 2000e-2"
+     ],
+     "secondary": [
+      "42 U.S.C. § 2000e-3",
+      "42 U.S.C. § 2000e-5"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 2000e-2",
+     "42 U.S.C. § 2000e-3",
+     "42 U.S.C. § 2000e",
+     "42 U.S.C. § 2000e-5"
+    ]
+   },
+   {
+    "case_id": "older_worker_layoff",
+    "expected_statutes": {
+     "primary": [
+      "29 U.S.C. § 623"
+     ],
+     "secondary": [
+      "29 U.S.C. § 626",
+      "29 U.S.C. § 631"
+     ]
+    },
+    "retrieved": [
+     "29 U.S.C. § 623",
+     "29 U.S.C. § 626",
+     "29 U.S.C. § 631",
+     "29 U.S.C. § 630"
+    ]
+   },
+   {
+    "case_id": "landlord_children",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 3604"
+     ],
+     "secondary": [
+      "42 U.S.C. § 3602",
+      "42 U.S.C. § 3613",
+      "42 U.S.C. § 3617"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 3604",
+     "42 U.S.C. § 3602",
+     "42 U.S.C. § 3613",
+     "42 U.S.C. § 3607"
+    ]
+   },
+   {
+    "case_id": "police_beating",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 1983"
+     ],
+     "secondary": [
+      "42 U.S.C. § 1988",
+      "18 U.S.C. § 242"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 1983",
+     "18 U.S.C. § 242",
+     "28 U.S.C. § 1343",
+     "42 U.S.C. § 1988"
+    ]
+   },
+   {
+    "case_id": "clinic_referral_payments",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 1320a-7b"
+     ],
+     "secondary": [
+      "42 U.S.C. § 1320a-7a",
+      "42 U.S.C. § 1320a-7",
+      "31 U.S.C. § 3729",
+      "18 U.S.C. § 1347"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 1320a-7b",
+     "18 U.S.C. § 220",
+     "18 U.S.C. § 1347",
+     "42 U.S.C. § 1320a-7a"
+    ]
+   },
+   {
+    "case_id": "midnight_collector",
+    "expected_statutes": {
+     "primary": [
+      "15 U.S.C. § 1692d",
+      "15 U.S.C. § 1692c"
+     ],
+     "secondary": [
+      "15 U.S.C. § 1692e",
+      "15 U.S.C. § 1692k",
+      "15 U.S.C. § 1692g"
+     ]
+    },
+    "retrieved": [
+     "15 U.S.C. § 1692c",
+     "15 U.S.C. § 1692d",
+     "15 U.S.C. § 1692k",
+     "15 U.S.C. § 1692a"
+    ]
+   },
+   {
+    "case_id": "credit_file_mistake",
+    "expected_statutes": {
+     "primary": [
+      "15 U.S.C. § 1681i"
+     ],
+     "secondary": [
+      "15 U.S.C. § 1681e",
+      "15 U.S.C. § 1681s-2",
+      "15 U.S.C. § 1681n",
+      "15 U.S.C. § 1681o"
+     ]
+    },
+    "retrieved": [
+     "15 U.S.C. § 1681i",
+     "15 U.S.C. § 1681e",
+     "15 U.S.C. § 1681s-2"
+    ]
+   },
+   {
+    "case_id": "prerecorded_calls",
+    "expected_statutes": {
+     "primary": [
+      "47 U.S.C. § 227"
+     ],
+     "secondary": [
+      "15 U.S.C. § 6102"
+     ]
+    },
+    "retrieved": [
+     "47 U.S.C. § 227",
+     "15 U.S.C. § 6102",
+     "15 U.S.C. § 6104",
+     "15 U.S.C. § 6151"
+    ]
+   },
+   {
+    "case_id": "photo_on_billboard",
+    "expected_statutes": {
+     "primary": [
+      "17 U.S.C. § 501"
+     ],
+     "secondary": [
+      "17 U.S.C. § 106",
+      "17 U.S.C. § 504",
+      "17 U.S.C. § 502",
+      "17 U.S.C. § 107"
+     ]
+    },
+    "retrieved": [
+     "17 U.S.C. § 501",
+     "17 U.S.C. § 1202",
+     "17 U.S.C. § 504",
+     "17 U.S.C. § 411"
+    ]
+   },
+   {
+    "case_id": "game_lock_bypass",
+    "expected_statutes": {
+     "primary": [
+      "17 U.S.C. § 1201"
+     ],
+     "secondary": [
+      "17 U.S.C. § 1204",
+      "17 U.S.C. § 1203"
+     ]
+    },
+    "retrieved": [
+     "17 U.S.C. § 1201",
+     "17 U.S.C. § 1204",
+     "17 U.S.C. § 1203",
+     "18 U.S.C. § 2319"
+    ]
+   },
+   {
+    "case_id": "copied_invention",
+    "expected_statutes": {
+     "primary": [
+      "35 U.S.C. § 271"
+     ],
+     "secondary": [
+      "35 U.S.C. § 281",
+      "35 U.S.C. § 284",
+      "35 U.S.C. § 283"
+     ]
+    },
+    "retrieved": [
+     "35 U.S.C. § 271",
+     "35 U.S.C. § 281",
+     "35 U.S.C. § 284",
+     "35 U.S.C. § 283",
+     "35 U.S.C. § 285"
+    ]
+   },
+   {
+    "case_id": "knockoff_handbags",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 2320"
+     ],
+     "secondary": [
+      "15 U.S.C. § 1114",
+      "15 U.S.C. § 1125",
+      "15 U.S.C. § 1116"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 2320",
+     "18 U.S.C. § 1343",
+     "19 U.S.C. § 1526",
+     "15 U.S.C. § 1124"
+    ]
+   },
+   {
+    "case_id": "eagle_feathers",
+    "expected_statutes": {
+     "primary": [
+      "16 U.S.C. § 668"
+     ],
+     "secondary": [
+      "16 U.S.C. § 703",
+      "16 U.S.C. § 707",
+      "16 U.S.C. § 3372"
+     ]
+    },
+    "retrieved": [
+     "16 U.S.C. § 668",
+     "16 U.S.C. § 703",
+     "16 U.S.C. § 707",
+     "16 U.S.C. § 3372"
+    ]
+   },
+   {
+    "case_id": "grizzly_shooting",
+    "expected_statutes": {
+     "primary": [
+      "16 U.S.C. § 1538"
+     ],
+     "secondary": [
+      "16 U.S.C. § 1540",
+      "16 U.S.C. § 1533"
+     ]
+    },
+    "retrieved": [
+     "16 U.S.C. § 1538",
+     "16 U.S.C. § 1540",
+     "16 U.S.C. § 1532",
+     "16 U.S.C. § 1539",
+     "16 U.S.C. § 1533"
+    ]
+   },
+   {
+    "case_id": "ship_oil_bypass",
+    "expected_statutes": {
+     "primary": [
+      "33 U.S.C. § 1908"
+     ],
+     "secondary": [
+      "33 U.S.C. § 1321",
+      "18 U.S.C. § 1519",
+      "33 U.S.C. § 1907"
+     ]
+    },
+    "retrieved": [
+     "33 U.S.C. § 1908",
+     "18 U.S.C. § 1001",
+     "33 U.S.C. § 1907",
+     "33 U.S.C. § 1321",
+     "33 U.S.C. § 1902"
+    ]
+   },
+   {
+    "case_id": "river_discharge",
+    "expected_statutes": {
+     "primary": [
+      "33 U.S.C. § 1311",
+      "33 U.S.C. § 1319"
+     ],
+     "secondary": [
+      "33 U.S.C. § 1342",
+      "33 U.S.C. § 1365"
+     ]
+    },
+    "retrieved": [
+     "33 U.S.C. § 1311",
+     "33 U.S.C. § 1319",
+     "33 U.S.C. § 1342",
+     "33 U.S.C. § 1362"
+    ]
+   },
+   {
+    "case_id": "asbestos_teardown",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 7413"
+     ],
+     "secondary": [
+      "42 U.S.C. § 7412"
+     ]
+    },
+    "retrieved": [
+     "42 U.S.C. § 7413",
+     "42 U.S.C. § 7412",
+     "29 U.S.C. § 666",
+     "29 U.S.C. § 655",
+     "15 U.S.C. § 2655"
+    ]
+   },
+   {
+    "case_id": "paid_marriage",
+    "expected_statutes": {
+     "primary": [
+      "8 U.S.C. § 1325"
+     ],
+     "secondary": [
+      "18 U.S.C. § 1546",
+      "18 U.S.C. § 371"
+     ]
+    },
+    "retrieved": [
+     "8 U.S.C. § 1325",
+     "18 U.S.C. § 1546",
+     "18 U.S.C. § 1001",
+     "8 U.S.C. § 1227"
+    ]
+   },
+   {
+    "case_id": "hidden_in_truck",
+    "expected_statutes": {
+     "primary": [
+      "8 U.S.C. § 1324"
+     ],
+     "secondary": [
+      "8 U.S.C. § 1325",
+      "8 U.S.C. § 1327"
+     ]
+    },
+    "retrieved": [
+     "8 U.S.C. § 1324",
+     "8 U.S.C. § 1323",
+     "8 U.S.C. § 1327",
+     "8 U.S.C. § 1225"
+    ]
+   },
+   {
+    "case_id": "fear_of_return",
+    "expected_statutes": {
+     "primary": [
+      "8 U.S.C. § 1158"
+     ],
+     "secondary": [
+      "8 U.S.C. § 1101",
+      "8 U.S.C. § 1231"
+     ]
+    },
+    "retrieved": [
+     "8 U.S.C. § 1158",
+     "8 U.S.C. § 1231",
+     "8 U.S.C. § 1101",
+     "8 U.S.C. § 1229a"
+    ]
+   },
+   {
+    "case_id": "came_back_after_removal",
+    "expected_statutes": {
+     "primary": [
+      "8 U.S.C. § 1326"
+     ],
+     "secondary": [
+      "8 U.S.C. § 1325",
+      "8 U.S.C. § 1182"
+     ]
+    },
+    "retrieved": [
+     "8 U.S.C. § 1326",
+     "8 U.S.C. § 1231",
+     "8 U.S.C. § 1182",
+     "8 U.S.C. § 1252c"
+    ]
+   },
+   {
+    "case_id": "hidden_assets_bankruptcy",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 152"
+     ],
+     "secondary": [
+      "18 U.S.C. § 157",
+      "11 U.S.C. § 727"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 152",
+     "18 U.S.C. § 157",
+     "11 U.S.C. § 727",
+     "11 U.S.C. § 548"
+    ]
+   },
+   {
+    "case_id": "creditor_keeps_taking",
+    "expected_statutes": {
+     "primary": [
+      "11 U.S.C. § 362"
+     ],
+     "secondary": [
+      "11 U.S.C. § 524",
+      "11 U.S.C. § 105"
+     ]
+    },
+    "retrieved": [
+     "11 U.S.C. § 362",
+     "11 U.S.C. § 342",
+     "11 U.S.C. § 553"
+    ]
+   },
+   {
+    "case_id": "laser_at_jet",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 39A"
+     ],
+     "secondary": [
+      "18 U.S.C. § 32"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 39A",
+     "49 U.S.C. § 46318",
+     "18 U.S.C. § 32",
+     "49 U.S.C. § 46504"
+    ]
+   },
+   {
+    "case_id": "punched_flight_attendant",
+    "expected_statutes": {
+     "primary": [
+      "49 U.S.C. § 46504"
+     ],
+     "secondary": [
+      "49 U.S.C. § 46318",
+      "49 U.S.C. § 46506",
+      "18 U.S.C. § 113"
+     ]
+    },
+    "retrieved": [
+     "49 U.S.C. § 46504",
+     "49 U.S.C. § 46318",
+     "49 U.S.C. § 46506",
+     "18 U.S.C. § 113",
+     "49 U.S.C. § 46501"
+    ]
+   },
+   {
+    "case_id": "overseas_official_gift",
+    "expected_statutes": {
+     "primary": [
+      "15 U.S.C. § 78dd-2",
+      "15 U.S.C. § 78dd-1"
+     ],
+     "secondary": [
+      "15 U.S.C. § 78ff",
+      "15 U.S.C. § 78m",
+      "15 U.S.C. § 78dd-3"
+     ]
+    },
+    "retrieved": [
+     "15 U.S.C. § 78dd-2",
+     "15 U.S.C. § 78dd-1",
+     "15 U.S.C. § 78dd-3",
+     "18 U.S.C. § 1352"
+    ]
+   },
+   {
+    "case_id": "agreed_bids",
+    "expected_statutes": {
+     "primary": [
+      "15 U.S.C. § 1"
+     ],
+     "secondary": [
+      "15 U.S.C. § 15",
+      "15 U.S.C. § 2"
+     ]
+    },
+    "retrieved": [
+     "15 U.S.C. § 1",
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 286",
+     "23 U.S.C. § 112"
+    ]
+   },
+   {
+    "case_id": "inspector_envelope",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 201"
+     ],
+     "secondary": [
+      "18 U.S.C. § 208",
+      "18 U.S.C. § 371"
+     ]
+    },
+    "retrieved": [
+     "21 U.S.C. § 622",
+     "18 U.S.C. § 201",
+     "18 U.S.C. § 209",
+     "21 U.S.C. § 621"
+    ]
+   },
+   {
+    "case_id": "told_agents_a_lie",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 1001"
+     ],
+     "secondary": [
+      "18 U.S.C. § 1519",
+      "18 U.S.C. § 1505"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 1001",
+     "18 U.S.C. § 287",
+     "18 U.S.C. § 1031"
+    ]
+   },
+   {
+    "case_id": "shredded_files",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 1519"
+     ],
+     "secondary": [
+      "18 U.S.C. § 1512",
+      "18 U.S.C. § 1503",
+      "18 U.S.C. § 1505"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 1519",
+     "18 U.S.C. § 1505",
+     "18 U.S.C. § 1512",
+     "18 U.S.C. § 1515"
+    ]
+   },
+   {
+    "case_id": "attacked_for_ethnicity",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 249"
+     ],
+     "secondary": [
+      "18 U.S.C. § 245",
+      "42 U.S.C. § 3631"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 249",
+     "18 U.S.C. § 245",
+     "34 U.S.C. § 30502",
+     "34 U.S.C. § 30501"
+    ]
+   },
+   {
+    "case_id": "ex_boyfriend_messages",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 2261A"
+     ],
+     "secondary": [
+      "18 U.S.C. § 875",
+      "18 U.S.C. § 2261",
+      "18 U.S.C. § 2262"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 2261A",
+     "18 U.S.C. § 875",
+     "18 U.S.C. § 876",
+     "18 U.S.C. § 2261"
+    ]
+   },
+   {
+    "case_id": "bought_gun_for_felon",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 932",
+      "18 U.S.C. § 922"
+     ],
+     "secondary": [
+      "18 U.S.C. § 924",
+      "18 U.S.C. § 933"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 922",
+     "18 U.S.C. § 932",
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 933"
+    ]
+   },
+   {
+    "case_id": "restaurant_burned",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 844"
+     ],
+     "secondary": [
+      "18 U.S.C. § 1341"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 844",
+     "18 U.S.C. § 3295",
+     "18 U.S.C. § 841",
+     "18 U.S.C. § 846"
+    ]
+   },
+   {
+    "case_id": "agency_ignores_request",
+    "expected_statutes": {
+     "primary": [
+      "5 U.S.C. § 552"
+     ],
+     "secondary": [
+      "5 U.S.C. § 552a"
+     ]
+    },
+    "retrieved": [
+     "5 U.S.C. § 552",
+     "10 U.S.C. § 130e",
+     "5 U.S.C. § 552a",
+     "50 U.S.C. § 3350a"
+    ]
+   },
+   {
+    "case_id": "reported_waste_demoted",
+    "expected_statutes": {
+     "primary": [
+      "5 U.S.C. § 2302"
+     ],
+     "secondary": [
+      "5 U.S.C. § 1214",
+      "5 U.S.C. § 1221",
+      "5 U.S.C. § 1213"
+     ]
+    },
+    "retrieved": [
+     "5 U.S.C. § 2302",
+     "5 U.S.C. § 1214",
+     "5 U.S.C. § 1221",
+     "5 U.S.C. § 7515"
+    ]
+   },
+   {
+    "case_id": "deployed_lost_job",
+    "expected_statutes": {
+     "primary": [
+      "38 U.S.C. § 4312",
+      "38 U.S.C. § 4313"
+     ],
+     "secondary": [
+      "38 U.S.C. § 4311",
+      "38 U.S.C. § 4316",
+      "38 U.S.C. § 4323"
+     ]
+    },
+    "retrieved": [
+     "38 U.S.C. § 4312",
+     "38 U.S.C. § 4313",
+     "38 U.S.C. § 4311",
+     "38 U.S.C. § 4323"
+    ]
+   },
+   {
+    "case_id": "orders_break_lease",
+    "expected_statutes": {
+     "primary": [
+      "50 U.S.C. § 3955"
+     ],
+     "secondary": [
+      "50 U.S.C. § 3951",
+      "50 U.S.C. § 3918"
+     ]
+    },
+    "retrieved": [
+     "50 U.S.C. § 3955",
+     "50 U.S.C. § 3951",
+     "50 U.S.C. § 3918",
+     "10 U.S.C. § 1055"
+    ]
+   },
+   {
+    "case_id": "night_vision_export",
+    "expected_statutes": {
+     "primary": [
+      "22 U.S.C. § 2778"
+     ],
+     "secondary": [
+      "50 U.S.C. § 4819",
+      "18 U.S.C. § 554"
+     ]
+    },
+    "retrieved": [
+     "22 U.S.C. § 2778",
+     "18 U.S.C. § 554",
+     "22 U.S.C. § 2794"
+    ]
+   },
+   {
+    "case_id": "dirty_food_plant",
+    "expected_statutes": {
+     "primary": [
+      "21 U.S.C. § 331"
+     ],
+     "secondary": [
+      "21 U.S.C. § 342",
+      "21 U.S.C. § 333"
+     ]
+    },
+    "retrieved": [
+     "21 U.S.C. § 331",
+     "21 U.S.C. § 333",
+     "21 U.S.C. § 342",
+     "21 U.S.C. § 334"
+    ]
+   },
+   {
+    "case_id": "dead_mother_checks",
+    "expected_statutes": {
+     "primary": [
+      "42 U.S.C. § 408"
+     ],
+     "secondary": [
+      "18 U.S.C. § 641",
+      "42 U.S.C. § 1383a"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 641",
+     "42 U.S.C. § 408",
+     "42 U.S.C. § 404",
+     "18 U.S.C. § 1028A"
+    ]
+   },
+   {
+    "case_id": "union_pension_theft",
+    "expected_statutes": {
+     "primary": [
+      "18 U.S.C. § 664"
+     ],
+     "secondary": [
+      "29 U.S.C. § 1104",
+      "29 U.S.C. § 1109",
+      "29 U.S.C. § 501"
+     ]
+    },
+    "retrieved": [
+     "18 U.S.C. § 664",
+     "29 U.S.C. § 1109",
+     "29 U.S.C. § 1132",
+     "29 U.S.C. § 1111"
+    ]
+   },
+   {
+    "case_id": "trench_collapse",
+    "expected_statutes": {
+     "primary": [
+      "29 U.S.C. § 654"
+     ],
+     "secondary": [
+      "29 U.S.C. § 666",
+      "29 U.S.C. § 657",
+      "29 U.S.C. § 658"
+     ]
+    },
+    "retrieved": [
+     "29 U.S.C. § 666",
+     "2 U.S.C. § 1341",
+     "3 U.S.C. § 425"
+    ]
+   },
+   {
+    "case_id": "fired_for_organizing",
+    "expected_statutes": {
+     "primary": [
+      "29 U.S.C. § 158"
+     ],
+     "secondary": [
+      "29 U.S.C. § 157",
+      "29 U.S.C. § 160"
+     ]
+    },
+    "retrieved": [
+     "29 U.S.C. § 158",
+     "29 U.S.C. § 157",
+     "29 U.S.C. § 160",
+     "29 U.S.C. § 152"
+    ]
+   },
+   {
+    "case_id": "school_refuses_testing",
+    "expected_statutes": {
+     "primary": [
+      "20 U.S.C. § 1414",
+      "20 U.S.C. § 1412"
+     ],
+     "secondary": [
+      "20 U.S.C. § 1415",
+      "20 U.S.C. § 1400"
+     ]
+    },
+    "retrieved": [
+     "20 U.S.C. § 1414",
+     "20 U.S.C. § 1412",
+     "20 U.S.C. § 1415",
+     "29 U.S.C. § 794",
+     "20 U.S.C. § 1401"
+    ]
+   },
+   {
+    "case_id": "reimbursed_donations",
+    "expected_statutes": {
+     "primary": [
+      "52 U.S.C. § 30122"
+     ],
+     "secondary": [
+      "52 U.S.C. § 30116",
+      "52 U.S.C. § 30109"
+     ]
+    },
+    "retrieved": [
+     "52 U.S.C. § 30122",
+     "52 U.S.C. § 30116",
+     "52 U.S.C. § 30109",
+     "52 U.S.C. § 30104"
+    ]
+   },
+   {
+    "case_id": "rolled_back_mileage",
+    "expected_statutes": {
+     "primary": [
+      "49 U.S.C. § 32703"
+     ],
+     "secondary": [
+      "49 U.S.C. § 32705",
+      "49 U.S.C. § 32709",
+      "49 U.S.C. § 32710"
+     ]
+    },
+    "retrieved": [
+     "49 U.S.C. § 32703",
+     "49 U.S.C. § 32705",
+     "49 U.S.C. § 32709",
+     "49 U.S.C. § 32710"
+    ]
+   }
+  ],
+  "llm_judge": {
+   "n_judged": 50,
+   "judge_errors": 0,
+   "faithfulness": 0.5616666666666666,
+   "answer_relevance": 0.948
+  }
+ }
 }

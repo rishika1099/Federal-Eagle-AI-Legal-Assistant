@@ -6,11 +6,8 @@ ground-truth labels so most metrics score >0 (not perfect, by design).
 """
 from __future__ import annotations
 
-import json
 import random
 from typing import Dict, List
-
-from ..metrics.cost_latency import CaseRunMetrics, StageMetric
 
 
 def mock_intake(case: Dict, seed: int = 0) -> Dict:
@@ -136,16 +133,17 @@ def mock_drafter(case: Dict, upstream_top_statutes: List[Dict], precedents: Dict
     }
 
 
-def run_mock_full_pipeline(case: Dict, seed: int = 0):
-    """Returns (intake, top_statutes, precedents, drafter, run_metrics)."""
-    intake = mock_intake(case, seed)
-    top_statutes = mock_usc_top_statutes(case, seed=seed)
+def run_mock_case(case: Dict, seed: int = 0) -> Dict:
+    """Same shape as run_e2e_eval.run_case(). Usage numbers are placeholders."""
+    top = mock_usc_top_statutes(case, seed=seed)
     precedents = mock_precedents(case, seed)
-    drafter = mock_drafter(case, top_statutes, precedents, seed)
-
-    rm = CaseRunMetrics(case_id=case["id"])
-    rm.add(StageMetric(stage="case_intake", duration_s=1.1 + 0.2 * (seed % 5), prompt_tokens=420, completion_tokens=180, model="gpt-4o-mini", cost_usd=(420 * 0.15 + 180 * 0.60) / 1_000_000))
-    rm.add(StageMetric(stage="usc_retrieval", duration_s=0.6, prompt_tokens=380, completion_tokens=300, model="gpt-4o-mini", cost_usd=(380 * 0.15 + 300 * 0.60) / 1_000_000))
-    rm.add(StageMetric(stage="precedent_search", duration_s=2.3, prompt_tokens=520, completion_tokens=260, model="gpt-4o-mini", cost_usd=(520 * 0.15 + 260 * 0.60) / 1_000_000))
-    rm.add(StageMetric(stage="drafter", duration_s=2.8, prompt_tokens=1200, completion_tokens=900, model="gpt-4o-mini", cost_usd=(1200 * 0.15 + 900 * 0.60) / 1_000_000))
-    return intake, top_statutes, precedents, drafter, rm
+    stages = ("case_intake", "usc_retrieval", "precedent_search", "drafter")
+    return {
+        "case_id": case["id"], "duration_s": 1.0,
+        "parts": {"intake": mock_intake(case, seed), "usc": {"top_statutes": top},
+                  "precedent": precedents, "drafter": mock_drafter(case, top, precedents, seed)},
+        "official_text": {s["citation"]: s["excerpt"] for s in top},
+        "calls": [{"stage": s, "model": "gpt-4o-mini", "prompt_tokens": 1000, "completion_tokens": 300}
+                  for s in stages],
+        "task_seconds": {s: 0.25 for s in stages},
+    }

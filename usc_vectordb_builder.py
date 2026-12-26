@@ -1,206 +1,151 @@
 # usc_vectordb_builder.py
+"""
+Builds the two retrieval indexes from usc_complete.json, side by side in
+PERSIST_DIRECTORY_PATH:
+
+  1. ChromaDB collection: one MiniLM embedding per CHUNK.
+  2. usc_text.sqlite3: full section text, plus an FTS5 (BM25) index over chunks.
+
+Why chunks: all-MiniLM-L6-v2 only reads its first 256 word pieces (about 200
+words) and roughly half of the Code's sections are longer than that. Embedding
+whole sections leaves the rest of the text invisible to semantic search.
+
+No statute gets special treatment here: there are no hand-written aliases.
+"""
+import hashlib
 import json
 import os
+import shutil
+import sqlite3
+from pathlib import Path
+
+import chromadb
+import numpy as np
 from dotenv import load_dotenv
-from langchain_community.docstore.document import Document
-from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from sentence_transformers import SentenceTransformer
+
+EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+CHUNK_WORDS = 150
+CHUNK_OVERLAP = 30
+BATCH = 2048
 
 
-def load_usc_data(file_path: str) -> list[dict]:
-    """
-    Load USC data from a JSON file.
-    
-    Args:
-        file_path: Path to the USC JSON file
-        
-    Returns:
-        List of USC sections as dictionaries
-    """
-    print(f"Loading USC data from: {file_path}")
-    
-    with open(file_path, "r", encoding="utf-8") as file:
-        data = json.load(file)
-    
-    print(f"Loaded {len(data)} sections from {len(set(s['title'] for s in data))} titles")
-    return data
+def chunk_words(text: str, size: int = CHUNK_WORDS, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    words = text.split()
+    if len(words) <= size:
+        return [" ".join(words)]
+    step = size - overlap
+    return [" ".join(words[i:i + size]) for i in range(0, len(words) - overlap, step)]
 
 
-# Hand-curated common-name aliases for major federal statutes.
-# Added at index time so semantic search learns the colloquial name -> section
-# mapping for cases where the section_title is generic (e.g. 21 U.S.C. § 841's
-# title is just "Prohibited acts A", but it's the main federal drug-trafficking
-# statute). Without this, MiniLM ranks more-topically-titled sections higher.
-_STATUTE_ALIASES: dict[str, str] = {
-    # Title 18 (Crimes)
-    "18 U.S.C. § 1030": "computer fraud; CFAA; Computer Fraud and Abuse Act; unauthorized access to protected computer; hacking",
-    "18 U.S.C. § 1028": "identity theft; identification fraud; false identification documents",
-    "18 U.S.C. § 1028A": "aggravated identity theft; identity theft sentence enhancement",
-    "18 U.S.C. § 1029": "access device fraud; credit card fraud; counterfeit access devices",
-    "18 U.S.C. § 1037": "CAN-SPAM violations; commercial electronic mail fraud",
-    "18 U.S.C. § 1201": "kidnapping; interstate transportation of victim; federal kidnapping statute",
-    "18 U.S.C. § 1202": "ransom money; kidnapping ransom",
-    "18 U.S.C. § 875": "ransom demand; interstate communication of threats; extortionate threats",
-    "18 U.S.C. § 1341": "mail fraud; scheme to defraud via the mails",
-    "18 U.S.C. § 1343": "wire fraud; scheme to defraud via interstate wire radio or television communications",
-    "18 U.S.C. § 1344": "bank fraud; scheme to defraud a financial institution",
-    "18 U.S.C. § 1349": "attempt and conspiracy to commit mail or wire fraud",
-    "18 U.S.C. § 1956": "money laundering; concealment of illicit proceeds; financial transaction to conceal source",
-    "18 U.S.C. § 1957": "money laundering; monetary transactions in property derived from specified unlawful activity",
-    "18 U.S.C. § 2113": "bank robbery; armed robbery of federally insured institution; federal bank robbery statute",
-    "18 U.S.C. § 1951": "Hobbs Act; robbery or extortion affecting interstate commerce",
-    "18 U.S.C. § 1955": "illegal gambling business",
-    "18 U.S.C. § 793": "espionage; gathering or transmitting national defense information",
-    "18 U.S.C. § 794": "espionage; communicating defense information to foreign government",
-    "18 U.S.C. § 798": "disclosure of classified information; communications intelligence",
-    "18 U.S.C. § 924": "firearm offenses; using firearm in crime of violence or drug trafficking; § 924(c)",
-    "18 U.S.C. § 1073": "interstate flight to avoid prosecution",
-    "18 U.S.C. § 641": "theft of government property",
-    "18 U.S.C. § 371": "conspiracy to commit federal offense",
-    # Title 21 (Drugs)
-    "21 U.S.C. § 841": "drug trafficking; main federal drug crime; manufacturing distributing or dispensing controlled substances; prohibited acts",
-    "21 U.S.C. § 846": "drug conspiracy; attempt and conspiracy to violate drug laws",
-    "21 U.S.C. § 848": "continuing criminal enterprise; drug kingpin statute",
-    "21 U.S.C. § 952": "drug importation; importing controlled substances",
-    # Title 26 (Tax)
-    "26 U.S.C. § 7201": "tax evasion; attempt to evade or defeat tax",
-    "26 U.S.C. § 7202": "willful failure to collect and pay over employment tax; payroll tax fraud",
-    "26 U.S.C. § 7203": "willful failure to file tax return",
-    "26 U.S.C. § 7206": "false tax return; fraud and false statements on tax filings",
-    # Title 31 (Money & Finance)
-    "31 U.S.C. § 5313": "currency transaction report; CTR; Bank Secrecy Act reporting",
-    "31 U.S.C. § 5324": "structuring transactions; evading currency reporting requirements; BSA structuring",
-    # Title 15 (Commerce / Securities)
-    "15 U.S.C. § 78j": "securities fraud; manipulative or deceptive devices; Rule 10b-5",
-}
+def chunk_heading(section: dict) -> str:
+    """Short context line repeated on every chunk so mid-section text stays identifiable."""
+    parts = [section["section_title"], section["chapter_title"].title()]
+    return ". ".join(p for p in parts if p)
 
 
-def prepare_documents(usc_data: list[dict]) -> list[Document]:
-    """
-    Convert USC JSON entries to LangChain Document objects.
-
-    Args:
-        usc_data: USC data loaded from JSON
-
-    Returns:
-        LangChain-compatible documents whose page_content is enriched with
-        chapter-context emphasis and (when applicable) a hand-curated alias line.
-    """
-    print("Preparing documents for vector database...")
-
-    documents = []
-    enriched = 0
-    for entry in usc_data:
-        citation = entry["citation"]
-        alias_line = _STATUTE_ALIASES.get(citation, "")
-        chapter_title = entry["chapter_title"]
-
-        # Build content. When the section has a curated alias, put it FIRST so
-        # the embedding model's early-token attention puts maximum weight on
-        # the common-name phrases. The alias is also repeated once for extra
-        # signal. Without this, sections whose section_title is generic (e.g.
-        # 21 U.S.C. § 841 = "Prohibited acts A") get out-ranked by sections
-        # whose title happens to contain topical words.
-        lines: list[str] = []
-        if alias_line:
-            lines.append(alias_line)
-            lines.append(f"Common names: {alias_line}")
-            lines.append(f"This statute is: {alias_line}")
-            enriched += 1
-        lines.extend([
-            f"Statute: {citation}",
-            f"Title {entry['title']} - {entry['title_name']}",
-            f"Chapter {entry['chapter']}: {chapter_title}",
-            f"Section {entry['Section']}: {entry['section_title']}",
-            "",
-            entry["section_desc"],
-        ])
-
-        doc = Document(
-            page_content="\n".join(lines),
-            metadata={
-                "title": entry["title"],
-                "title_name": entry["title_name"],
-                "chapter": entry["chapter"],
-                "chapter_title": chapter_title,
-                "section": entry["Section"],
-                "section_title": entry["section_title"],
-                "citation": citation,
-            },
+def build_text_store(path: Path, sections: list[dict]) -> list[tuple[int, int, str, str]]:
+    """Write sections and the BM25 index. Returns (chunk_id, section_id, heading, body) rows."""
+    db = sqlite3.connect(path)
+    db.executescript(
+        """
+        CREATE TABLE sections (
+            id INTEGER PRIMARY KEY, citation TEXT, title TEXT, title_name TEXT, chapter TEXT,
+            chapter_title TEXT, section TEXT, section_title TEXT, text TEXT);
+        CREATE INDEX by_citation ON sections(citation);
+        CREATE TABLE chunks (id INTEGER PRIMARY KEY, section_id INTEGER, heading TEXT, body TEXT);
+        CREATE VIRTUAL TABLE chunks_fts USING fts5(
+            heading, body, content='chunks', content_rowid='id', tokenize='porter unicode61');
+        """
+    )
+    chunks = []
+    for sid, s in enumerate(sections):
+        db.execute(
+            "INSERT INTO sections VALUES (?,?,?,?,?,?,?,?,?)",
+            (sid, s["citation"], s["title"], s["title_name"], s["chapter"], s["chapter_title"],
+             s["Section"], s["section_title"], s["section_desc"]),
         )
-        documents.append(doc)
+        heading = chunk_heading(s)
+        for body in chunk_words(s["section_desc"]):
+            chunks.append((len(chunks), sid, heading, body))
+    db.executemany("INSERT INTO chunks VALUES (?,?,?,?)", chunks)
+    db.execute("INSERT INTO chunks_fts(chunks_fts) VALUES ('rebuild')")
+    db.commit()
+    db.close()
+    return chunks
 
-    print(f"Prepared {len(documents)} documents ({enriched} with curated aliases)")
-    return documents
+
+def embed_batches(chunks, cache_dir: Path, device: str | None = None, reverse: bool = False) -> None:
+    """Embed chunks batch by batch into cache_dir, skipping batches already there.
+
+    An interrupted build resumes where it stopped. The cache folder is keyed by the text and the
+    model, so a changed corpus never reuses stale vectors.
+    """
+    model = SentenceTransformer(EMBED_MODEL, device=device)
+    if model.device.type != "cpu":
+        model.half()  # about 2x faster on GPU; vectors match full precision to >0.999 cosine
+    starts = range(0, len(chunks), BATCH)
+    for start in reversed(starts) if reverse else starts:
+        path = cache_dir / f"{start}.npy"
+        if path.exists():
+            continue
+        texts = [f"{h}. {b}" for _, _, h, b in chunks[start:start + BATCH]]
+        vectors = model.encode(texts, batch_size=256, normalize_embeddings=True, show_progress_bar=False)
+        partial = path.with_name(f"{start}.{os.getpid()}.partial.npy")
+        np.save(partial, vectors.astype("float32"))
+        partial.rename(path)
+        print(f"  {model.device.type}: {len(list(cache_dir.glob('[0-9]*.npy')))}/{len(starts)} batches", flush=True)
+
+
+def cache_dir_for(chunks, out_dir: Path) -> Path:
+    digest = hashlib.sha256(EMBED_MODEL.encode())
+    for _, _, heading, body in chunks:
+        digest.update(f"{heading}. {body}\n".encode())
+    path = out_dir.with_name(out_dir.name + ".embeddings") / digest.hexdigest()[:16]
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def build_usc_vectordb():
-    """
-    Build and persist a Chroma vectorstore for all USC sections.
-    """
     load_dotenv()
-    
-    # Get configuration from environment
-    usc_json_path = os.getenv("USC_JSON_PATH", "usc_complete.json")
-    persist_dir_path = os.getenv("PERSIST_DIRECTORY_PATH", "./chroma_db")
+    json_path = os.getenv("USC_JSON_PATH", "usc_complete.json")
+    out_dir = Path(os.getenv("PERSIST_DIRECTORY_PATH", "./chroma_db"))
     collection_name = os.getenv("USC_COLLECTION_NAME", "usc_complete")
-    
-    print("\nUSC VECTOR DATABASE BUILDER")
-    print(f"Input file: {usc_json_path}")
-    print(f"Output directory: {persist_dir_path}")
-    print(f"Collection name: {collection_name}\n")
-    
-    # Check if JSON file exists
-    if not os.path.exists(usc_json_path):
-        raise FileNotFoundError(
-            f"USC JSON file not found: {usc_json_path}\n"
-            f"Please run 'python usc_parser.py' first to create it"
-        )
-    
-    # Load and process data
-    usc_data = load_usc_data(usc_json_path)
-    documents = prepare_documents(usc_data)
-    
-    # Initialize embeddings
-    print("Initializing HuggingFace embeddings...")
-    print("This may download the model on first run (about 90MB)")
-    embeddings = HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2"
-    )
-    
-    # Create vector database
-    print("\nBuilding vector database...")
-    print("This will take several minutes for large datasets...")
-    
-    vectordb = Chroma.from_documents(
-        documents=documents,
-        embedding=embeddings,
-        persist_directory=persist_dir_path,
-        collection_name=collection_name
-    )
-    
-    print(f"\nVector database created successfully!")
-    print(f"Collection: {collection_name}")
-    print(f"Location: {persist_dir_path}")
-    print(f"Total sections: {len(documents)}")
-    
-    # Test the database
-    print("\nTesting vector database with sample queries...")
-    test_queries = [
-        "computer fraud unauthorized access",
-        "murder homicide",
-        "tax evasion"
-    ]
-    
-    for query in test_queries:
-        print(f"\nTest Query: {query}")
-        results = vectordb.similarity_search(query, k=3)
-        for i, doc in enumerate(results, 1):
-            citation = doc.metadata.get('citation', 'Unknown')
-            title = doc.metadata.get('section_title', 'Unknown')
-            print(f"  {i}. {citation} - {title}")
-    
-    print("\nVector database setup complete!")
+
+    if not os.path.exists(json_path):
+        raise FileNotFoundError(f"{json_path} not found. Run 'python usc_parser.py' first.")
+    with open(json_path, encoding="utf-8") as f:
+        sections = json.load(f)
+    print(f"{len(sections)} sections from {len({s['title'] for s in sections})} titles")
+
+    # Build next to the live index and swap at the end, so a failed build never
+    # leaves the app with half an index.
+    tmp_dir = out_dir.with_name(out_dir.name + ".building")
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+    tmp_dir.mkdir(parents=True)
+
+    chunks = build_text_store(tmp_dir / "usc_text.sqlite3", sections)
+    print(f"{len(chunks)} chunks written to the BM25 index")
+
+    cache_dir = cache_dir_for(chunks, out_dir)
+    embed_batches(chunks, cache_dir)
+
+    client = chromadb.PersistentClient(path=str(tmp_dir))
+    collection = client.create_collection(
+        collection_name, embedding_function=None, metadata={"hnsw:space": "cosine"})
+    for start in range(0, len(chunks), BATCH):
+        batch = chunks[start:start + BATCH]
+        # Text lives in SQLite; Chroma only stores vectors and the section id.
+        collection.add(ids=[str(c[0]) for c in batch], embeddings=np.load(cache_dir / f"{start}.npy"),
+                       metadatas=[{"section_id": c[1]} for c in batch])
+    assert collection.count() == len(chunks)
+    del collection, client
+
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    tmp_dir.rename(out_dir)
+    shutil.rmtree(cache_dir.parent)
+    print(f"Index ready in {out_dir}")
 
 
 if __name__ == "__main__":

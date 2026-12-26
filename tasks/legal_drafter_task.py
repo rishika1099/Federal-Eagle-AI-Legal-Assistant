@@ -1,12 +1,74 @@
 # tasks/legal_drafter_task.py
+from typing import List, Literal
+
 from crewai import Task
+from pydantic import BaseModel
+
 from agents.legal_drafter_agent import legal_drafter_agent
 from tasks.case_intake_task import case_intake_task
 from tasks.usc_section_task import usc_section_task
 from tasks.legal_precedent_task import legal_precedent_task
 
+
+
+class Summary(BaseModel):
+    case_type: Literal["criminal", "civil", "administrative", "unclear"]
+    primary_issue: str
+    federal_hook: List[str]
+    confidence: Literal["low", "medium", "high"]
+    assumptions: List[str]
+
+
+class Statute(BaseModel):
+    citation: str
+    title: str
+    title_name: str
+    section_title: str
+    why_relevant: str
+    elements: List[str]
+    excerpt: str
+
+
+class ChecklistItem(BaseModel):
+    element: str
+    status: Literal["met", "unknown", "not_met"]
+    supporting_facts: List[str]
+
+
+class ElementsBlock(BaseModel):
+    citation: str
+    checklist: List[ChecklistItem]
+
+
+class Precedent(BaseModel):
+    name: str
+    court_year: str
+    citation: str
+    holding: str
+    relevance: str
+    url: str
+
+
+class DraftDocument(BaseModel):
+    document_type: str
+    content: str
+
+
+class DrafterOutput(BaseModel):
+    """Enforced by the model API; same shape as the OUTPUT SCHEMA in the prompt."""
+    summary: Summary
+    statutes: List[Statute]
+    elements_analysis: List[ElementsBlock]
+    precedents: List[Precedent]
+    next_steps: List[str]
+    clarifying_questions: List[str]
+    draft_document: DraftDocument
+    disclaimer: str
+
+
 legal_drafter_task = Task(
     agent=legal_drafter_agent,
+    output_pydantic=DrafterOutput,
     context=[case_intake_task, usc_section_task, legal_precedent_task],
     description=(
         "Return VALID JSON ONLY (double quotes). No markdown, no code fences, no extra text.\n"
@@ -23,7 +85,7 @@ legal_drafter_task = Task(
         "- No chain-of-thought.\n"
         "- Statutes: ONLY use usc_section_task.top_statutes as your source of citations/excerpts/metadata.\n"
         "- Do NOT invent citations or statute text.\n"
-        "- Use 3–5 unique statutes max (dedupe by citation).\n"
+        "- Use 3 to 5 unique statutes max (dedupe by citation).\n"
         "- Statute excerpt MUST be a verbatim contiguous substring of the upstream excerpt/content.\n"
         "  Do NOT paraphrase, summarize, or rewrite. If the upstream text is too long, choose a contiguous\n"
         "  span that fits in <= 600 chars. The first ~60 characters of your excerpt MUST appear verbatim\n"
@@ -62,12 +124,14 @@ legal_drafter_task = Task(
         "- summary.case_type and summary.primary_issue come directly from intake.\n"
         "- summary.federal_hook comes from intake federal_hooks.\n"
         "- confidence: high only if user facts are specific (who/what/when/where/how) AND statutes clearly match.\n"
-        "- assumptions: only include assumptions you actually used; keep to 0–4.\n\n"
+        "- assumptions: only include assumptions you actually used; keep to 0 to 4.\n\n"
 
         "STATUTES:\n"
         "- For each statute: title/title_name/section_title/citation/excerpt must come from top_statutes.\n"
-        "- why_relevant must reference the user's key_facts (not generic).\n"
-        "- elements: 3–6 plain-English elements.\n\n"
+        "- why_relevant (1 to 2 sentences): name the fact that fits the statute, then name any requirement of\n"
+        "  the statute that the facts do not establish, e.g. 'applies only if ...'. Do not write that a statute\n"
+        "  applies when a required element is unknown.\n"
+        "- elements: 3 to 6 plain-English elements.\n\n"
 
         "ELEMENTS ANALYSIS:\n"
         "- Create one checklist block per included statute.\n"
@@ -79,7 +143,7 @@ legal_drafter_task = Task(
         "- Use intake missing_info_questions.\n"
         "- Add at most 2 more only if critical for statute matching.\n\n"
 
-        "NEXT STEPS (4–8):\n"
+        "NEXT STEPS (4 to 8):\n"
         "- Practical actions (evidence preservation, timeline, identify accounts, request logs, etc.).\n"
         "- No legal advice, no promises, no instructions to file specific documents.\n\n"
 
@@ -96,7 +160,7 @@ legal_drafter_task = Task(
         "2. Location: [LOCATION]\n"
         "3. Reporting Party: [NAME / ROLE]\n\n"
         "SUMMARY OF EVENTS\n"
-        "4. [2–4 sentences summary]\n\n"
+        "4. [2 to 4 sentences summary]\n\n"
         "KEY FACTS (NUMBERED)\n"
         "5. ...\n"
         "6. ...\n\n"

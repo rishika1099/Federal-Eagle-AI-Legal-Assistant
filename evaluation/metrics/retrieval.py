@@ -12,21 +12,31 @@ from statistics import mean
 from typing import Dict, Iterable, List, Sequence
 
 
+_DASHES = re.compile(r"[\u2010-\u2015\u2212]")
 _CITATION_RE = re.compile(
-    r"(?P<title>\d+[A-Za-z]?)\s*U\.?\s*S\.?\s*C\.?\s*(?:§|sec(?:tion)?|s\.)?\s*"
-    r"(?P<section>\d+[A-Za-z\-]*)",
+    r"(\d+)\s*U\.?\s*S\.?\s*C\.?(\s*App\.?)?\s*(?:§+|sec(?:tion)?\.?|s\.)?\s*"
+    r"(\d+[A-Za-z]*(?:-\d+[A-Za-z]*)*)",
     re.IGNORECASE,
 )
 
 
 def normalize_citation(citation: str) -> str:
-    """Return citations as 'TITLE U.S.C. § SECTION'. Empty string if unparseable."""
-    if not citation:
-        return ""
-    m = _CITATION_RE.search(citation.replace("§", "§"))
+    """'42 USC 2000e-2(a)' -> '42 U.S.C. § 2000e-2'. Hyphenated sections stay distinct."""
+    m = _CITATION_RE.search(_DASHES.sub("-", citation or ""))
     if not m:
-        return citation.strip()
-    return f"{m.group('title')} U.S.C. § {m.group('section')}"
+        return (citation or "").strip()
+    return f"{m.group(1)} {'U.S.C. App.' if m.group(2) else 'U.S.C.'} § {m.group(3)}"
+
+
+def wilson_interval(successes: float, n: int, z: float = 1.96) -> List[float]:
+    """95% confidence interval for a proportion. Honest about small test sets."""
+    if n == 0:
+        return [0.0, 0.0]
+    p = successes / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [max(0.0, mid - half), min(1.0, mid + half)]
 
 
 def _norm_set(items: Iterable[str]) -> List[str]:
@@ -119,10 +129,15 @@ def evaluate_run(
     mrr_scores: List[float] = []
     map_scores: List[float] = []
     distractor_rates: List[float] = []
+    primary_mrr: List[float] = []
 
     for r in runs:
         retrieved = r["retrieved"]
         exp = r["expected_statutes"]
+        # Strict view: only the main statute(s) count, secondary ones do not.
+        for k in ks:
+            per_k[f"primary_hit@{k}"].append(hit_rate_at_k(retrieved, exp.get("primary", []), k))
+        primary_mrr.append(reciprocal_rank(retrieved, exp.get("primary", [])))
         relevant = list(exp.get("primary", [])) + list(exp.get("secondary", []))
         distractors = set(_norm_set(exp.get("distractor_avoid", [])))
 
@@ -146,6 +161,10 @@ def evaluate_run(
             distractor_rates.append(len(top_norm & distractors) / len(distractors))
 
     summary = {name: mean(vals) for name, vals in per_k.items()}
+    for k in ks:
+        hits = per_k[f"primary_hit@{k}"]
+        summary[f"primary_hit@{k}_ci95"] = wilson_interval(sum(hits), len(hits))
+    summary["primary_mrr"] = mean(primary_mrr) if primary_mrr else 0.0
     summary["mrr"] = mean(mrr_scores) if mrr_scores else 0.0
     summary["map"] = mean(map_scores) if map_scores else 0.0
     if distractor_rates:

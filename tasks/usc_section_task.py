@@ -18,13 +18,14 @@ usc_section_task = Task(
 
         "Input: prior task JSON includes search_queries[].\n"
         "Action:\n"
-        "- Pick 2–4 best search_queries (short, high-signal).\n"
-        "- Use the USC Sections Search Tool on each.\n"
-        "- Merge results, dedupe by citation, and select the best 3–5 statutes.\n\n"
+        "- Call the USC Sections Search Tool ONCE. Pass ALL search_queries as the queries list, and the\n"
+        "  intake summary as facts. The tool merges and ranks results across every query.\n"
+        "- Select the best 3 to 5 statutes and list them best first. Keep the tool's order unless a\n"
+        "  lower result clearly fits the facts better.\n\n"
 
         "Hard rules:\n"
         "- Use ONLY tool-returned metadata/text. Do not invent citations or wording.\n"
-        "- excerpt must be copied/trimmed from tool output (content/excerpt) and <= 600 chars.\n"
+        "- excerpt must be copied from the tool's excerpt or matching_passage and <= 600 chars.\n"
         "- why_relevant_hint must be 1 sentence tied to the user facts (no advice).\n\n"
 
         "Output schema:\n"
@@ -46,9 +47,9 @@ usc_section_task = Task(
         "}\n"
     ),
     expected_output=(
-        '{"query_used":["wire fraud statute","investment scam email"],'
-        '"top_statutes":[{"citation":"18 U.S.C. § 1343","title":"18","title_name":"CRIMES AND CRIMINAL PROCEDURE",'
-        '"chapter":"63","chapter_title":"Mail Fraud","section_number":"1343","section_title":"Wire fraud",'
-        '"excerpt":"...","why_relevant_hint":"Interstate electronic communications were allegedly used to induce victims to send money."}]}'
+        '{"query_used":["..."],'
+        '"top_statutes":[{"citation":"...","title":"...","title_name":"...",'
+        '"chapter":"...","chapter_title":"...","section_number":"...","section_title":"...",'
+        '"excerpt":"...","why_relevant_hint":"..."}]}'
     ),
 )

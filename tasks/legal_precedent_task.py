@@ -20,7 +20,7 @@ legal_precedent_task = Task(
         "- From intake: primary_issue, key_facts, federal_hooks.\n"
         "- From USC task: top_statutes[].citation (may be empty).\n\n"
 
-        "HOW TO SEARCH (build 2–3 queries total):\n"
+        "HOW TO SEARCH (build 2 to 3 queries total):\n"
         "1) Use primary_issue + 1 USC citation (if available).\n"
         "2) Use primary_issue + 'Supreme Court' (if issue is broad/important).\n"
         "3) Optional: use primary_issue + 'circuit opinion CourtListener' to surface non-SCOTUS opinions,\n"

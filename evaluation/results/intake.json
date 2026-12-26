@@ -1,23 +1,3697 @@
 {
-  "summary": {
-    "n_cases": 8,
-    "json_validity": 1.0,
-    "schema_score": 1.0,
-    "case_type_accuracy": 1.0,
-    "legal_domain_accuracy": 0.625,
-    "federal_hooks_f1": 0.16904761904761906,
-    "federal_hooks_precision": 0.1875,
-    "federal_hooks_recall": 0.15625,
-    "search_query_keyword_coverage": 0.575
+ "model": "gemini-3.8-flash",
+ "summary": {
+  "original": {
+   "n_cases": 8,
+   "json_validity": 1.0,
+   "schema_score": 1.0,
+   "case_type_accuracy": 1.0,
+   "legal_domain_accuracy": 0.75,
+   "federal_hooks_f1": 0.5892857142857143,
+   "federal_hooks_precision": 0.625,
+   "federal_hooks_recall": 0.5625,
+   "search_query_keyword_coverage": 0.66875
   },
-  "per_case_predictions": [
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Cybercrime\",\"primary_issue\":\"Unauthorized access to a government computer system.\",\"summary\":\"An individual accessed a protected government computer system without authorization. They downloaded classified documents related to national defense and attempted to send them to a foreign intelligence contact. The unauthorized access occurred over a two-week period in Virginia, and the attempted transmission was intercepted by federal authorities.\",\"key_facts\":[\"Accessed protected government computer system without authorization\",\"Used stolen credentials to gain access\",\"Downloaded classified national defense documents\",\"Attempted to transmit documents via email\",\"Transmission intercepted by federal authorities\",\"Unauthorized access occurred over a two-week period\",\"Location of access was Virginia\"],\"relevant_entities\":[\"Individual\",\"Federal authorities\",\"Government computer system\"],\"locations\":[\"Virginia\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"classified national defense documents transmitted to foreign contact\",\"unauthorized access to government computer system\",\"use of stolen credentials for access\"],\"missing_info_questions\":[],\"search_queries\":[\"computer fraud\",\"unauthorized access to government systems\",\"national defense document theft\",\"email transmission to foreign contact\",\"stolen credentials usage\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Fraud\",\"primary_issue\":\"Fake investment scheme using interstate communications.\",\"summary\":\"A person created a fraudulent investment website and solicited funds from victims across multiple states. They promised guaranteed returns on a non-existent cryptocurrency fund, collecting over $500,000. The scheme lasted six months before victims reported their losses to the FBI.\",\"key_facts\":[\"Fake investment website created\",\"Promotional emails sent to potential investors\",\"Solicited over $500,000 from victims\",\"Promised guaranteed 20 percent returns\",\"Cryptocurrency fund did not exist\",\"Scheme operated for six months\",\"Victims reported losses to the FBI\"],\"relevant_entities\":[\"Victims\",\"FBI\"],\"locations\":[\"unknown\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"over $500,000 solicited from multiple states\",\"interstate wire communications used for solicitation\",\"promised returns on non-existent investment\"],\"missing_info_questions\":[],\"search_queries\":[\"wire fraud\",\"investment scheme\",\"interstate communications fraud\",\"email solicitation fraud\",\"cryptocurrency investment fraud\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Robbery\",\"primary_issue\":\"Armed robbery of a federally insured bank across state lines.\",\"summary\":\"Two individuals entered a bank with firearms, threatened employees and customers, and stole cash. They fled from California to Nevada and were apprehended three days later during a traffic stop. This incident involves serious criminal charges due to the use of firearms and interstate flight.\",\"key_facts\":[\"Two individuals entered a bank with firearms\",\"Threatened employees and customers\",\"Stole approximately $75,000 in cash\",\"Fled from California to Nevada\",\"Apprehended during a traffic stop three days later\"],\"relevant_entities\":[\"Bank\",\"Law Enforcement\"],\"locations\":[\"California\",\"Nevada\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"armed robbery of a federally insured bank\",\"interstate flight after committing a robbery\"],\"missing_info_questions\":[],\"search_queries\":[\"armed robbery of bank\",\"federally insured bank robbery\",\"interstate robbery charges\",\"California to Nevada robbery case\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Fraud\",\"primary_issue\":\"Identity theft using stolen Social Security number.\",\"summary\":\"The user discovered that their stolen Social Security number was used to open multiple credit and bank accounts. Over $50,000 in fraudulent purchases were made across several states. This situation was revealed when the user was denied a loan due to damaged credit.\",\"key_facts\":[\"Stolen Social Security number used\",\"Multiple credit card accounts opened\",\"Bank accounts opened in user's name\",\"Over $50,000 in fraudulent purchases\",\"Fraudulent purchases made across several states\",\"User denied a loan due to damaged credit\"],\"relevant_entities\":[\"Credit Card Company\",\"Bank\",\"Credit Reporting Agency\"],\"locations\":[\"unknown\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"SSN used to open accounts across multiple states\",\"Fraudulent purchases made using online shopping sites\"],\"missing_info_questions\":[],\"search_queries\":[\"identity theft\",\"wire fraud\",\"fraudulent credit accounts\",\"fraudulent bank accounts\",\"SSN theft consequences\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Drug Enforcement\",\"primary_issue\":\"Transporting cocaine across state lines.\",\"summary\":\"An individual was apprehended while transporting a significant amount of cocaine. The drugs were concealed in vehicle compartments during transit from Texas to New York. This incident marks the individual's first offense.\",\"key_facts\":[\"individual caught transporting cocaine\",\"50 kilograms of cocaine involved\",\"transport from Texas to New York\",\"used commercial interstate highways\",\"stopped at a border checkpoint\",\"drugs discovered hidden in vehicle compartments\",\"this is their first offense\"],\"relevant_entities\":[\"Individual\",\"Law Enforcement\"],\"locations\":[\"Texas\",\"New York\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"50 kg cocaine moved Texas->New York via interstate highway\"],\"missing_info_questions\":[],\"search_queries\":[\"21 U.S.C. \u00a7 841\",\"drug trafficking\",\"transporting controlled substances\",\"cocaine transportation case\",\"interstate drug transport\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Fraud\",\"primary_issue\":\"Use of shell companies for illegal gambling proceeds.\",\"summary\":\"A person established multiple shell companies to process over $2 million from illegal gambling. They structured deposits to evade currency reporting requirements and transferred funds through various banks to hide the source. This activity raises concerns about money laundering and financial fraud.\",\"key_facts\":[\"Established multiple shell companies\",\"Processed over $2 million in illegal gambling proceeds\",\"Structured deposits to avoid currency reporting\",\"Transferred funds through multiple banks\",\"Concealed the source of funds across different states\"],\"relevant_entities\":[\"Individual\",\"Shell Companies\",\"Banks\"],\"locations\":[\"unknown\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"structured deposits to evade reporting requirements\",\"transferred funds through multiple banks across states\",\"proceeds from illegal gambling operations\"],\"missing_info_questions\":[],\"search_queries\":[\"money laundering\",\"31 U.S.C. \u00a7 5324\",\"illegal gambling operations\",\"structured deposits evading reporting\",\"shell companies fraud\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Fraud\",\"primary_issue\":\"Child abduction and ransom demand across state lines.\",\"summary\":\"An individual abducted a child from a school in Maryland and transported the victim to Pennsylvania. A ransom of $100,000 was demanded from the parents via email. The child was recovered unharmed after three days when federal authorities located the suspect.\",\"key_facts\":[\"Child abducted from school in Maryland\",\"Victim transported to Pennsylvania\",\"Ransom demand of $100,000 sent via email\",\"Child recovered unharmed after three days\",\"Suspect located by federal authorities\"],\"relevant_entities\":[\"Child\",\"Parents\",\"Suspect\",\"Federal Authorities\"],\"locations\":[\"Maryland\",\"Pennsylvania\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"ransom email sent across state lines\"],\"missing_info_questions\":[\"What was the method of abduction?\",\"Was the ransom paid?\",\"What charges are being considered?\"],\"search_queries\":[\"18 U.S.C. \u00a7 1201\",\"child abduction case\",\"ransom demand email\",\"interstate kidnapping\",\"federal authorities involvement\"]}",
-    "{\"case_type\":\"criminal\",\"legal_domain\":\"Tax\",\"primary_issue\":\"Failure to report income and pay employment taxes.\",\"summary\":\"A business owner allegedly failed to report over $800,000 in income over five years. They created false invoices and expense records to claim fraudulent deductions and did not pay employment taxes for 15 employees. Additionally, they maintained two sets of books to conceal income from the IRS.\",\"key_facts\":[\"failed to report over $800,000 in income\",\"created false invoices\",\"claimed fraudulent deductions\",\"failed to pay employment taxes for 15 employees\",\"kept two sets of books to hide income\"],\"relevant_entities\":[\"Business Owner\",\"IRS\",\"Employees\"],\"locations\":[\"unknown\"],\"dates\":[\"unknown\"],\"federal_hooks\":[\"failure to report $800,000 income to IRS over 5 years\",\"creation of false invoices to evade taxes\",\"failure to pay employment taxes for multiple employees\"],\"missing_info_questions\":[],\"search_queries\":[\"tax evasion\",\"false invoices for tax deductions\",\"employment tax failure\",\"IRS income reporting\",\"two sets of books tax fraud\"]}"
-  ]
+  "synthetic": {
+   "n_cases": 29,
+   "json_validity": 1.0,
+   "schema_score": 1.0,
+   "case_type_accuracy": 0.8620689655172413,
+   "legal_domain_accuracy": 0.6896551724137931,
+   "federal_hooks_f1": 0.5597701149425287,
+   "federal_hooks_precision": 0.5057471264367815,
+   "federal_hooks_recall": 0.6551724137931034,
+   "search_query_keyword_coverage": 0.3563218390804598
+  },
+  "heldout": {
+   "n_cases": 50,
+   "json_validity": 1.0,
+   "schema_score": 1.0,
+   "case_type_accuracy": 0.98,
+   "legal_domain_accuracy": 0.84,
+   "federal_hooks_f1": null,
+   "federal_hooks_precision": null,
+   "federal_hooks_recall": null,
+   "search_query_keyword_coverage": null
+  }
+ },
+ "predictions": {
+  "original": {
+   "computer_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "National Security Law",
+    "primary_issue": "Unauthorized access to protected computer and attempted transmission of classified national defense information.",
+    "summary": "An individual used stolen credentials to access a protected government computer system without authorization. Over a two-week period in Virginia, the individual downloaded classified national defense documents and attempted to email them to a foreign intelligence contact. The transmission was intercepted by federal authorities prior to delivery.",
+    "key_facts": [
+     "Individual accessed a protected government computer system without authorization",
+     "Access was obtained using stolen credentials",
+     "Individual downloaded classified documents relating to national defense",
+     "Unauthorized access occurred over a two-week period",
+     "Conduct took place in Virginia",
+     "Individual attempted to transmit documents via email to a foreign intelligence contact",
+     "Attempted email transmission was intercepted by federal authorities"
+    ],
+    "relevant_entities": [
+     "Individual (suspect)",
+     "Federal government agency / computer system",
+     "Foreign intelligence contact",
+     "Federal law enforcement authorities"
+    ],
+    "locations": [
+     "Virginia"
+    ],
+    "dates": [
+     "Over a two-week period"
+    ],
+    "federal_hooks": [
+     "Unauthorized access to a protected federal government computer system",
+     "Compromise and theft of classified national defense documents",
+     "Attempted electronic transmission of classified defense information to a foreign intelligence contact"
+    ],
+    "missing_info_questions": [
+     "What specific federal agency or department owns the protected computer system?",
+     "Was the individual an employee, contractor, or external actor relative to the compromised system?",
+     "What specific classification level was assigned to the downloaded defense documents?",
+     "Has the individual been arrested or formally charged by federal authorities?"
+    ],
+    "search_queries": [
+     "18 USC 793 national defense information",
+     "18 USC 1030 protected computer unauthorized access",
+     "gathering or transmitting national defense information",
+     "fraud and related activity in connection with computers",
+     "transmission of classified information foreign government"
+    ]
+   },
+   "wire_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Wire Fraud",
+    "primary_issue": "Whether using interstate wire communications to solicit investments for a nonexistent fund constitutes federal fraud.",
+    "summary": "An individual created a fraudulent investment website and sent promotional emails to prospective investors in multiple states. The perpetrator solicited over $500,000 by falsely promising guaranteed returns on a fictitious cryptocurrency fund. The operation ran for six months until victims reported their losses to federal authorities.",
+    "key_facts": [
+     "A person created a fake investment website.",
+     "Promotional emails were sent to potential investors across multiple states.",
+     "Interstate wire communications were used to solicit funds.",
+     "Over $500,000 was solicited from victims.",
+     "The perpetrator promised guaranteed 20 percent returns.",
+     "The purported cryptocurrency investment fund did not exist.",
+     "The scheme operated continuously for six months.",
+     "Victims reported financial losses to the Federal Bureau of Investigation (FBI)."
+    ],
+    "relevant_entities": [
+     "Perpetrator",
+     "Victims / Investors",
+     "Fake investment website",
+     "Federal Bureau of Investigation (FBI)"
+    ],
+    "locations": [
+     "multiple states",
+     "unknown"
+    ],
+    "dates": [
+     "six-month timeframe"
+    ],
+    "federal_hooks": [
+     "Transmitting promotional emails and investment solicitations across state lines via the internet",
+     "Soliciting over $500,000 in investor funds through interstate wire communications",
+     "Operation of an online scheme to defraud victims located across multiple states"
+    ],
+    "missing_info_questions": [
+     "What specific methods or payment channels were used by victims to transmit the $500,000?",
+     "In which specific states were the victims and perpetrator located?",
+     "Did the scheme involve specific financial institutions or cryptocurrency exchanges?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "18 USC 1341 frauds and swindles",
+     "fraud by wire radio or television",
+     "fraudulent cryptocurrency investment scheme interstate",
+     "scheme to defraud interstate email solicitation"
+    ]
+   },
+   "bank_robbery": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Armed robbery of a federally-insured bank followed by interstate flight.",
+    "summary": "Two armed individuals robbed a federally-insured bank of roughly $75,000 in cash after threatening customers and employees. Following the robbery, the suspects fled across state lines from California into Nevada. Law enforcement apprehended both individuals during a traffic stop three days later.",
+    "key_facts": [
+     "Two individuals entered a bank armed with firearms.",
+     "The targeted financial institution is federally insured.",
+     "The suspects threatened bank employees and customers.",
+     "Approximately $75,000 in cash was stolen.",
+     "The suspects fled across state lines from California to Nevada.",
+     "The suspects were apprehended three days later during a traffic stop."
+    ],
+    "relevant_entities": [
+     "Two suspects",
+     "Federally-insured bank",
+     "Bank employees",
+     "Bank customers",
+     "Law enforcement officers"
+    ],
+    "locations": [
+     "California",
+     "Nevada"
+    ],
+    "dates": [
+     "Three days after the robbery"
+    ],
+    "federal_hooks": [
+     "Robbery targeted a federally-insured financial institution",
+     "Suspects used firearms to threaten persons during bank robbery",
+     "Suspects fled across state lines from California to Nevada to avoid prosecution"
+    ],
+    "missing_info_questions": [
+     "Which federal agency insures the bank deposits (e.g., FDIC or NCUA)?",
+     "Were any specific firearms discharged or recovered during the arrest?",
+     "Were state or federal warrants issued prior to the traffic stop in Nevada?"
+    ],
+    "search_queries": [
+     "18 USC 2113 bank robbery",
+     "18 USC 924 firearm crime violence",
+     "armed bank robbery federally insured institution",
+     "interstate flight to avoid prosecution",
+     "theft of bank property over 1000"
+    ]
+   },
+   "identity_theft": {
+    "case_type": "criminal",
+    "legal_domain": "Identity Theft",
+    "primary_issue": "Unauthorized use of stolen Social Security number to open fraudulent accounts and make purchases.",
+    "summary": "An unknown perpetrator used the victim's stolen Social Security number and personal information to open multiple credit card and bank accounts. Over $50,000 in fraudulent online purchases were made across several states. The victim discovered the activity after being denied a loan due to damaged credit.",
+    "key_facts": [
+     "Victim's Social Security number and personal information were stolen",
+     "Perpetrator opened multiple unauthorized credit card accounts in victim's name",
+     "Perpetrator opened multiple unauthorized bank accounts in victim's name",
+     "Over $50,000 in fraudulent purchases were completed",
+     "Fraudulent transactions occurred across several states via online shopping sites",
+     "Victim suffered damaged credit as a result of the fraudulent accounts",
+     "Victim discovered the fraud upon being denied a loan"
+    ],
+    "relevant_entities": [
+     "Victim",
+     "Unknown perpetrator",
+     "Credit card issuers",
+     "Banks",
+     "Online shopping merchants",
+     "Loan provider"
+    ],
+    "locations": [
+     "several states",
+     "online shopping sites"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Fraudulent online purchases exceeding $50,000 conducted across several states",
+     "Misuse of a stolen Social Security number to establish unauthorized financial accounts",
+     "Unauthorized access and opening of accounts at commercial banking institutions"
+    ],
+    "missing_info_questions": [
+     "What specific dates or timeframes did the fraudulent account openings and purchases occur?",
+     "Which specific banks, credit card companies, or online retailers were used by the perpetrator?",
+     "Has a police report or identity theft report been filed with local law enforcement or the FTC?",
+     "Do you know the identity or location of the person who used your information?"
+    ],
+    "search_queries": [
+     "18 USC 1028 identity theft",
+     "18 USC 1029 access device fraud",
+     "18 USC 1344 bank fraud",
+     "fraudulent use of stolen social security number",
+     "online purchases unauthorized credit card interstate"
+    ]
+   },
+   "drug_trafficking": {
+    "case_type": "criminal",
+    "legal_domain": "Controlled Substances Law",
+    "primary_issue": "Interstate transportation and possession with intent to distribute 50 kilograms of cocaine.",
+    "summary": "An individual was intercepted at a border checkpoint while driving on commercial interstate highways from Texas to New York. Law enforcement discovered 50 kilograms of cocaine concealed within hidden vehicle compartments. The incident represents the individual's first criminal offense.",
+    "key_facts": [
+     "Transported 50 kilograms of cocaine",
+     "Traveled from Texas toward New York",
+     "Traveled on commercial interstate highways",
+     "Stopped at a border checkpoint",
+     "Drugs were concealed in hidden vehicle compartments",
+     "Individual has no prior criminal offenses"
+    ],
+    "relevant_entities": [
+     "Driver (Defendant)",
+     "Border Checkpoint Officers"
+    ],
+    "locations": [
+     "Texas",
+     "New York"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transporting controlled substances across state lines from Texas to New York",
+     "Using commercial interstate highways to move illegal narcotics",
+     "Interception and seizure conducted at a border checkpoint"
+    ],
+    "missing_info_questions": [
+     "Which specific agency operated the checkpoint where the vehicle was stopped?",
+     "Was the border checkpoint an international point of entry or an internal immigration checkpoint?",
+     "Has the individual been formally charged in federal or state court?"
+    ],
+    "search_queries": [
+     "21 USC 841 possession with intent distribute",
+     "21 USC 952 importation controlled substances",
+     "possession with intent to distribute cocaine",
+     "trafficking cocaine interstate highway",
+     "border checkpoint vehicle compartment search"
+    ]
+   },
+   "money_laundering": {
+    "case_type": "criminal",
+    "legal_domain": "Money Laundering",
+    "primary_issue": "Whether laundering illegal gambling proceeds through shell companies and structured deposits violates federal criminal law.",
+    "summary": "An individual allegedly created several shell entities to process over $2 million generated by illegal gambling activities. The individual structured cash deposits to evade mandatory currency reporting thresholds. Funds were subsequently transferred through financial institutions across multiple states to conceal their illicit origin.",
+    "key_facts": [
+     "An individual established multiple shell companies.",
+     "The shell companies processed over $2 million in proceeds.",
+     "The processed proceeds originated from illegal gambling operations.",
+     "Deposits were structured to evade currency reporting requirements.",
+     "Funds were transferred through multiple banks across different states to disguise their source."
+    ],
+    "relevant_entities": [
+     "Target Individual",
+     "Shell companies",
+     "Illegal gambling operations",
+     "Multiple interstate banks"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transfer of illegal gambling proceeds across state lines between multiple banks",
+     "Structuring bank deposits to evade federal Currency Transaction Reporting requirements",
+     "Operation of an illegal gambling business generating over $2 million in revenue"
+    ],
+    "missing_info_questions": [
+     "In which specific states and financial institutions did the transactions take place?",
+     "What were the exact dates or time period of the structuring and transfers?",
+     "What specific type of illegal gambling operation generated the proceeds?"
+    ],
+    "search_queries": [
+     "18 USC 1956 money laundering",
+     "31 USC 5324 structuring transactions",
+     "18 USC 1955 illegal gambling business",
+     "laundering of monetary instruments",
+     "evading currency reporting requirements",
+     "interstate transfer of gambling proceeds"
+    ]
+   },
+   "kidnapping": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Kidnapping involving interstate transportation of a child and an electronic ransom demand.",
+    "summary": "An individual abducted a minor child from a school located in Maryland and transported the victim into Pennsylvania. The perpetrator transmitted an email demanding a $100,000 ransom from the child's parents. Federal authorities located the suspect after three days, and the child was recovered without injury.",
+    "key_facts": [
+     "A child was abducted from a school in Maryland.",
+     "The suspect transported the abducted child across state lines to Pennsylvania.",
+     "A ransom demand of $100,000 was transmitted to the victim's parents.",
+     "The ransom demand was sent using email communications.",
+     "The abducted child was held for three days.",
+     "Federal authorities located the suspect and recovered the child unharmed."
+    ],
+    "relevant_entities": [
+     "Suspect",
+     "Victim (child)",
+     "Parents of victim",
+     "Maryland school",
+     "Federal authorities"
+    ],
+    "locations": [
+     "Maryland",
+     "Pennsylvania"
+    ],
+    "dates": [
+     "Three-day duration"
+    ],
+    "federal_hooks": [
+     "Transporting an abducted child from Maryland to Pennsylvania",
+     "Transmitting a ransom demand via email across interstate communication channels",
+     "Investigation and arrest conducted by federal law enforcement authorities"
+    ],
+    "missing_info_questions": [
+     "What specific federal agency investigated and apprehended the suspect?",
+     "Was any physical harm, weapon, or additional instrumentality used during the abduction?",
+     "Are there any prior relationships or custody disputes between the suspect and the victim's family?"
+    ],
+    "search_queries": [
+     "18 USC 1201 kidnapping",
+     "18 USC 875 interstate ransom demand",
+     "kidnapping across state lines",
+     "interstate transmission of ransom demand",
+     "transporting abducted child across state lines"
+    ]
+   },
+   "tax_evasion": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Tax Law",
+    "primary_issue": "Whether intentional underreporting of income, fraudulent deductions, and unpaid payroll taxes constitute criminal tax evasion.",
+    "summary": "A business owner allegedly concealed over $800,000 in revenue from the Internal Revenue Service across a five-year timeframe. The individual generated fictitious invoices and expense documentation to claim unearned tax deductions. Additionally, the owner maintained dual accounting records and failed to remit federal employment taxes for 15 employees.",
+    "key_facts": [
+     "Business owner failed to report over $800,000 in income over five years",
+     "Owner created false invoices to claim fraudulent deductions",
+     "Owner fabricated expense records to support improper deductions",
+     "Owner failed to pay employment taxes for 15 employees",
+     "Owner maintained two sets of accounting books to conceal income from the IRS"
+    ],
+    "relevant_entities": [
+     "Business owner",
+     "Internal Revenue Service (IRS)",
+     "Employees (15 individuals)"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "Five-year period (specific dates unspecified)"
+    ],
+    "federal_hooks": [
+     "Concealment of taxable income from the Internal Revenue Service",
+     "Willful failure to collect, account for, or pay federal employment taxes",
+     "Submission of false invoices and records to claim fraudulent federal tax deductions"
+    ],
+    "missing_info_questions": [
+     "What specific tax years encompass the five-year period of alleged non-reporting?",
+     "Were federal tax returns actually filed containing the fraudulent deductions and underreported income, or were returns omitted entirely?",
+     "In which federal judicial district or state was the business operating?"
+    ],
+    "search_queries": [
+     "26 USC 7201 tax evasion",
+     "26 USC 7206 false returns statements",
+     "willful failure to collect or pay tax",
+     "keeping double sets of books fraud",
+     "fraudulent deductions false invoices tax"
+    ]
+   }
+  },
+  "synthetic": {
+   "mail_fraud_scheme": {
+    "case_type": "criminal",
+    "legal_domain": "Mail Fraud",
+    "primary_issue": "Whether mailing fake lottery notices to obtain fees constitutes federal mail fraud.",
+    "summary": "An individual mailed thousands of fraudulent letters falsely informing recipients they had won an unentered lottery. Recipients were instructed to mail fee payments to an out-of-state address to claim their supposed winnings. The operation acquired over $200,000 before it was reported to law enforcement authorities.",
+    "key_facts": [
+     "An individual sent out thousands of letters to recipients.",
+     "The letters claimed recipients had won a lottery they never entered.",
+     "Letters instructed recipients to send a fee via mail to claim the prize.",
+     "Fee payments were directed to an address located in another state.",
+     "The fraudulent scheme collected over $200,000.",
+     "The scheme was reported to the authorities."
+    ],
+    "relevant_entities": [
+     "Individual / Perpetrator",
+     "Letter recipients / Victims",
+     "Law enforcement authorities"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Use of the United States mail system to transmit fraudulent lottery notices",
+     "Mailing fee payments across state lines to an out-of-state address"
+    ],
+    "missing_info_questions": [
+     "What specific postal or delivery service was used to send the letters and receive the funds?",
+     "In which specific states were the letters mailed from and received?",
+     "What specific law enforcement agency received the report?"
+    ],
+    "search_queries": [
+     "18 USC 1341 mail fraud",
+     "18 USC 1342 fictitious name address",
+     "frauds and swindles lottery mail",
+     "scheme to defraud mail prize fee"
+    ]
+   },
+   "bank_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Financial Crimes",
+    "primary_issue": "Fraudulent scheme involving forged identification and counterfeit checks against a federally insured bank resulting in over $150,000 in losses.",
+    "summary": "An individual forged identification documents to open an account at a federally insured financial institution. The individual deposited counterfeit checks and subsequently withdrew funds across multiple states before detection. The scheme resulted in a financial loss to the institution exceeding $150,000.",
+    "key_facts": [
+     "An individual forged identification documents.",
+     "The forged identification was used to open a bank account.",
+     "The bank account was opened at a federally insured institution.",
+     "Counterfeit checks were deposited into the account.",
+     "Funds were withdrawn from various states prior to fraud detection.",
+     "Total financial loss to the bank exceeded $150,000."
+    ],
+    "relevant_entities": [
+     "Individual who opened the account",
+     "Federally insured bank"
+    ],
+    "locations": [
+     "Various states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Account opened and defrauded at a federally insured financial institution",
+     "Funds withdrawn across multiple state lines following fraudulent deposits"
+    ],
+    "missing_info_questions": [
+     "What specific identification documents were forged or misused?",
+     "What method was used to withdraw funds across various states?",
+     "What were the specific dates and jurisdictions where the withdrawals occurred?"
+    ],
+    "search_queries": [
+     "18 USC 1344 bank fraud",
+     "18 USC 1028 fraud identification documents",
+     "18 USC 513 counterfeit securities",
+     "bank fraud federally insured institution",
+     "counterfeit check deposit interstate withdrawal"
+    ]
+   },
+   "wire_tapping": {
+    "case_type": "criminal",
+    "legal_domain": "Wiretapping Law",
+    "primary_issue": "Interception and recording of telephone calls between parties in different states without consent.",
+    "summary": "An individual installed equipment to intercept telephone calls between two parties located in different states without their consent. The unauthorized wiretapping operation was uncovered after one of the targeted parties reported the matter to the FBI. An investigation revealed that the defendant had recorded over 100 conversations.",
+    "key_facts": [
+     "An individual set up equipment to intercept telephone calls.",
+     "The intercepted telephone calls were between two parties located in different states.",
+     "The telephone calls were intercepted without the consent of the parties.",
+     "One of the parties filed a formal complaint with the FBI.",
+     "The defendant recorded over 100 telephone conversations."
+    ],
+    "relevant_entities": [
+     "Defendant (Individual intercepting calls)",
+     "Calling Party A",
+     "Calling Party B",
+     "Federal Bureau of Investigation (FBI)"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Interception of telephone communications between parties residing in different states",
+     "Investigation of unauthorized wiretapping conducted by the Federal Bureau of Investigation"
+    ],
+    "missing_info_questions": [
+     "In which specific states were the communicating parties and the intercepting equipment located?",
+     "What specific equipment or devices were utilized to intercept the telephone calls?",
+     "Were any of the recorded conversations disclosed, transmitted, or used for any purpose?"
+    ],
+    "search_queries": [
+     "18 USC 2511 interception wire communications",
+     "interception and disclosure of wire oral communications",
+     "illegal wiretapping telephone calls without consent",
+     "intercepting telephone communications across state lines",
+     "18 USC interception of wire communications"
+    ]
+   },
+   "cybercrime": {
+    "case_type": "criminal",
+    "legal_domain": "Cybercrime",
+    "primary_issue": "Unauthorized access to a federally insured bank database and interstate sale of stolen Social Security numbers.",
+    "summary": "A hacker obtained unauthorized access to a database operated by a federally insured bank and stole thousands of Social Security numbers. The individual subsequently sold the stolen personal data on the dark web to buyers across multiple states. The data breach impacted bank customers in several states and triggered an investigation by federal authorities.",
+    "key_facts": [
+     "A hacker accessed a bank database without authorization.",
+     "The target bank is federally insured.",
+     "Thousands of Social Security numbers were stolen from the database.",
+     "The stolen personal data was sold on the dark web.",
+     "Data transactions involved buyers across state lines.",
+     "Customers residing in multiple states were affected by the breach.",
+     "Federal authorities initiated an investigation into the breach and sales."
+    ],
+    "relevant_entities": [
+     "Hacker",
+     "Federally insured bank",
+     "Bank customers",
+     "Dark web buyers",
+     "Federal law enforcement authorities"
+    ],
+    "locations": [
+     "Multiple states",
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Unauthorized computer access targeting a federally insured financial institution",
+     "Interstate trafficking and sale of stolen Social Security numbers on the dark web",
+     "Criminal data breach impacting victims across multiple states under federal jurisdiction"
+    ],
+    "missing_info_questions": [
+     "What specific federal investigative agency is handling the inquiry?",
+     "When did the unauthorized database access and subsequent sales take place?",
+     "What identity or location information is known regarding the hacker and buyers?"
+    ],
+    "search_queries": [
+     "18 USC 1030 computer fraud abuse",
+     "18 USC 1028 fraud identification documents",
+     "unauthorized access financial institution computer",
+     "trafficking stolen social security numbers",
+     "interstate sale stolen personal information"
+    ]
+   },
+   "drug_possession": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Interstate transportation and possession with intent to distribute methamphetamine",
+    "summary": "A person was stopped by law enforcement during a traffic stop and found to be transporting a large quantity of methamphetamine hidden in their vehicle trunk. An investigation established that the individual routinely traveled across state lines to distribute controlled substances. The conduct involves potential federal drug trafficking charges under the Controlled Substances Act.",
+    "key_facts": [
+     "An individual was stopped by law enforcement officers during a traffic stop.",
+     "Law enforcement officers searched the vehicle and discovered drugs hidden in the trunk.",
+     "The controlled substance found was a large quantity of methamphetamine.",
+     "The individual was transporting the methamphetamine across state lines.",
+     "An investigation revealed regular trips between states to distribute the controlled substance."
+    ],
+    "relevant_entities": [
+     "Driver/Transporting Individual",
+     "Law Enforcement Officers"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transporting methamphetamine across state lines",
+     "Interstate travel for the distribution of controlled substances",
+     "Possession with intent to distribute a Schedule II controlled substance"
+    ],
+    "missing_info_questions": [
+     "What specific states were involved in the travel?",
+     "What was the exact measured quantity or weight of the methamphetamine seized?",
+     "Was the stop conducted by state, local, or federal law enforcement officers?",
+     "What was the stated legal justification or probable cause for searching the trunk?",
+     "Were any firearms or other contraband found in the vehicle?"
+    ],
+    "search_queries": [
+     "21 USC 841 distribution methamphetamine",
+     "interstate transportation of controlled substances",
+     "possession with intent to distribute methamphetamine",
+     "trafficking methamphetamine across state lines",
+     "21 USC 846 conspiracy controlled substances"
+    ]
+   },
+   "child_pornography": {
+    "case_type": "unclear",
+    "legal_domain": "criminal law",
+    "primary_issue": "Assistant cannot analyze topics describing minors as sexual subjects.",
+    "summary": "The input describes allegations involving minors as sexual subjects. In accordance with safety policies, the assistant cannot analyze this topic or process intake for it.",
+    "key_facts": [
+     "User input describes distribution of illicit material involving minors",
+     "Assistant is restricted from analyzing topics describing minors as sexual subjects"
+    ],
+    "relevant_entities": [
+     "Unknown individual",
+     "Law enforcement"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [],
+    "missing_info_questions": [
+     "The assistant cannot analyze topics describing minors as sexual subjects."
+    ],
+    "search_queries": []
+   },
+   "stolen_property": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Interstate transportation of stolen retail property linked to an organized theft ring.",
+    "summary": "An individual was arrested during a routine traffic stop after law enforcement discovered high-end retail electronics in their vehicle. The property had been stolen from a retail store and was being transported across state lines. A subsequent investigation indicated the individual operated an organized retail theft ring.",
+    "key_facts": [
+     "A person was stopped by law enforcement during a routine traffic check.",
+     "Stolen high-end electronics taken from a retail store were discovered in the vehicle.",
+     "The individual was transporting the stolen merchandise across state lines.",
+     "The driver was arrested by law enforcement.",
+     "An investigation revealed the individual was operating a theft ring."
+    ],
+    "relevant_entities": [
+     "Arrested individual",
+     "Law enforcement agency",
+     "Retail store victim",
+     "Theft ring members"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transporting stolen retail goods across state lines in a vehicle",
+     "Operating an interstate retail theft ring involving transported goods"
+    ],
+    "missing_info_questions": [
+     "What was the estimated total dollar value of the stolen electronics?",
+     "Which specific states were involved in the interstate transport?",
+     "Has the individual been formally charged in federal or state court?"
+    ],
+    "search_queries": [
+     "18 USC 2314 interstate transportation stolen goods",
+     "18 USC 2315 sale receipt stolen goods",
+     "interstate transportation of stolen property",
+     "conspiracy organized retail theft interstate"
+    ]
+   },
+   "money_laundering": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Interstate laundering of monetary proceeds derived from unlawful drug sales.",
+    "summary": "An individual conducted a money laundering operation utilizing proceeds generated from illegal narcotics sales. Large sums of money were transferred across multiple bank accounts in various states to disguise the illicit origin of the funds. Federal law enforcement tracked these financial transactions as they moved across state lines.",
+    "key_facts": [
+     "An individual operated a money laundering scheme.",
+     "The funds involved were proceeds from illegal drug sales.",
+     "Large sums of money were transferred through various bank accounts.",
+     "The bank accounts used were located across different states.",
+     "The transfers were intended to conceal the true origin of the funds.",
+     "Federal investigators tracked the financial transactions across state lines."
+    ],
+    "relevant_entities": [
+     "Target individual",
+     "Financial institutions / banks",
+     "Federal investigators"
+    ],
+    "locations": [
+     "Multiple U.S. states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Funds transferred across state lines through multi-state bank accounts",
+     "Proceeds generated from illegal drug sales violating federal controlled substances laws",
+     "Financial transactions investigated by federal law enforcement agencies"
+    ],
+    "missing_info_questions": [
+     "What specific controlled substances were sold to generate the illicit proceeds?",
+     "What specific financial institutions and transaction methods were utilized?",
+     "What was the total dollar amount involved in the laundered transactions?",
+     "Have formal federal charges or indictments been filed against the individual?"
+    ],
+    "search_queries": [
+     "18 USC 1956 laundering monetary instruments",
+     "18 USC 1957 monetary transactions unlawful activity",
+     "21 USC 841 controlled substances proceeds",
+     "laundering of proceeds from illegal drug sales",
+     "interstate bank account transfers conceal origin"
+    ]
+   },
+   "human_trafficking": {
+    "case_type": "criminal",
+    "legal_domain": "Human Trafficking",
+    "primary_issue": "Interstate trafficking of individuals for forced labor and sexual exploitation using fraudulent documents.",
+    "summary": "A suspect was arrested following federal intervention based on citizen tips regarding human trafficking. The suspect allegedly transported victims across state lines for forced labor and sexual exploitation. Fraudulent documentation was utilized by the suspect to facilitate the interstate movement of the victims.",
+    "key_facts": [
+     "Suspect was arrested for trafficking individuals.",
+     "Trafficking involved forced labor and sexual exploitation.",
+     "Victims were transported across state lines.",
+     "Suspect used fraudulent documentation to facilitate victim movement.",
+     "Federal authorities intervened following tips from concerned citizens."
+    ],
+    "relevant_entities": [
+     "Suspect",
+     "Trafficking victims",
+     "Federal authorities",
+     "Concerned citizens"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Moving trafficking victims across state lines for exploitation",
+     "Use of fraudulent documentation to facilitate interstate transport of individuals",
+     "Intervention and investigation conducted by federal law enforcement authorities"
+    ],
+    "missing_info_questions": [
+     "What specific states were involved in the interstate transport of the victims?",
+     "What specific types of fraudulent documentation were created or used?",
+     "Were any of the victims minors or foreign nationals?",
+     "What specific federal agencies were involved in the arrest?"
+    ],
+    "search_queries": [
+     "18 USC 1589 forced labor",
+     "18 USC 1590 trafficking with respect",
+     "18 USC 1591 sex trafficking",
+     "interstate transportation for forced labor",
+     "fraudulent documents to facilitate trafficking"
+    ]
+   },
+   "firearms_trafficking": {
+    "case_type": "criminal",
+    "legal_domain": "Firearms Offenses",
+    "primary_issue": "Unlicensed interstate purchase, trafficking, and sale of firearms.",
+    "summary": "An individual was arrested for purchasing firearms in one state and selling them without a federal license in another state. The person was reportedly connected to a broader interstate trafficking ring providing firearms to criminals. Federal authorities intervened following multiple violent incidents involving the transferred weapons.",
+    "key_facts": [
+     "Person purchased firearms in one state",
+     "Person sold firearms in another state",
+     "Sales occurred without a federal firearms license",
+     "Person participated in a larger trafficking operation",
+     "Trafficking operation supplied firearms to criminals across state lines",
+     "Violent incidents were linked to the trafficked firearms",
+     "Federal authorities initiated an investigation and made an arrest"
+    ],
+    "relevant_entities": [
+     "Arrested individual",
+     "Trafficking operation participants",
+     "Criminal firearm purchasers",
+     "Federal law enforcement authorities"
+    ],
+    "locations": [
+     "Purchasing state (unspecified)",
+     "Selling state (unspecified)"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Interstate transportation and unlicensed sale of firearms across state lines",
+     "Operation of an interstate firearm trafficking network lacking federal licensing"
+    ],
+    "missing_info_questions": [
+     "In which specific states were the firearms purchased and subsequently sold?",
+     "How many total firearms were purchased, transported, or sold?",
+     "What specific federal charges have been filed by the authorities?",
+     "Are there formal conspiracy charges against co-conspirators in the trafficking network?"
+    ],
+    "search_queries": [
+     "18 USC 922 unlawful firearm acts",
+     "18 USC 924 penalties firearms trafficking",
+     "unlicensed dealing in firearms interstate",
+     "firearms trafficking across state lines",
+     "interstate firearm sales without license"
+    ]
+   },
+   "counterfeit_currency": {
+    "case_type": "criminal",
+    "legal_domain": "Counterfeiting and Forgery",
+    "primary_issue": "Production and interstate distribution of counterfeit currency following a federal investigation.",
+    "summary": "A group of individuals engaged in producing and distributing counterfeit currency using sophisticated printing methods. They circulated the fake bills across multiple cities and state lines. A federal investigation traced the counterfeit money back to the individuals and dismantled the operation.",
+    "key_facts": [
+     "A group of individuals produced counterfeit currency.",
+     "The individuals utilized sophisticated printing techniques to manufacture fake bills.",
+     "The counterfeit currency was distributed and circulated across state lines.",
+     "The fake bills were circulated in various cities.",
+     "A federal investigation traced the counterfeit money back to the individuals.",
+     "The counterfeiting operation was dismantled by authorities."
+    ],
+    "relevant_entities": [
+     "Group of individuals",
+     "Federal law enforcement investigators"
+    ],
+    "locations": [
+     "Various cities across multiple states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Counterfeiting obligations or securities of the United States",
+     "Distributing and passing counterfeit United States currency across state lines",
+     "Investigation and enforcement conducted by federal law enforcement agencies"
+    ],
+    "missing_info_questions": [
+     "What specific denominations and types of currency were being counterfeited?",
+     "What specific federal investigative agency (e.g., U.S. Secret Service) led the operation?",
+     "Have formal federal indictments or charges been filed against the identified individuals?"
+    ],
+    "search_queries": [
+     "18 USC 471 obligations of United States",
+     "18 USC 472 uttering counterfeit obligations",
+     "counterfeiting and forging currency obligations",
+     "manufacturing and distributing counterfeit bills interstate"
+    ]
+   },
+   "environmental_crime": {
+    "case_type": "unclear",
+    "legal_domain": "Environmental Law",
+    "primary_issue": "Illegal dumping of hazardous waste into an interstate river violating federal environmental laws.",
+    "summary": "An industrial facility allegedly dumped hazardous waste into a river flowing across multiple state lines. Following an investigation by the Environmental Protection Agency, the facility faced charges for endangering public health and the environment. It remains unclear whether the resulting charges are civil enforcement actions, criminal prosecutions, or administrative proceedings.",
+    "key_facts": [
+     "An industrial facility dumped hazardous waste into a river.",
+     "The dumping activity was conducted illegally.",
+     "The affected river flows through multiple states.",
+     "The discharge violated federal environmental laws.",
+     "The Environmental Protection Agency conducted a significant investigation.",
+     "The facility was charged with multiple violations for endangering public health and the environment."
+    ],
+    "relevant_entities": [
+     "Industrial facility",
+     "Environmental Protection Agency (EPA)"
+    ],
+    "locations": [
+     "Multi-state river"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Discharge of pollutants into an interstate navigable river",
+     "Investigation and charges brought by the Environmental Protection Agency under federal environmental statutes"
+    ],
+    "missing_info_questions": [
+     "Are the charges criminal indictments, civil enforcement complaints, or administrative penalties?",
+     "What specific hazardous substances or wastes were discharged into the river?",
+     "What specific federal statutes were cited in the charges (e.g., Clean Water Act, RCRA)?"
+    ],
+    "search_queries": [
+     "33 USC 1319 Clean Water Act enforcement",
+     "42 USC 6928 hazardous waste disposal penalties",
+     "illegal discharge hazardous waste into water",
+     "knowing endangerment hazardous waste discharge",
+     "pollutant discharge into interstate river"
+    ]
+   },
+   "credit_card_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Cybercrime",
+    "primary_issue": "Nationwide phishing scheme obtaining stolen credit cards for online purchases exceeding $100,000.",
+    "summary": "An individual targeted victims nationwide with phishing emails to obtain credit card information. The suspect used this stolen information to make online purchases exceeding $100,000 across multiple states. Federal law enforcement initiated an investigation following fraud reports from victims.",
+    "key_facts": [
+     "Suspect sent phishing emails to victims nationwide",
+     "Suspect obtained credit card information through phishing emails",
+     "Suspect used stolen credit card information to make online purchases",
+     "Transactions were made from various states",
+     "Total charges accumulated to over $100,000",
+     "Victims reported the fraudulent activity to authorities",
+     "Federal agents became involved in the investigation"
+    ],
+    "relevant_entities": [
+     "Suspect",
+     "Victims nationwide",
+     "Credit card issuers",
+     "Online retailers",
+     "Federal law enforcement agents"
+    ],
+    "locations": [
+     "various states nationwide"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Phishing emails transmitted nationwide across state lines",
+     "Online credit card transactions conducted across multiple states exceeding $100,000",
+     "Federal law enforcement agents investigating multi-state access device fraud"
+    ],
+    "missing_info_questions": [
+     "What specific federal law enforcement agency is handling the investigation?",
+     "Were electronic wire communications or internet servers located in different states or countries used in the scheme?",
+     "Did the scheme involve the use of unauthorized access devices affecting interstate commerce under 18 U.S.C. 1029?"
+    ],
+    "search_queries": [
+     "18 USC 1029 access device fraud",
+     "18 USC 1343 wire fraud",
+     "fraud in connection with access devices",
+     "stolen credit card information online purchases",
+     "phishing emails interstate commerce"
+    ]
+   },
+   "computer_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Cybercrime",
+    "primary_issue": "Unauthorized computer network access and interstate sale of stolen proprietary customer information.",
+    "summary": "A former employee gained unauthorized access to a company's computer network to extract sensitive data, including customer records. The stolen data was subsequently sold to commercial competitors operating across multiple states. This conduct implicates federal computer fraud laws and has prompted significant legal proceedings.",
+    "key_facts": [
+     "An individual was formerly employed by the victim company",
+     "The former employee accessed the company computer network without authorization",
+     "Sensitive company data including customer information was stolen",
+     "The stolen customer data was sold to competitors",
+     "The purchasing competitors operate in different states",
+     "The incident involved violations of federal computer fraud laws"
+    ],
+    "relevant_entities": [
+     "Former employee",
+     "Employer company",
+     "Competitors in different states",
+     "Company computer network"
+    ],
+    "locations": [
+     "different states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Unauthorized access to a protected computer network to obtain information of value",
+     "Sale of stolen commercial data to competitors across state lines"
+    ],
+    "missing_info_questions": [
+     "Is the current legal action a federal criminal prosecution, a civil lawsuit, or both?",
+     "What specific monetary loss or valuation is associated with the stolen customer data?"
+    ],
+    "search_queries": [
+     "18 USC 1030 fraud related activity computers",
+     "18 USC 1832 theft of trade secrets",
+     "fraud and related activity in connection with computers",
+     "unauthorized computer access obtain information",
+     "interstate sale of stolen trade secrets competitors"
+    ]
+   },
+   "trade_secrets": {
+    "case_type": "criminal",
+    "legal_domain": "Intellectual Property Criminal",
+    "primary_issue": "Whether an employee committed federal economic espionage or theft of trade secrets by transferring proprietary data.",
+    "summary": "An employee of a technology company allegedly stole proprietary trade secrets and sought to sell them to an entity based abroad. The illicit activity involved transferring confidential corporate data across state boundaries. The company discovered the suspicious behavior and notified federal authorities.",
+    "key_facts": [
+     "An employee worked for a tech company possessing proprietary trade secrets.",
+     "The employee stole the proprietary trade secrets from the company.",
+     "The employee attempted to sell the stolen trade secrets to a foreign entity.",
+     "The data theft involved transferring proprietary data across state lines.",
+     "The tech company noticed suspicious activity regarding the data.",
+     "Federal authorities were alerted to the conduct."
+    ],
+    "relevant_entities": [
+     "Employee",
+     "Tech company (Employer)",
+     "Foreign entity",
+     "Federal authorities"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Employee transferred proprietary data across state lines",
+     "Attempted sale of trade secrets to a foreign entity",
+     "Alleged violation of federal intellectual property and trade secret protection laws"
+    ],
+    "missing_info_questions": [
+     "What specific type of proprietary trade secrets or technical data was taken?",
+     "Which foreign entity or foreign government was the employee attempting to sell the data to?",
+     "What specific federal law enforcement agencies have been notified or are investigating?"
+    ],
+    "search_queries": [
+     "18 USC 1831 economic espionage",
+     "18 USC 1832 theft trade secrets",
+     "interstate transmission of stolen property",
+     "trade secrets transferred foreign entity"
+    ]
+   },
+   "social_media_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "White Collar Crime",
+    "primary_issue": "Multi-state fraudulent cryptocurrency investment scheme conducted via social media resulting in $300,000 loss.",
+    "summary": "An individual established fraudulent social media accounts promising substantial returns on cryptocurrency investments to solicit money from victims in multiple states. The scheme resulted in nearly $300,000 defrauded from investors before it was detected. Federal authorities initiated an investigation following multiple victim complaints.",
+    "key_facts": [
+     "Individual created fake social media accounts",
+     "Promised high returns on cryptocurrency investments",
+     "Solicited investment funds from individuals across multiple states",
+     "Defrauded victims out of approximately $300,000",
+     "Multiple complaints filed by victims",
+     "Federal authorities became involved in the investigation"
+    ],
+    "relevant_entities": [
+     "Perpetrator",
+     "Victim investors",
+     "Social media platforms",
+     "Federal law enforcement agencies"
+    ],
+    "locations": [
+     "multiple states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Solicitation of funds from individuals located across multiple states via the internet",
+     "Use of interstate social media networks to execute fraudulent investment scheme",
+     "Investigation initiated by federal law enforcement authorities following widespread complaints"
+    ],
+    "missing_info_questions": [
+     "Which specific federal agencies are conducting the investigation?",
+     "What methods or financial networks were used to transmit the $300,000 from victims?",
+     "Over what timeframe were the fraudulent solicitations and transfers conducted?",
+     "Have formal federal charges or an indictment been filed against the individual?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "fraud by wire radio or television",
+     "fraudulent cryptocurrency investment scheme",
+     "interstate solicitation fraud social media",
+     "18 USC securities and commodities fraud"
+    ]
+   },
+   "securities_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Securities Fraud",
+    "primary_issue": "Scheme to manipulate stock prices via false interstate communications causing investor losses.",
+    "summary": "An individual conducted a scheme to manipulate stock prices by disseminating false company information via interstate communications. This conduct caused substantial financial losses to investors across multiple states. The matter is currently under investigation by the SEC and federal law enforcement agencies.",
+    "key_facts": [
+     "Individual engaged in a scheme to manipulate stock prices",
+     "Disseminated false information regarding companies",
+     "Used interstate communications to spread the false information",
+     "Investors across several states incurred significant financial losses",
+     "Securities and Exchange Commission initiated an investigation",
+     "Federal law enforcement authorities initiated an investigation"
+    ],
+    "relevant_entities": [
+     "Individual actor",
+     "Targeted companies",
+     "Impacted investors",
+     "Securities and Exchange Commission (SEC)",
+     "Federal law enforcement agencies"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Dissemination of false company information through interstate communications facilities",
+     "Securities fraud impacting investors residing across multiple states",
+     "Targeting of publicly traded company stock prices under federal jurisdiction"
+    ],
+    "missing_info_questions": [
+     "Which specific communications media were utilized to disseminate the false information?",
+     "Are the targeted stocks registered on a national securities exchange?",
+     "Has an indictment or formal civil enforcement complaint been filed?",
+     "What is the estimated total financial loss suffered by investors?"
+    ],
+    "search_queries": [
+     "15 USC 78j manipulative deceptive devices",
+     "18 USC 1343 fraud wire radio television",
+     "18 USC 1348 securities commodities fraud",
+     "manipulation of security prices interstate commerce",
+     "securities fraud false statements stock manipulation"
+    ]
+   },
+   "federal_tax_evasion": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Tax Law",
+    "primary_issue": "Whether a business owner committed federal tax evasion by concealing income across multi-state bank accounts.",
+    "summary": "A business owner allegedly underreported income and failed to pay taxes owed to the Internal Revenue Service. Financial activities were concealed using multiple bank accounts established across different states. A federal investigation uncovered a scheme resulting in an avoidance of over $500,000 in owed taxes.",
+    "key_facts": [
+     "A business owner underreported their income.",
+     "The business owner failed to pay taxes owed to the Internal Revenue Service.",
+     "Multiple bank accounts across different states were used to conceal financial activities.",
+     "A federal investigation was launched into the financial conduct.",
+     "The investigation uncovered a scheme to avoid paying over $500,000 in federal taxes."
+    ],
+    "relevant_entities": [
+     "Business owner",
+     "Internal Revenue Service (IRS)",
+     "Financial institutions / banks"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Investigation conducted by the federal Internal Revenue Service into unpaid federal taxes",
+     "Scheme specifically targeted avoidance of more than $500,000 in federal tax obligations",
+     "Use of multi-state bank accounts to conceal financial assets from federal tax authorities"
+    ],
+    "missing_info_questions": [
+     "What specific tax years or filing periods were involved in the alleged underreporting?",
+     "Were fraudulent tax returns formally filed, or was there a complete failure to file?",
+     "Has a formal indictment, criminal complaint, or civil tax assessment been filed?"
+    ],
+    "search_queries": [
+     "26 USC 7201 tax evasion",
+     "26 USC 7206 fraud and false statements",
+     "willful attempt to evade or defeat tax",
+     "failure to pay tax underreporting income scheme",
+     "concealing income multi state bank accounts"
+    ]
+   },
+   "internet_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Cybercrime",
+    "primary_issue": "Whether using fake websites to obtain personal information across states constitutes federal wire fraud and identity theft.",
+    "summary": "A group of hackers engaged in a phishing campaign using fraudulent websites to capture personal and financial data from victims across multiple states. The individuals subsequently utilized the stolen data to perpetrate identity theft and financial fraud. These activities resulted in federal criminal charges being brought against the actors.",
+    "key_facts": [
+     "A group of hackers operated a phishing scheme.",
+     "The hackers set up fake websites to trick individuals.",
+     "Victims were deceived into providing personal and financial information.",
+     "The scheme targeted individuals residing across multiple states.",
+     "The stolen information was used to commit identity theft.",
+     "The stolen information was used to commit financial fraud.",
+     "Federal charges were filed against the perpetrators."
+    ],
+    "relevant_entities": [
+     "Group of hackers",
+     "Victims / individuals",
+     "Federal prosecutors / Law enforcement"
+    ],
+    "locations": [
+     "Multiple states across the United States"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Phishing scheme targeting individuals across several states via the internet",
+     "Use of fake websites in interstate commerce to obtain financial records",
+     "Federal criminal charges filed for multi-state identity theft"
+    ],
+    "missing_info_questions": [
+     "What specific federal statutes were cited in the charging document or indictment?",
+     "What specific financial institutions or systems were accessed using the stolen information?",
+     "In which federal district court was the case filed?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "18 USC 1028 fraud identification documents",
+     "18 USC 1028A aggravated identity theft",
+     "phishing scheme interstate fake websites fraud",
+     "18 USC 1030 computer fraud abuse"
+    ]
+   },
+   "extortion": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Extortion of a business via interstate communications demanding payment under threat of releasing sensitive information.",
+    "summary": "An individual demanded a large payment from a business under threat of publicly releasing sensitive company information. These extortionate threats were transmitted via interstate phone calls and emails. The victim reported the matter to the FBI, leading to federal extortion charges.",
+    "key_facts": [
+     "An individual threatened to release sensitive business information to the public.",
+     "The individual demanded a large payment from the business to withhold the information.",
+     "Threats were communicated using phone calls across state lines.",
+     "Threats were communicated using emails transmitted across state lines.",
+     "The victim business reported the extortion scheme to the FBI.",
+     "Federal criminal charges for extortion were initiated."
+    ],
+    "relevant_entities": [
+     "Accused individual",
+     "Victim business",
+     "Federal Bureau of Investigation (FBI)"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Threatening communications transmitted via interstate phone calls and emails to extort money"
+    ],
+    "missing_info_questions": [
+     "What specific amount of money was demanded by the individual?",
+     "Across which specific states were the phone calls and emails transmitted?",
+     "What specific federal statutes were charged in the indictment or complaint?"
+    ],
+    "search_queries": [
+     "18 USC 875 interstate communications threats",
+     "18 USC 1951 extortion commerce",
+     "interstate transmission of extortionate threat",
+     "extortion sensitive business information payment",
+     "threat to injure reputation interstate commerce"
+    ]
+   },
+   "federal_election_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Election Law",
+    "primary_issue": "Whether individuals unlawfully tampered with voting machines during a federal election across multiple states.",
+    "summary": "A group of individuals allegedly tampered with voting machines during a federal election in an attempt to alter voting results across multiple states. The Federal Bureau of Investigation initiated an investigation after reports of voting irregularities were made. The incident prompted concerns regarding national election integrity.",
+    "key_facts": [
+     "A group of individuals was accused of tampering with voting machines.",
+     "The alleged tampering occurred during a federal election.",
+     "The individuals allegedly attempted to alter election results in multiple states.",
+     "Reports of irregularities were submitted to law enforcement.",
+     "The FBI launched an investigation in response to the reports."
+    ],
+    "relevant_entities": [
+     "Accused individuals",
+     "Federal Bureau of Investigation (FBI)",
+     "Voting machine systems",
+     "State election authorities"
+    ],
+    "locations": [
+     "Multiple states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Tampering with voting machines used in a federal election",
+     "Attempting to alter federal election results across multiple states",
+     "Investigation by the Federal Bureau of Investigation into federal election offenses"
+    ],
+    "missing_info_questions": [
+     "Which specific states and jurisdictions were affected?",
+     "What specific methods or technologies were used to tamper with the voting machines?",
+     "Have specific federal criminal charges or indictments been filed against the individuals?"
+    ],
+    "search_queries": [
+     "52 USC voting machine tampering",
+     "18 USC election fraud conspiracy",
+     "tampering with voting equipment federal election",
+     "alter election results computer fraud"
+    ]
+   },
+   "wire_fraud_investment": {
+    "case_type": "criminal",
+    "legal_domain": "White Collar Crime",
+    "primary_issue": "Whether interstate solicitation of investment funds under false pretenses constitutes federal wire fraud.",
+    "summary": "An individual was charged with wire fraud after soliciting investments for a fraudulent real estate venture using interstate calls and emails. High financial returns were promised to investors, but the individual diverted the funds toward personal expenses. Reports of financial losses from victims across multiple states resulted in a federal investigation.",
+    "key_facts": [
+     "An individual solicited investments in a phony real estate venture.",
+     "The solicitation was conducted via interstate telephone calls and emails.",
+     "Investors were promised high financial returns on their investments.",
+     "Invested funds were diverted and used for personal expenses.",
+     "Victims residing in multiple states reported financial losses.",
+     "A federal investigation was initiated following the victim reports.",
+     "The individual was formally charged with wire fraud."
+    ],
+    "relevant_entities": [
+     "Defendant (Individual charged)",
+     "Investors/Victims",
+     "Federal investigative agency"
+    ],
+    "locations": [
+     "multiple states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Use of interstate telephone calls and emails to solicit fraudulent investments",
+     "Victims located across multiple states sustaining financial loss"
+    ],
+    "missing_info_questions": [
+     "What specific federal investigative agency is handling the case?",
+     "In which federal judicial district was the indictment or charge filed?",
+     "What is the total monetary amount of investor funds allegedly misappropriated?",
+     "Over what specific time period did the alleged calls, emails, and transfers take place?"
+    ],
+    "search_queries": [
+     "18 USC 1343",
+     "wire fraud interstate commerce",
+     "fraud by wire radio or television",
+     "real estate investment scheme fraud",
+     "solicitation false pretenses personal expenses"
+    ]
+   },
+   "drug_distribution": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Interstate distribution of cocaine discovered during a traffic stop resulting in federal criminal charges.",
+    "summary": "An individual was charged with distributing cocaine across state lines following a traffic stop. Law enforcement discovered packages containing the controlled substance inside the vehicle. Due to the interstate nature of the distribution, a federal investigation was initiated.",
+    "key_facts": [
+     "Individual charged with distributing controlled substances",
+     "Specific controlled substance involved was cocaine",
+     "Distribution involved crossing state lines",
+     "Evidence discovered by law enforcement during a traffic stop",
+     "Packages containing the drugs were seized from the stop",
+     "Investigation elevated to a federal investigation"
+    ],
+    "relevant_entities": [
+     "Charged Individual",
+     "Law Enforcement Officers",
+     "Federal Investigators"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transport of cocaine packages across state lines",
+     "Federal agency investigation into multistate narcotics distribution"
+    ],
+    "missing_info_questions": [
+     "What quantity or weight of cocaine was discovered during the stop?",
+     "In which specific states or federal judicial district did the traffic stop and transport occur?",
+     "Has a federal indictment or criminal complaint been formally filed under 21 U.S.C.?"
+    ],
+    "search_queries": [
+     "21 USC 841 distribution controlled substance",
+     "interstate trafficking of cocaine",
+     "possession with intent to distribute cocaine",
+     "21 USC 846 conspiracy controlled substances",
+     "controlled substances traffic stop search packages"
+    ]
+   },
+   "illegal_gambling": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Gambling Law",
+    "primary_issue": "Operation of an illegal interstate online gambling business violating federal law.",
+    "summary": "An individual operated an unlawful online gambling website accepting bets across state lines. Federal law enforcement initiated an investigation after receiving multiple consumer complaints. The enterprise allegedly violates federal prohibitions against interstate gambling and unlawful wagering.",
+    "key_facts": [
+     "A person operated an illegal gambling website.",
+     "The website accepted bets from individuals residing in multiple states.",
+     "Complaints regarding the gambling operation were submitted to federal authorities.",
+     "Federal law enforcement became involved following the complaints.",
+     "The operation allegedly violates federal laws regulating gambling across state lines."
+    ],
+    "relevant_entities": [
+     "Website Operator",
+     "Bettors/Consumers",
+     "Federal Law Enforcement Authorities",
+     "Gambling Website"
+    ],
+    "locations": [
+     "Multiple U.S. states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Operation of a website taking bets from individuals across multiple states",
+     "Alleged violation of federal statutes regulating interstate gambling"
+    ],
+    "missing_info_questions": [
+     "Under which specific state laws was the gambling business deemed illegal?",
+     "What specific types of wagers or bets were transmitted over the website?",
+     "What financial channels or payment processors were used to handle wagering funds?"
+    ],
+    "search_queries": [
+     "18 USC 1084 transmission wagering information",
+     "18 USC 1955 illegal gambling businesses",
+     "31 USC 5363 unlawful internet gambling",
+     "interstate transmission of wagering information",
+     "illegal internet gambling enterprise",
+     "unlawful internet gambling enforcement"
+    ]
+   },
+   "false_claims": {
+    "case_type": "criminal",
+    "legal_domain": "Government Contract Fraud",
+    "primary_issue": "Whether contractor submitted fraudulent reimbursement claims for unrendered services on federal agency contracts.",
+    "summary": "A government contractor submitted false reimbursement claims to a federal agency for services that were never performed. These fraudulent submissions occurred over several months and involved multiple federal contracts. An investigation conducted by the Department of Justice identified a scheme to defraud the government.",
+    "key_facts": [
+     "A contractor submitted false claims for reimbursement to a federal agency.",
+     "The contractor billed for services that were never rendered.",
+     "The fraudulent claims were submitted repeatedly over several months.",
+     "The false billing impacted multiple government contracts.",
+     "The Department of Justice investigated the conduct and revealed a scheme to defraud the federal government."
+    ],
+    "relevant_entities": [
+     "Contractor",
+     "Federal agency",
+     "Department of Justice"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "several months"
+    ],
+    "federal_hooks": [
+     "False claims for reimbursement submitted directly to a federal agency",
+     "Fraudulent billing impacting multiple federal government contracts",
+     "Investigation of scheme to defraud conducted by the Department of Justice"
+    ],
+    "missing_info_questions": [
+     "Which specific federal agency was billed for the unrendered services?",
+     "What is the total dollar amount of the false claims submitted?",
+     "Has the Department of Justice initiated criminal charges, a civil False Claims Act action, or both?",
+     "What specific services were purportedly covered under the government contracts?"
+    ],
+    "search_queries": [
+     "18 USC 287 false claims",
+     "31 USC 3729 false claims",
+     "false claims to federal agency",
+     "scheme to defraud government contracts",
+     "billing for services never rendered contractor"
+    ]
+   },
+   "money_lending_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Consumer Lending Fraud",
+    "primary_issue": "Operation of an interstate fraudulent online money lending business charging exorbitant interest rates and harassing borrowers.",
+    "summary": "An individual operated an online money lending enterprise that charged exorbitant fees and interest rates to borrowers across multiple states. Numerous victims reported an inability to repay the accumulated debts and subsequently experienced harassment. Due to the interstate scope of the lending operation, federal authorities initiated an investigation and took up the case.",
+    "key_facts": [
+     "An individual operated an online money lending business.",
+     "The business was fraudulent in nature.",
+     "Exorbitant fees and interest rates were charged to borrowers.",
+     "Borrowers were located across multiple states.",
+     "Many victims reported being unable to repay the debts.",
+     "Victims faced harassment regarding their debts.",
+     "Federal authorities took up the case due to interstate lending activity."
+    ],
+    "relevant_entities": [
+     "Individual lender",
+     "Borrowers / Victims",
+     "Online lending business",
+     "Federal authorities"
+    ],
+    "locations": [
+     "Multiple states",
+     "United States"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Online fraudulent lending business targeting borrowers across multiple states",
+     "Use of interstate internet facilities to execute fraudulent loans and collect exorbitant fees",
+     "Extortionate or harassing debt collection practices conducted across state lines"
+    ],
+    "missing_info_questions": [
+     "Which specific federal agency took up the case (e.g., DOJ, CFPB, FBI)?",
+     "What specific methods or platforms were used to harass borrowers?",
+     "Were specific usury limits violated under state or federal definitions?",
+     "What specific misrepresentations were made to borrowers regarding loan terms?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "18 USC 892 extortionate extensions of credit",
+     "interstate fraudulent online lending",
+     "extortionate credit transactions usury harassment",
+     "predatory consumer lending fraud scheme"
+    ]
+   },
+   "e-commerce_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Wire Fraud",
+    "primary_issue": "Whether operating a fraudulent e-commerce website across multiple states constitutes federal wire fraud.",
+    "summary": "An individual created a fraudulent e-commerce website to sell nonexistent products to consumers in multiple states. The scheme defrauded victims out of thousands of dollars through online payment collection. Federal authorities shut down the website and traced the received payments back to the fraudulent operation.",
+    "key_facts": [
+     "An individual created a fake e-commerce website.",
+     "The website listed and sold nonexistent products.",
+     "Payments were collected from customers located across several states.",
+     "The operation defrauded consumers out of thousands of dollars.",
+     "Federal authorities intervened and shut down the website.",
+     "Investigators traced payment transactions directly back to the fraudulent site."
+    ],
+    "relevant_entities": [
+     "Website creator (suspect)",
+     "Defrauded consumers",
+     "Federal investigative authorities"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Use of internet e-commerce website to conduct fraudulent sales across state lines",
+     "Transmission of customer payment funds via interstate wire systems",
+     "Intervention and enforcement action by federal law enforcement authorities"
+    ],
+    "missing_info_questions": [
+     "What specific federal agency investigated and shut down the website?",
+     "What specific payment processors or wire mechanisms were used to collect consumer payments?",
+     "What is the total documented dollar amount obtained from the victims?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "18 USC 1029 access device fraud",
+     "fraud by wire radio or television",
+     "fake website scheme to defraud consumers",
+     "interstate transmission of funds fraudulent commerce"
+    ]
+   },
+   "telemarketing_fraud": {
+    "case_type": "criminal",
+    "legal_domain": "Consumer Fraud",
+    "primary_issue": "Whether a telemarketing prize scheme operating via interstate calls constitutes federal wire fraud.",
+    "summary": "A telemarketing company targeted victims nationwide by falsely telling them they had won prizes. Victims were instructed to pay upfront fees and taxes, suffering substantial financial losses. Federal agencies opened an investigation following multiple consumer reports.",
+    "key_facts": [
+     "Telemarketing company contacted individuals nationwide.",
+     "Company falsely represented that victims had won prizes.",
+     "Company demanded payment for purported taxes and fees to claim prizes.",
+     "The scheme utilized interstate telephone calls.",
+     "Victims suffered significant financial losses.",
+     "Numerous victims submitted complaints to authorities.",
+     "Federal authorities initiated an investigation into the operation."
+    ],
+    "relevant_entities": [
+     "Telemarketing company",
+     "Defrauded consumers",
+     "Federal investigative authorities"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Telemarketing company used interstate phone calls to execute a fraudulent scheme across multiple states",
+     "Scheme targeted victims across the country resulting in multi-jurisdictional financial losses",
+     "Federal investigative authorities initiated an investigation into national telemarketing operations"
+    ],
+    "missing_info_questions": [
+     "What specific federal agencies are conducting the investigation?",
+     "What payment methods were used by victims to send money for the purported taxes and fees?",
+     "What is the estimated total dollar amount of losses across all victims?"
+    ],
+    "search_queries": [
+     "18 USC 1343 wire fraud",
+     "18 USC 2326 telemarketing fraud",
+     "15 USC telemarketing consumer fraud",
+     "wire fraud prize promotion scheme",
+     "fraudulent telemarketing demand fees taxes"
+    ]
+   },
+   "foreign_influence": {
+    "case_type": "criminal",
+    "legal_domain": "Campaign Finance Law",
+    "primary_issue": "Foreign entity providing illegal campaign contributions to influence federal candidates in multiple states.",
+    "summary": "A foreign entity reportedly attempted to influence United States federal elections across several states by making unlawful campaign contributions. The conduct came to light during a federal inquiry into suspicious election-related financial transactions. The matter involves potential violations of federal prohibitions on foreign national contributions.",
+    "key_facts": [
+     "A foreign entity was accused of attempting to influence federal elections.",
+     "The foreign entity provided illegal campaign contributions to candidates.",
+     "The contributions were distributed to political candidates in multiple states.",
+     "A federal investigation was launched into suspicious financial transactions.",
+     "The illegal contribution scheme was uncovered during the federal investigation."
+    ],
+    "relevant_entities": [
+     "Foreign entity",
+     "Federal political candidates",
+     "Federal investigators"
+    ],
+    "locations": [
+     "multiple states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Contributions made to candidates running in federal elections",
+     "Involvement of a foreign national entity attempting to influence federal voting",
+     "Investigation conducted by federal authorities into election-linked financial transactions"
+    ],
+    "missing_info_questions": [
+     "What is the specific identity and nationality of the foreign entity?",
+     "Which federal candidates and campaigns received the contributions?",
+     "What methods or intermediaries were used to transfer the financial contributions?",
+     "Are criminal charges or civil administrative penalties currently being pursued by the Department of Justice or Federal Election Commission?"
+    ],
+    "search_queries": [
+     "52 USC 30121 foreign national contributions",
+     "contributions and donations by foreign nationals",
+     "52 USC voting and elections campaign finance",
+     "foreign contribution to federal candidate",
+     "unlawful foreign political contribution scheme"
+    ]
+   }
+  },
+  "heldout": {
+   "newborn_leave": {
+    "case_type": "civil",
+    "legal_domain": "Employment Law",
+    "primary_issue": "Termination of employment immediately following approved parental leave at a 300-person company.",
+    "summary": "The employee worked full-time at a 300-person company for four years before taking nine weeks of approved leave following the birth of a child. Human Resources approved the leave in writing. Upon returning, the manager informed the employee that the position was eliminated due to taking leave.",
+    "key_facts": [
+     "Employee worked full time at the company for four years",
+     "Company employs approximately 300 people",
+     "Employee took nine weeks off following the birth of their daughter",
+     "Human Resources approved the leave in writing",
+     "On the day of return, the manager stated the employee's position was gone",
+     "Manager stated that people who disappear for months cannot expect a job to be waiting"
+    ],
+    "relevant_entities": [
+     "Employee",
+     "Employer (300-person company)",
+     "Human Resources Department",
+     "Manager"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "Four-year employment period",
+     "Nine-week leave period"
+    ],
+    "federal_hooks": [
+     "Employer with 300 employees subject to the Family and Medical Leave Act (29 U.S.C. 2601)",
+     "Failure to restore employee to equivalent position following protected parental leave"
+    ],
+    "missing_info_questions": [
+     "Did the employer designate the approved absence as Family and Medical Leave Act (FMLA) leave?",
+     "Were there any other employees whose positions were eliminated at the same time?",
+     "Did the company offer any alternative or equivalent positions upon return?",
+     "In what state or location was the employee working?"
+    ],
+    "search_queries": [
+     "29 USC 2614 restoration to position",
+     "29 USC 2615 interference with rights",
+     "family and medical leave act reinstatement",
+     "failure to restore position after parental leave",
+     "retaliation for taking approved family leave"
+    ]
+   },
+   "unpaid_extra_hours": {
+    "case_type": "civil",
+    "legal_domain": "Wage and Hour",
+    "primary_issue": "Failure to pay overtime wages and requiring off-the-clock work in a warehouse.",
+    "summary": "The employee works hourly packing boxes at a warehouse, typically logging 55 hours per week. Pay stubs indicate that all hours are compensated at the standard straight-time hourly rate without overtime premium pay. Additionally, the supervisor instructed workers to clock out and continue working off-the-clock on Fridays.",
+    "key_facts": [
+     "Worker is employed packing boxes at a warehouse",
+     "Worker is compensated on an hourly basis",
+     "Worker regularly works approximately 55 hours per week",
+     "Pay stubs reflect the same straight-time hourly rate for all 55 hours",
+     "No overtime premium is paid for hours worked beyond 40 in a workweek",
+     "Supervisor instructed workers to clock out and continue working on Fridays"
+    ],
+    "relevant_entities": [
+     "Employee (box packer)",
+     "Warehouse employer",
+     "Supervisor"
+    ],
+    "locations": [
+     "Warehouse"
+    ],
+    "dates": [
+     "Fridays",
+     "Weekly"
+    ],
+    "federal_hooks": [
+     "Fair Labor Standards Act coverage for warehouse employees engaged in commerce",
+     "Employer failure to pay time-and-a-half overtime for hours worked over forty under federal law",
+     "Uncompensated off-the-clock labor mandated by warehouse supervisor"
+    ],
+    "missing_info_questions": [
+     "What is the name and location of the warehouse employer?",
+     "Does the employer generate at least $500,000 in annual gross sales or handle goods moved in interstate commerce?",
+     "How many total hours of off-the-clock work are performed on Fridays?",
+     "How long has this pay practice been occurring?"
+    ],
+    "search_queries": [
+     "29 USC 207 maximum hours overtime",
+     "29 USC 216 penalties damages FLSA",
+     "failure to pay overtime rate",
+     "off the clock work employer liability",
+     "warehouse employee hourly overtime pay"
+    ]
+   },
+   "wheelchair_job": {
+    "case_type": "civil",
+    "legal_domain": "Disability Discrimination",
+    "primary_issue": "Employer withdrew job offer rather than providing wheelchair ramp and moving a desk.",
+    "summary": "The applicant uses a wheelchair and applied for a payroll clerk position. Although identified as the strongest candidate during the interview, the employer withdrew the job offer. The stated reason was an unwillingness to move a desk and install a ramp at the side door.",
+    "key_facts": [
+     "Applicant uses a wheelchair",
+     "Applicant applied for a payroll clerk position",
+     "Interviewer stated applicant was the strongest candidate",
+     "Employer extended a job offer",
+     "Employer withdrew the job offer",
+     "Employer cited not wanting to move a desk as a reason",
+     "Employer cited not wanting to add a ramp at the side door as a reason"
+    ],
+    "relevant_entities": [
+     "Applicant",
+     "Employer",
+     "Interviewer"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Employer denied employment accommodation under Americans with Disabilities Act",
+     "Private employer refusal to make physical workplace modifications for wheelchair user"
+    ],
+    "missing_info_questions": [
+     "How many employees does the employer have?",
+     "Did the employer formally offer the position in writing before withdrawal?",
+     "Did the employer engage in an interactive process regarding the ramp or desk?",
+     "Has a charge been filed with the EEOC or a state civil rights agency?"
+    ],
+    "search_queries": [
+     "42 USC 12112",
+     "reasonable accommodation failure job applicant",
+     "Americans with Disabilities Act employment discrimination",
+     "failure to accommodate wheelchair ramp desk",
+     "42 USC employment discrimination disability"
+    ]
+   },
+   "passed_over_religion": {
+    "case_type": "civil",
+    "legal_domain": "Employment Discrimination",
+    "primary_issue": "Religious discrimination and retaliation resulting in adverse employment actions by an employer.",
+    "summary": "An employee at a 90-person firm was removed from client accounts after their supervisor learned they are Muslim. The supervisor stated to a coworker that he would never promote someone of the employee's faith. Following an internal complaint to the personnel office regarding this treatment, the employee's working hours were cut in half.",
+    "key_facts": [
+     "The employer is a firm with 90 employees.",
+     "The employee is Muslim.",
+     "The supervisor ceased assigning the employee to client accounts upon learning their religion.",
+     "The supervisor stated to a coworker that he would never promote someone of the employee's faith.",
+     "The employee filed an internal complaint with the firm's personnel office.",
+     "The employer cut the employee's work hours in half following the complaint."
+    ],
+    "relevant_entities": [
+     "Employee",
+     "Supervisor",
+     "90-person firm",
+     "Coworker",
+     "Personnel office"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Employer maintains 90 employees, exceeding Title VII 15-employee threshold",
+     "Adverse employment action based on employee's Muslim religion",
+     "Reduction of working hours following complaint of religious discrimination"
+    ],
+    "missing_info_questions": [
+     "In what state or territory did these events occur?",
+     "Approximately when did the removal from accounts, discriminatory comment, and reduction of hours take place?",
+     "Have you filed a charge of discrimination with the EEOC or a state fair employment agency?"
+    ],
+    "search_queries": [
+     "42 USC 2000e religious discrimination",
+     "42 USC 2000e-3 retaliation against employee",
+     "unlawful employment practice religion",
+     "retaliation reduction of hours after complaint",
+     "refusal to promote based on religion"
+    ]
+   },
+   "older_worker_layoff": {
+    "case_type": "civil",
+    "legal_domain": "Employment Discrimination",
+    "primary_issue": "Whether laying off workers over 50 and replacing them with younger hires constitutes unlawful age discrimination.",
+    "summary": "A software company laid off eleven employees from a specific team, all of whom were over the age of 50. Prior to or during the layoff, a company vice president stated in a chat message that the group needed fresh young energy. Within the following month, the employer hired replacements who were all in their twenties.",
+    "key_facts": [
+     "The employer is a software company.",
+     "Eleven employees were laid off from the user's team.",
+     "All eleven terminated employees were over 50 years of age.",
+     "A company vice president stated in a chat that the group needed fresh young energy.",
+     "Replacement workers were hired the next month.",
+     "All newly hired replacements were in their twenties."
+    ],
+    "relevant_entities": [
+     "Software company (Employer)",
+     "Vice President",
+     "Eleven laid-off employees over age 50",
+     "Replacement hires in their twenties"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "the next month (relative timeframe of replacement hiring)"
+    ],
+    "federal_hooks": [
+     "Software company employer discharging workers aged 50 and older under the Age Discrimination in Employment Act",
+     "Vice president chat statement evidencing age-based criteria in corporate workforce layoff"
+    ],
+    "missing_info_questions": [
+     "How many total employees does the software company employ?",
+     "In which state or jurisdiction did the layoffs occur?",
+     "Were severance agreements or waivers of claims signed by any of the terminated employees?",
+     "Has a charge of discrimination been filed with the EEOC or an equivalent state agency?"
+    ],
+    "search_queries": [
+     "29 USC 623 age discrimination employment",
+     "29 USC Chapter 14 Age Discrimination",
+     "unlawful discharge because of age",
+     "layoff employees over 50 replacement younger",
+     "disparate treatment direct evidence age discrimination"
+    ]
+   },
+   "landlord_children": {
+    "case_type": "civil",
+    "legal_domain": "Fair Housing Law",
+    "primary_issue": "Potential familial status discrimination in denial of rental housing.",
+    "summary": "Prospective tenants with three children sought to rent a two-bedroom apartment in a 60-unit building. The property manager allegedly refused to rent to them, citing an adults-only preference and claiming no units were available. An hour later, an applicant without children inquired and was offered the same unit.",
+    "key_facts": [
+     "Applicants attempted to rent a two-bedroom apartment in a 60-unit building.",
+     "Applicants have three children.",
+     "Building manager stated the property owners prefer adults only.",
+     "Building manager informed the applicants that nothing was available.",
+     "A friend without children called about an apartment one hour later.",
+     "The friend without children was offered the same two-bedroom unit."
+    ],
+    "relevant_entities": [
+     "Prospective tenants (family with three children)",
+     "Building manager",
+     "Property owners",
+     "Friend without children"
+    ],
+    "locations": [
+     "60-unit apartment building"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Denial of rental housing in a 60-unit building based on familial status under the Fair Housing Act",
+     "Misrepresenting unit availability based on presence of minor children under federal civil rights laws"
+    ],
+    "missing_info_questions": [
+     "What is the specific name and location of the apartment building?",
+     "Does the apartment complex qualify for an exemption as housing for older persons (e.g., 55+ or 62+)?",
+     "Do you have written or recorded documentation of the refusal or the friend's offer?"
+    ],
+    "search_queries": [
+     "42 USC 3604 familial status discrimination",
+     "Fair Housing Act discrimination families with children",
+     "refusal to rent adults only preference",
+     "representing dwelling not available for inspection rental"
+    ]
+   },
+   "police_beating": {
+    "case_type": "civil",
+    "legal_domain": "Civil Rights Law",
+    "primary_issue": "Whether city officers used excessive force during an arrest against a compliant, handcuffed individual.",
+    "summary": "An individual was extracted from his vehicle by city police officers during a traffic stop. While handcuffed and lying still, an officer repeatedly kicked him, fracturing two ribs. The incident was recorded on video by a bystander, and the family seeks to identify viable legal claims.",
+    "key_facts": [
+     "Individual was pulled from his car by city police officers during a traffic stop.",
+     "Individual was placed in handcuffs.",
+     "Individual was lying still on the ground.",
+     "An officer repeatedly kicked the individual.",
+     "The kicking resulted in two broken ribs.",
+     "The incident was recorded on video by a bystander."
+    ],
+    "relevant_entities": [
+     "Brother (Arrestee)",
+     "City police officers",
+     "Bystander witness",
+     "City police department"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "City police officers acting under color of state law during an arrest",
+     "Use of excessive physical force causing injury to a restrained arrestee in violation of the Fourth Amendment"
+    ],
+    "missing_info_questions": [
+     "In what city, state, and specific date did the traffic stop take place?",
+     "What are the names or badge numbers of the officers involved?",
+     "Has a formal police report or administrative complaint been filed?",
+     "Has the bystander video recording been secured or preserved?",
+     "Were any criminal charges filed against the individual who was arrested?"
+    ],
+    "search_queries": [
+     "42 USC 1983 civil action deprivation rights",
+     "excessive force arrest under color of law",
+     "18 USC 242 deprivation of rights color law",
+     "Fourth Amendment excessive force restrained handcuffed",
+     "civil action for deprivation of rights police"
+    ]
+   },
+   "clinic_referral_payments": {
+    "case_type": "criminal",
+    "legal_domain": "Healthcare Fraud",
+    "primary_issue": "Lab paying disguised kickbacks to physicians for patient referrals billed to Medicare.",
+    "summary": "A blood testing laboratory allegedly pays physicians $200 per elderly patient referred for testing. These payments are disguised as consulting fees to conceal the arrangement. The laboratory subsequently submits claims to Medicare for the referred tests.",
+    "key_facts": [
+     "A blood testing lab pays doctors $200 per referred elderly patient.",
+     "Payments to referring doctors are disguised as consulting fees.",
+     "The lab bills Medicare for the blood tests conducted on referred patients.",
+     "Elderly patients are specifically targeted for the referrals.",
+     "Doctors receive financial remuneration conditioned on sending patients to the lab."
+    ],
+    "relevant_entities": [
+     "Blood testing lab",
+     "Physicians / Doctors",
+     "Elderly patients",
+     "Medicare"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Submission of claims to federal Medicare program for referred laboratory tests",
+     "Payment of disguised remuneration to induce referrals for services payable under federal healthcare program"
+    ],
+    "missing_info_questions": [
+     "Over what timeframe did these payments and Medicare billings occur?",
+     "In what states or federal judicial districts did the conduct take place?",
+     "Were actual consulting services performed in exchange for the fees?",
+     "What specific dollar amounts were billed to and reimbursed by Medicare?"
+    ],
+    "search_queries": [
+     "42 USC 1320a-7b illegal remunerations",
+     "Anti-Kickback Statute healthcare referrals",
+     "false claims Medicare laboratory tests",
+     "remuneration disguised as consulting fees",
+     "health care fraud 18 USC 1347"
+    ]
+   },
+   "midnight_collector": {
+    "case_type": "civil",
+    "legal_domain": "Consumer Protection",
+    "primary_issue": "Debt collector calls at unusual hours, uses profanity, and contacts workplace despite prohibition.",
+    "summary": "An individual is being contacted by a collection agency attempting to recover an old medical debt. The agency has placed calls at 1 a.m. and used profane language during communications. Additionally, the collector has called the individual's place of employment after being explicitly informed that the employer prohibits such calls.",
+    "key_facts": [
+     "An agency is attempting to collect an old medical bill from the individual.",
+     "The collection agency placed a phone call to the individual at 1 a.m.",
+     "A representative of the collection agency swore at the individual during a call.",
+     "The collection agency started calling the individual at their workplace.",
+     "The individual told the collection agency that their employer does not allow such calls."
+    ],
+    "relevant_entities": [
+     "Collection agency",
+     "Individual debtor",
+     "Employer"
+    ],
+    "locations": [
+     "Workplace"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Third-party debt collector contacting consumer at an unusual time under 15 USC 1692c",
+     "Debt collector communicating with consumer at workplace knowing employer prohibits it",
+     "Debt collector using profane or abusive language in phone calls under 15 USC 1692d"
+    ],
+    "missing_info_questions": [
+     "What is the name of the collection agency attempting to collect the debt?",
+     "Did you provide written notice requesting the collection agency cease contacting you at work?",
+     "When did these calls occur and how frequently are they happening?"
+    ],
+    "search_queries": [
+     "15 USC 1692c communication debt collection",
+     "15 USC 1692d harassment or abuse",
+     "fair debt collection practices act workplace",
+     "debt collector call unusual time 1692c",
+     "profane language debt collection violation"
+    ]
+   },
+   "credit_file_mistake": {
+    "case_type": "civil",
+    "legal_domain": "Consumer Protection",
+    "primary_issue": "Credit bureau fails to correct misattributed car loan after multiple dispute letters with proof.",
+    "summary": "A consumer's credit file contains an erroneous car loan belonging to a stranger with a similar name. The consumer submitted written disputes with proof three times over a five-month period. The credit reporting agency continues to report that the disputed entry has been verified.",
+    "key_facts": [
+     "A credit bureau lists a car loan on the user's credit file.",
+     "The car loan belongs to a stranger with a similar name.",
+     "The user sent dispute letters three separate times.",
+     "The dispute letters included proof that the account did not belong to the user.",
+     "The dispute process took place over a period of five months.",
+     "The credit bureau repeatedly replied that the entry has been verified."
+    ],
+    "relevant_entities": [
+     "Credit Reporting Agency",
+     "Consumer",
+     "Third-Party Loan Holder",
+     "Car Loan Creditor"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "Five-month period"
+    ],
+    "federal_hooks": [
+     "Credit reporting agency failure to conduct reasonable reinvestigation of disputed consumer credit file information under federal credit reporting laws",
+     "Consumer reporting agency continued reporting of inaccurate information after receipt of documentation"
+    ],
+    "missing_info_questions": [
+     "Which credit reporting bureau is reporting the inaccurate car loan?",
+     "What specific car loan company or lender is listed as the furnisher of the information?",
+     "Have you submitted disputes directly to the lender furnishing the loan information?"
+    ],
+    "search_queries": [
+     "15 USC 1681i",
+     "15 USC 1681s-2",
+     "Fair Credit Reporting Act dispute reinvestigation",
+     "consumer reporting agency reasonable reinvestigation procedures",
+     "disputed credit report inaccurate car loan"
+    ]
+   },
+   "prerecorded_calls": {
+    "case_type": "civil",
+    "legal_domain": "Consumer Protection",
+    "primary_issue": "Unsolicited prerecorded telemarketing robocalls received on a cell phone registered on the do-not-call list",
+    "summary": "The user receives four to five recorded sales messages per day on their mobile phone regarding car warranties. The user never provided their phone number to the caller and is registered on the National Do Not Call Registry. Attempts to opt out by pressing the indicated key have been ineffective.",
+    "key_facts": [
+     "User receives four or five recorded messages per day on a cell phone.",
+     "The recorded calls market car warranties.",
+     "User never provided their telephone number to the calling entity.",
+     "User's telephone number is registered on the do-not-call list.",
+     "Pressing the designated opt-out key fails to stop the calls."
+    ],
+    "relevant_entities": [
+     "Cell phone subscriber (user)",
+     "Car warranty telemarketing company"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Prerecorded telemarketing calls placed to a cellular telephone number without consent",
+     "Telemarketing calls directed to a number registered on the National Do Not Call Registry"
+    ],
+    "missing_info_questions": [
+     "What are the caller ID numbers or company names associated with the calls?",
+     "Over what specific dates or timeframe have these calls occurred?",
+     "Do you have call logs or recordings preserving the incoming calls?"
+    ],
+    "search_queries": [
+     "47 USC 227",
+     "telephone consumer protection act prerecorded calls",
+     "unsolicited telemarketing call cellular telephone",
+     "national do not call registry violation",
+     "automated telephone dialing system prerecorded message"
+    ]
+   },
+   "photo_on_billboard": {
+    "case_type": "civil",
+    "legal_domain": "Copyright Law",
+    "primary_issue": "Unauthorized commercial use and removal of copyright management information from a photograph across multiple cities.",
+    "summary": "A photographer discovered that a hotel chain took a photograph from their website without permission or payment. The hotel chain allegedly removed the photographer's name from the image. The image was subsequently displayed on advertising billboards and brochures in nine cities.",
+    "key_facts": [
+     "The user is a photographer who published a picture on their website.",
+     "A hotel chain took the photograph from the website without authorization.",
+     "The hotel chain removed the photographer's name from the photograph.",
+     "The hotel chain reproduced and displayed the photograph on billboards and brochures.",
+     "The marketing campaign spans nine cities.",
+     "The hotel chain never requested permission and refuses to pay for the use."
+    ],
+    "relevant_entities": [
+     "Photographer",
+     "Hotel chain"
+    ],
+    "locations": [
+     "nine cities"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Copyright infringement of a photograph under Title 17",
+     "Removal of copyright management information under 17 U.S.C. 1202",
+     "Commercial distribution of copyrighted works across nine cities"
+    ],
+    "missing_info_questions": [
+     "Is the photograph registered with the U.S. Copyright Office?",
+     "When did the hotel chain take and publish the photograph?",
+     "In which specific states or cities were the billboards and brochures distributed?"
+    ],
+    "search_queries": [
+     "17 USC 501 copyright infringement",
+     "17 USC 1202 copyright management information",
+     "infringement of copyright photographic work",
+     "removal of copyright management information commercial",
+     "unauthorized commercial use of photograph billboard"
+    ]
+   },
+   "game_lock_bypass": {
+    "case_type": "criminal",
+    "legal_domain": "Copyright Infringement",
+    "primary_issue": "Trafficking in circumvention devices designed to bypass video game console copyright controls.",
+    "summary": "An individual sells hardware chips that bypass access controls built into video game consoles. These chips allow users to play unauthorized, pirated game discs. He has distributed approximately 6,000 of these devices nationwide through shipping.",
+    "key_facts": [
+     "A man sells small electronic chips",
+     "The chips defeat security locks built into gaming consoles",
+     "The purpose of the chips is to enable playing pirated discs",
+     "Approximately 6,000 chips have been shipped to customers",
+     "Recipients of the chips are located around the country"
+    ],
+    "relevant_entities": [
+     "Seller of circumvention chips",
+     "Customers purchasing circumvention chips",
+     "Game console manufacturers"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Shipping circumvention chips to customers across state lines nationwide",
+     "Trafficking in devices that circumvent digital copyright locks under Title 17"
+    ],
+    "missing_info_questions": [
+     "Did the seller generate commercial profit or financial gain from selling these chips?",
+     "Where is the seller operating from, and what shipping carriers or online platforms were used?",
+     "Did the seller manufacture the chips or import them from an external distributor?"
+    ],
+    "search_queries": [
+     "17 USC 1201 circumvention technological measures",
+     "17 USC 1204 criminal offenses copyright",
+     "trafficking in circumvention technology",
+     "circumvent access control game console",
+     "copyright protection systems circumvention device"
+    ]
+   },
+   "copied_invention": {
+    "case_type": "civil",
+    "legal_domain": "Patent Infringement",
+    "primary_issue": "Whether the manufacturer's unlicensed production and sale of the patented hinge constitutes patent infringement.",
+    "summary": "The user holds a granted patent on a folding bicycle hinge. A larger manufacturer disassembled one of the user's bicycles to inspect the component. The manufacturer is currently manufacturing and selling bicycles featuring an identical hinge without a license.",
+    "key_facts": [
+     "User holds a granted patent on a folding bicycle hinge.",
+     "A larger manufacturer acquired one of the user's bicycles.",
+     "The manufacturer disassembled the bicycle.",
+     "The manufacturer is producing bicycles featuring an identical hinge mechanism.",
+     "The manufacturer is selling the bicycles with the identical hinge.",
+     "The manufacturer does not hold a license from the patent owner."
+    ],
+    "relevant_entities": [
+     "Patent Holder (User)",
+     "Competing Manufacturer"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Patent grant issued under federal law (Title 35)",
+     "Commercial manufacture and sale of an allegedly infringing patented article",
+     "Exclusive federal court jurisdiction over civil actions arising under patent law"
+    ],
+    "missing_info_questions": [
+     "What is the patent number and is it currently active and in good standing with maintenance fees paid?",
+     "In which jurisdictions or countries is the manufacturer making, offering for sale, or selling the bicycles?",
+     "Has formal notice of infringement or a cease-and-desist letter been sent to the manufacturer?",
+     "Did the manufacturer have prior knowledge of the patent before reverse-engineering the hinge?"
+    ],
+    "search_queries": [
+     "35 USC 271 infringement of patent",
+     "35 USC 281 remedy for infringement",
+     "patent infringement unauthorized making using selling",
+     "patent infringement folding bicycle hinge",
+     "damages for patent infringement 35 USC"
+    ]
+   },
+   "knockoff_handbags": {
+    "case_type": "criminal",
+    "legal_domain": "Intellectual Property Criminal",
+    "primary_issue": "Trafficking in counterfeit goods bearing forged trademarks of a fashion house.",
+    "summary": "Law enforcement agents discovered 3,000 counterfeit purses stored in a storage unit. The bags displayed the forged logo of a famous fashion house and had been imported from overseas for eight dollars each. The owner allegedly marketed and sold the items online under the representation that they were authentic.",
+    "key_facts": [
+     "Agents discovered 3,000 purses in a storage unit",
+     "The purses carried the logo of a famous fashion house",
+     "The logos on the purses were counterfeit",
+     "The bags were manufactured overseas for eight dollars each",
+     "The owner was selling the counterfeit purses online as authentic items"
+    ],
+    "relevant_entities": [
+     "Law enforcement agents",
+     "Storage unit owner/seller",
+     "Famous fashion house",
+     "Overseas manufacturer",
+     "Online purchasers"
+    ],
+    "locations": [
+     "storage unit",
+     "overseas"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Importation of counterfeit trademarked goods manufactured overseas",
+     "Use of online commerce channels to market and distribute counterfeit merchandise",
+     "Trafficking in counterfeit labels and goods under federal trademark law"
+    ],
+    "missing_info_questions": [
+     "Which federal or state law enforcement agency conducted the search and seizure?",
+     "Was the storage unit searched pursuant to a warrant or an exception to the warrant requirement?",
+     "What specific registered trademark was infringed?",
+     "What were the total gross sales or estimated retail value of the seized counterfeit items?"
+    ],
+    "search_queries": [
+     "18 USC 2320 trafficking counterfeit goods",
+     "18 USC 1343 wire fraud online sales",
+     "trafficking in counterfeit goods or services",
+     "importation of goods bearing counterfeit marks",
+     "selling counterfeit luxury goods online"
+    ]
+   },
+   "eagle_feathers": {
+    "case_type": "criminal",
+    "legal_domain": "Wildlife Law",
+    "primary_issue": "Shooting bald eagles and selling their parts to a third party.",
+    "summary": "A ranch hand shot and killed two bald eagles under the belief that they were preying on lambs. Following the shooting, he harvested the feathers and talons from the eagles. He subsequently sold these eagle parts to a buyer encountered at a swap meet.",
+    "key_facts": [
+     "A ranch hand shot two bald eagles.",
+     "The shooter believed the eagles were taking lambs.",
+     "The eagles were killed.",
+     "The ranch hand harvested feathers and talons from the eagles.",
+     "The ranch hand met a buyer at a swap meet.",
+     "The ranch hand sold the eagle feathers and talons to the buyer."
+    ],
+    "relevant_entities": [
+     "Ranch hand",
+     "Buyer",
+     "Ranch owner"
+    ],
+    "locations": [
+     "Ranch",
+     "Swap meet"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Shooting and killing of bald eagles protected under federal law",
+     "Commercial sale and trafficking of bald eagle feathers and talons"
+    ],
+    "missing_info_questions": [
+     "In which state and county did the shooting and subsequent sale occur?",
+     "Did the ranch hand possess any federal permits authorizing the take of depredating eagles?",
+     "What were the specific monetary amounts or items exchanged during the sale at the swap meet?"
+    ],
+    "search_queries": [
+     "16 USC 668 bald eagle protection",
+     "taking and selling bald eagles",
+     "sale of eagle feathers and talons",
+     "Bald and Golden Eagle Protection Act",
+     "unlawful take of protected eagles"
+    ]
+   },
+   "grizzly_shooting": {
+    "case_type": "criminal",
+    "legal_domain": "Wildlife Law",
+    "primary_issue": "Whether knowingly killing a federally listed threatened grizzly bear and destroying its tracking collar violates federal law.",
+    "summary": "A hunter in Montana knowingly shot and killed a grizzly bear listed as a threatened species under federal law. The hunter was not in immediate danger at the time of the killing. Following the incident, the hunter removed the bear's tracking collar and disposed of it in a river.",
+    "key_facts": [
+     "A hunter in Montana knowingly killed a grizzly bear.",
+     "The grizzly bear is listed on the federal threatened species list.",
+     "The hunter was not in any danger when killing the bear.",
+     "The hunter cut off the bear's tracking collar.",
+     "The hunter threw the tracking collar into a river."
+    ],
+    "relevant_entities": [
+     "Hunter",
+     "Grizzly bear"
+    ],
+    "locations": [
+     "Montana"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Killing of a grizzly bear listed as a threatened species under the Endangered Species Act",
+     "Destruction and disposal of a government tracking collar used to monitor threatened wildlife"
+    ],
+    "missing_info_questions": [
+     "Did the incident take place on federal public lands, tribal lands, or private property?",
+     "Was the tracking collar property of a federal agency such as the U.S. Fish and Wildlife Service?",
+     "Did the hunter possess any federal or state permits or authorization?"
+    ],
+    "search_queries": [
+     "16 USC 1538 take threatened species",
+     "16 USC 1540 penalties endangered species",
+     "unlawful taking of threatened wildlife",
+     "depredation of government property tracking collar",
+     "knowingly kill grizzly bear threatened list"
+    ]
+   },
+   "ship_oil_bypass": {
+    "case_type": "criminal",
+    "legal_domain": "Maritime Environmental Law",
+    "primary_issue": "Discharging oily waste via bypass pipe and presenting falsified log books to Coast Guard inspectors.",
+    "summary": "Engineers aboard a cargo ship allegedly bypassed pollution prevention equipment by utilizing a hidden pipe to pump oily bilge waste directly into the ocean. Following the discharge, the crew presented an oil record book to Coast Guard inspectors falsely stating the waste was properly filtered. These actions indicate potential violations concerning intentional marine pollution and falsification of records during a federal inspection.",
+    "key_facts": [
+     "Cargo ship engineers utilized a hidden bypass pipe.",
+     "Oily bilge waste was pumped directly into the ocean without proper filtration.",
+     "A log book was maintained claiming waste passed through proper filtering equipment.",
+     "The falsified log book was presented to Coast Guard inspectors.",
+     "Pollution prevention equipment was actively circumvented."
+    ],
+    "relevant_entities": [
+     "Ship Engineers",
+     "Cargo Ship Crew/Operator",
+     "U.S. Coast Guard Inspectors"
+    ],
+    "locations": [
+     "Cargo ship",
+     "Ocean"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Discharge of oil into ocean waters subject to federal maritime jurisdiction",
+     "Presentation of falsified oil record book to U.S. Coast Guard inspectors",
+     "Operation of a commercial cargo vessel subject to Act to Prevent Pollution from Ships"
+    ],
+    "missing_info_questions": [
+     "What flag was the cargo ship flying, and where is the vessel registered?",
+     "Did the discharge occur in U.S. navigable waters, the Exclusive Economic Zone, or on the high seas?",
+     "Which port or location was the vessel in when the Coast Guard inspection occurred?",
+     "What are the names and specific ranks of the engineers involved?"
+    ],
+    "search_queries": [
+     "33 USC 1908 Act Prevent Pollution Ships",
+     "18 USC 1001 false statements Coast Guard",
+     "oil record book failure to maintain",
+     "magic pipe oily bilge waste discharge",
+     "Act to Prevent Pollution from Ships violation"
+    ]
+   },
+   "river_discharge": {
+    "case_type": "criminal",
+    "legal_domain": "Environmental Law",
+    "primary_issue": "Knowing unpermitted discharge of industrial pollutants into a creek causing downstream fish kill.",
+    "summary": "A metal plating facility discharged wastewater from its rinse tanks into a nearby creek nightly over a two-year period without a permit. The plant manager had knowledge of the hose used for the unpermitted discharges. The dumping resulted in dead fish spanning one mile downstream.",
+    "key_facts": [
+     "A metal plating shop operated rinse tanks.",
+     "A hose ran from the rinse tanks directly to a creek behind the building.",
+     "Discharges occurred every night for two years.",
+     "The shop did not possess a permit for the discharges.",
+     "Fish died for one mile downstream from the discharge point.",
+     "The plant manager had knowledge of the hose and discharge setup."
+    ],
+    "relevant_entities": [
+     "Metal plating shop",
+     "Plant manager"
+    ],
+    "locations": [
+     "Creek behind the metal plating shop",
+     "One mile downstream of the discharge site"
+    ],
+    "dates": [
+     "Nightly for two years"
+    ],
+    "federal_hooks": [
+     "Unpermitted point source discharge of industrial pollutants into navigable waters under Title 33",
+     "Knowing violation of Clean Water Act pollutant discharge prohibitions by plant manager"
+    ],
+    "missing_info_questions": [
+     "Is the creek considered a navigable water or water of the United States under the Clean Water Act?",
+     "What specific chemical pollutants or heavy metals were present in the rinse tank discharges?",
+     "Was the plant manager acting with willful intent or criminal negligence regarding federal reporting requirements?"
+    ],
+    "search_queries": [
+     "33 USC 1311 discharge of pollutants",
+     "33 USC 1319 criminal penalties",
+     "unlawful discharge from point source without permit",
+     "knowing violation pollutant discharge into water",
+     "metal plating industrial waste water discharge"
+    ]
+   },
+   "asbestos_teardown": {
+    "case_type": "criminal",
+    "legal_domain": "Environmental Law",
+    "primary_issue": "Knowing release of hazardous air pollutants and failure to follow asbestos removal work practice standards.",
+    "summary": "A contractor hired day laborers to remove asbestos-containing insulation from a school building prior to demolition. The contractor knowingly handled asbestos without providing protective masks to workers or wetting the materials down to suppress dust. Asbestos dust was consequently permitted to blow directly into the ambient air of the surrounding neighborhood.",
+    "key_facts": [
+     "Contractor hired day laborers to remove old insulation from a school prior to demolition",
+     "Contractor knew the insulation material contained asbestos",
+     "Contractor provided no protective masks to the laborers",
+     "Insulation material was not wetted down during removal",
+     "Asbestos dust was released into the surrounding neighborhood air"
+    ],
+    "relevant_entities": [
+     "Contractor",
+     "Day laborers",
+     "School",
+     "Neighborhood residents"
+    ],
+    "locations": [
+     "School building",
+     "Surrounding neighborhood"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Emission of asbestos into ambient air under the Clean Air Act National Emission Standards for Hazardous Air Pollutants",
+     "Demolition and renovation of a school facility containing regulated asbestos-containing material",
+     "Occupational exposure of workers to airborne asbestos under federal workplace safety regulations"
+    ],
+    "missing_info_questions": [
+     "What quantity or linear/square footage of asbestos-containing insulation was removed?",
+     "Did the contractor file a prior notification of demolition or renovation with the EPA or designated state authority?",
+     "Did the school receive federal funding or fall under local government jurisdiction?"
+    ],
+    "search_queries": [
+     "42 USC 7412 hazardous air pollutants",
+     "42 USC 7413 criminal penalties clean air",
+     "asbestos work practice standards demolition",
+     "knowing release of hazardous air pollutant",
+     "clean air act asbestos renovation school"
+    ]
+   },
+   "paid_marriage": {
+    "case_type": "criminal",
+    "legal_domain": "Immigration Law",
+    "primary_issue": "Whether entering a marriage for payment to obtain a green card constitutes marriage fraud.",
+    "summary": "A woman allegedly accepted a payment of $15,000 to marry a man she had met only twice to facilitate his acquisition of a green card. The couple never cohabited following the marriage. Additionally, they staged photographs to present as evidence during an interview with federal immigration officers.",
+    "key_facts": [
+     "A woman was paid 15,000 dollars to marry a man.",
+     "The woman and the man had met only twice prior to the arrangement.",
+     "The stated purpose of the marriage was for the man to obtain a green card.",
+     "The parties never lived together.",
+     "The parties staged photographs for an interview with immigration officers."
+    ],
+    "relevant_entities": [
+     "Wife (payee)",
+     "Husband (payor / green card applicant)",
+     "Immigration officers / USCIS"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Application for a federal permanent resident card (green card)",
+     "False statements and staged evidence presented to federal immigration officers",
+     "Marriage entered into for the purpose of evading federal immigration laws"
+    ],
+    "missing_info_questions": [
+     "Were formal immigration benefit applications (such as Form I-130 or I-485) signed and submitted under penalty of perjury?",
+     "Did the interview with federal immigration officers actually take place, and were false statements made during it?",
+     "What is the citizenship or immigration status of the woman involved?"
+    ],
+    "search_queries": [
+     "8 USC 1325 marriage fraud",
+     "18 USC 1001 false statements",
+     "marriage fraud immigration evasion",
+     "paid to marry for green card",
+     "staged photos immigration officer interview"
+    ]
+   },
+   "hidden_in_truck": {
+    "case_type": "criminal",
+    "legal_domain": "Immigration Law",
+    "primary_issue": "Potential human smuggling and unlawful transportation of undocumented noncitizens within the United States.",
+    "summary": "A vehicle driver was intercepted forty miles north of the border transporting nineteen individuals inside a sealed trailer. The passengers lacked lawful immigration status to remain in the United States. Each passenger had reportedly paid a guide for transportation to Houston.",
+    "key_facts": [
+     "Driver was stopped approximately 40 miles north of the border",
+     "Nineteen people were found packed inside a sealed trailer",
+     "None of the nineteen passengers had documentation to be in the country",
+     "Each passenger had paid a fee to a guide",
+     "The intended destination of the passengers was Houston"
+    ],
+    "relevant_entities": [
+     "Driver",
+     "Nineteen passengers",
+     "Guide",
+     "Law enforcement officers"
+    ],
+    "locations": [
+     "40 miles north of the border",
+     "Houston"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Transporting undocumented noncitizens across or near an international border",
+     "Commercial human smuggling operation involving payments to a guide",
+     "Transporting multiple undocumented individuals in a sealed trailer"
+    ],
+    "missing_info_questions": [
+     "Did the driver have knowledge that the passengers lacked legal documentation?",
+     "Did the driver receive or expect payment for transporting the passengers?",
+     "Which law enforcement agency conducted the vehicle stop?",
+     "What international border was the vehicle located near?"
+    ],
+    "search_queries": [
+     "8 USC 1324 alien smuggling",
+     "bringing in and harboring certain aliens",
+     "transporting undocumented noncitizens in sealed trailer",
+     "alien smuggling for commercial advantage",
+     "8 USC 1324 transporting aliens"
+    ]
+   },
+   "fear_of_return": {
+    "case_type": "administrative",
+    "legal_domain": "Immigration Law",
+    "primary_issue": "Eligibility and procedures for applying for asylum based on political persecution.",
+    "summary": "The user entered the United States approximately eight months ago after facing imprisonment and physical abuse in their home country for political organizing. They express fear of being killed if returned and seek information on how to legally remain in the U.S.",
+    "key_facts": [
+     "User entered the United States eight months ago.",
+     "User organized politically against the ruling party in their home country.",
+     "User was jailed in their home country due to political organizing.",
+     "User was beaten while detained in their home country.",
+     "User fears they will be killed if removed to their home country."
+    ],
+    "relevant_entities": [
+     "Applicant",
+     "Ruling party of home country",
+     "Home country government/law enforcement"
+    ],
+    "locations": [
+     "United States",
+     "Home country"
+    ],
+    "dates": [
+     "Eight months ago"
+    ],
+    "federal_hooks": [
+     "Application for asylum under federal immigration authority",
+     "Adjudication of refugee or asylum status under Title 8"
+    ],
+    "missing_info_questions": [
+     "What is your country of origin?",
+     "Under what status or manner did you enter the United States?",
+     "Have you filed any applications with USCIS or an immigration court yet?",
+     "Do you have documentation of your arrest, detention, or injuries?"
+    ],
+    "search_queries": [
+     "8 USC 1158 asylum application",
+     "asylum political opinion well founded fear",
+     "persecution by government ruling party asylum",
+     "one year deadline asylum application 8 USC",
+     "withholding of removal political persecution"
+    ]
+   },
+   "came_back_after_removal": {
+    "case_type": "criminal",
+    "legal_domain": "Immigration Law",
+    "primary_issue": "Unlawful reentry of a previously deported alien following a felony conviction.",
+    "summary": "An individual was deported from the United States in 2019 following a felony conviction. He was subsequently discovered working at a restaurant in Ohio without having sought or received permission from the government to reenter. These facts suggest potential federal criminal exposure regarding illegal reentry.",
+    "key_facts": [
+     "An individual was deported from the United States in 2019.",
+     "The 2019 deportation followed a felony conviction.",
+     "The individual returned to the United States.",
+     "The individual did not seek permission from the government to reenter.",
+     "The individual was found working at a restaurant in Ohio."
+    ],
+    "relevant_entities": [
+     "Deported individual",
+     "Restaurant employer",
+     "Federal immigration authorities"
+    ],
+    "locations": [
+     "Ohio"
+    ],
+    "dates": [
+     "2019"
+    ],
+    "federal_hooks": [
+     "Reentry into the United States following a prior deportation order",
+     "Absence of federal permission to apply for readmission after removal"
+    ],
+    "missing_info_questions": [
+     "What was the specific underlying felony conviction prior to deportation?",
+     "Did the individual reenter with any form of documentation or inspection?",
+     "Has an official notice or indictment been issued by federal authorities?"
+    ],
+    "search_queries": [
+     "8 USC 1326 reentry removed alien",
+     "reentry of removed alien after felony conviction",
+     "8 USC 1325 improper entry by alien",
+     "unlawful reentry after deportation aggravated felony",
+     "alien found in United States without consent"
+    ]
+   },
+   "hidden_assets_bankruptcy": {
+    "case_type": "criminal",
+    "legal_domain": "Bankruptcy Fraud",
+    "primary_issue": "Whether transferring assets and concealing them on sworn bankruptcy filings constitutes bankruptcy fraud or false declarations.",
+    "summary": "An individual transferred a boat and $90,000 to his cousin two weeks prior to filing for bankruptcy. On his sworn bankruptcy forms, he stated that he owned nothing of value and had made no asset transfers. These actions involve potential fraudulent transfer and false statements in a federal bankruptcy proceeding.",
+    "key_facts": [
+     "A man transferred a boat to his cousin.",
+     "The man transferred $90,000 to his cousin.",
+     "The transfers took place two weeks prior to petitioning the bankruptcy court.",
+     "The man asked the bankruptcy court to discharge his debts.",
+     "On sworn bankruptcy forms, he declared that he owned nothing of value.",
+     "On sworn bankruptcy forms, he declared that he had made no transfers."
+    ],
+    "relevant_entities": [
+     "Debtor (man filing bankruptcy)",
+     "Debtor's cousin (transferee)",
+     "U.S. Bankruptcy Court"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "Two weeks before filing bankruptcy"
+    ],
+    "federal_hooks": [
+     "Submission of sworn declaration forms in a United States Bankruptcy Court proceeding",
+     "Concealment of assets belonging to a bankruptcy estate from creditors and the bankruptcy court",
+     "Pre-petition transfer of $90,000 and a boat to defeat provisions of Title 11"
+    ],
+    "missing_info_questions": [
+     "Under which chapter of the Bankruptcy Code was the petition filed?",
+     "Were the sworn forms signed under penalty of perjury under federal law?",
+     "Has the bankruptcy trustee or U.S. Trustee identified the undisclosed transfers?"
+    ],
+    "search_queries": [
+     "18 USC 152 bankruptcy fraud concealment",
+     "18 USC 157 bankruptcy fraud false declaration",
+     "fraudulent concealment of assets bankruptcy estate",
+     "false statement under oath bankruptcy schedules",
+     "pre-petition transfer debtor cousin fraud"
+    ]
+   },
+   "creditor_keeps_taking": {
+    "case_type": "civil",
+    "legal_domain": "Bankruptcy Law",
+    "primary_issue": "Whether a creditor's post-petition repossession and wage garnishment violate the automatic stay.",
+    "summary": "The debtor filed for bankruptcy in March, and the bank received notification of the filing. In April, while the bankruptcy case remained open, the bank repossessed the debtor's vehicle. The bank also continued taking funds directly from the debtor's paycheck.",
+    "key_facts": [
+     "Debtor filed for bankruptcy in March.",
+     "The bank was notified of the bankruptcy filing.",
+     "The bankruptcy case remained open in April.",
+     "The bank repossessed the debtor's vehicle in April.",
+     "The bank continued withdrawing money from the debtor's paycheck after the filing."
+    ],
+    "relevant_entities": [
+     "Debtor",
+     "Bank",
+     "Employer"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "March",
+     "April"
+    ],
+    "federal_hooks": [
+     "Bankruptcy petition filed under Title 11 invokes federal jurisdiction",
+     "Creditor actions potentially violating federal automatic stay protections",
+     "Post-petition repossession of property of the bankruptcy estate"
+    ],
+    "missing_info_questions": [
+     "Under which chapter of the Bankruptcy Code (e.g., Chapter 7, 11, or 13) was the petition filed?",
+     "Did the bank file a motion for relief from the automatic stay prior to repossessing the car?",
+     "Was the paycheck deduction authorized through a voluntary wage assignment or a court-ordered garnishment?"
+    ],
+    "search_queries": [
+     "11 USC 362 automatic stay",
+     "11 USC 362 k willful violation",
+     "violation of automatic stay repossession",
+     "post petition wage garnishment bankruptcy",
+     "creditor collection action after bankruptcy notice"
+    ]
+   },
+   "laser_at_jet": {
+    "case_type": "criminal",
+    "legal_domain": "Aviation Criminal Law",
+    "primary_issue": "Whether aiming a laser pointer at landing commercial aircraft violates federal aviation criminal statutes.",
+    "summary": "An individual allegedly stood in a backyard and repeatedly directed a green laser pointer into the cockpits of landing passenger jets. As a result of this conduct, at least one pilot suffered temporary blindness. The incident presents potential violations of federal criminal aviation safety laws.",
+    "key_facts": [
+     "An individual stood in a residential backyard.",
+     "The individual used a green laser pointer.",
+     "The laser was repeatedly aimed directly into the cockpits of passenger aircraft.",
+     "The targeted aircraft were passenger jets in the process of landing at an airport.",
+     "One pilot was temporarily blinded by the laser beam."
+    ],
+    "relevant_entities": [
+     "Teenager's uncle (suspect)",
+     "Commercial passenger jet pilot",
+     "Commercial airline passenger jets",
+     "Federal Aviation Administration (FAA)"
+    ],
+    "locations": [
+     "Residential backyard",
+     "Airport flight path"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Aiming a laser pointer at commercial passenger aircraft in flight",
+     "Interference with flight crew members of an aircraft in interstate commerce",
+     "Endangering civil aircraft operating in navigable airspace"
+    ],
+    "missing_info_questions": [
+     "What specific airport and location did this incident occur near?",
+     "When did this incident occur?",
+     "Did the incident cause any aircraft to divert or declare an emergency?",
+     "Has law enforcement or the FAA been notified or initiated an investigation?"
+    ],
+    "search_queries": [
+     "18 USC 39A aiming laser pointer aircraft",
+     "aiming laser pointer at aircraft",
+     "interference with flight crew member",
+     "laser beam cockpit passenger aircraft landing",
+     "49 USC 46301 civil penalties laser aircraft"
+    ]
+   },
+   "punched_flight_attendant": {
+    "case_type": "criminal",
+    "legal_domain": "Aviation Criminal Law",
+    "primary_issue": "Whether passenger's assault on a flight attendant constitutes federal interference with flight crew members.",
+    "summary": "During an interstate commercial flight from Denver to Boston, an intoxicated passenger refused crew instructions to remain seated. The passenger subsequently punched a flight attendant in the face and attempted to push past her. Due to the disturbance and safety risk, the pilot diverted the aircraft.",
+    "key_facts": [
+     "An aircraft was in flight from Denver to Boston",
+     "A passenger was intoxicated during the flight",
+     "The passenger refused instructions to sit down",
+     "The passenger punched a flight attendant in the face",
+     "The passenger attempted to push past the flight attendant",
+     "The pilot diverted the airplane as a result of the altercation"
+    ],
+    "relevant_entities": [
+     "Intoxicated passenger",
+     "Flight attendant",
+     "Pilot",
+     "Commercial airline"
+    ],
+    "locations": [
+     "Denver",
+     "Boston",
+     "In-flight airspace between Denver and Boston"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Assault occurring aboard an aircraft in flight within the special aircraft jurisdiction of the United States",
+     "Interference with flight crew member duties aboard an interstate commercial flight"
+    ],
+    "missing_info_questions": [
+     "What airline was operating the flight, and what was the flight number?",
+     "Where was the aircraft diverted and where did law enforcement take custody of the passenger?",
+     "Did the flight attendant sustain serious bodily injury requiring medical attention?"
+    ],
+    "search_queries": [
+     "49 USC 46504 interference flight crew",
+     "assault within special aircraft jurisdiction",
+     "interference with flight crew member or attendant",
+     "assault flight attendant diverted plane"
+    ]
+   },
+   "overseas_official_gift": {
+    "case_type": "criminal",
+    "legal_domain": "Foreign Corrupt Practices",
+    "primary_issue": "Whether bribing a foreign official to obtain a power plant contract violates federal anti-corruption laws.",
+    "summary": "The sales chief of an American engineering company sought to secure a foreign power plant contract. To win the bid, the executive arranged for a foreign energy minister to receive a vacation home and $400,000 routed through an intermediary agent. This conduct implicates federal prohibitions against foreign bribery and corrupt payments.",
+    "key_facts": [
+     "An American engineering company sought to win a contract for a power plant abroad.",
+     "The sales chief of the American company orchestrated the arrangement.",
+     "A foreign energy minister was selected to receive illicit benefits.",
+     "The benefits included a vacation house provided to the foreign minister.",
+     "The benefits also included $400,000 in monetary payments.",
+     "The funds were routed through an intermediary agent."
+    ],
+    "relevant_entities": [
+     "American engineering company",
+     "Sales chief",
+     "Foreign energy minister",
+     "Intermediary agent"
+    ],
+    "locations": [
+     "United States",
+     "abroad"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Domestic concern or employee arranging corrupt payments to foreign official",
+     "Foreign bribery to secure business contract abroad under federal commerce powers"
+    ],
+    "missing_info_questions": [
+     "Did the company or sales chief use U.S. mails or instrumentalities of interstate commerce in furtherance of the payment?",
+     "Is the American engineering company an issuer of registered securities or a domestic concern?",
+     "Where was the intermediary agent located and through which financial institutions were the funds transferred?"
+    ],
+    "search_queries": [
+     "15 USC 78dd-1",
+     "15 USC 78dd-2",
+     "prohibited foreign trade practices by domestic concerns",
+     "bribe foreign official power plant contract",
+     "Foreign Corrupt Practices Act bribery"
+    ]
+   },
+   "agreed_bids": {
+    "case_type": "criminal",
+    "legal_domain": "Antitrust Law",
+    "primary_issue": "Whether competing paving contractors engaged in illegal bid rigging and price fixing on highway construction projects.",
+    "summary": "Representatives from three paving companies met at a diner prior to each highway construction job to coordinate their bidding activity. During these meetings, they predetermined which company would win the contract, agreed on the winning bid price, and set artificially inflated bids for the other two companies. This coordination was intended to create the false appearance of competitive bidding.",
+    "key_facts": [
+     "Three paving companies were involved in bidding on highway construction jobs.",
+     "Representatives from the companies met at a diner before each job.",
+     "The companies agreed in advance on which entity would win each contract.",
+     "The companies fixed the price that the designated winning company would charge.",
+     "The remaining two companies agreed to submit intentionally higher bids to simulate genuine competition."
+    ],
+    "relevant_entities": [
+     "Three unnamed paving companies",
+     "Company representatives",
+     "Highway project contracting authorities"
+    ],
+    "locations": [
+     "Diner"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Collusive bidding affecting highway projects funded by federal transportation grants",
+     "Restraint of interstate commerce by competing road construction contractors"
+    ],
+    "missing_info_questions": [
+     "Were any of the highway jobs funded in whole or in part by federal funds?",
+     "Over what geographic area and timeframe did these diner meetings and bid submissions occur?",
+     "Were bids submitted using the U.S. Mail or interstate electronic transmission systems?"
+    ],
+    "search_queries": [
+     "15 USC 1 trusts in restraint of trade",
+     "bid rigging public contracts conspiracy",
+     "agreements to fix prices highway construction",
+     "collusive bidding government contracts fraud"
+    ]
+   },
+   "inspector_envelope": {
+    "case_type": "criminal",
+    "legal_domain": "Bribery and Corruption",
+    "primary_issue": "Bribery of a federal meat inspector to falsify inspection reports",
+    "summary": "A meat plant owner provided monthly cash payments of 5,000 dollars to a federal inspector. In exchange, the inspector approved official inspection reports without conducting physical plant walkthroughs. The conduct involves potential bribery of a public official and false statements regarding meat inspections.",
+    "key_facts": [
+     "The owner operated a meat plant.",
+     "The plant owner handed an envelope containing 5,000 dollars to a federal inspector.",
+     "The 5,000 dollar payment occurred on a monthly basis.",
+     "The recipient was a federal inspector.",
+     "The inspector signed off on inspection reports.",
+     "The inspector failed to walk through the plant building prior to signing the reports."
+    ],
+    "relevant_entities": [
+     "Meat plant owner",
+     "Federal inspector",
+     "Meat plant facility"
+    ],
+    "locations": [
+     "Meat plant"
+    ],
+    "dates": [
+     "monthly"
+    ],
+    "federal_hooks": [
+     "Bribery of a federal meat inspector",
+     "Submission of falsified federal meat inspection reports",
+     "Federal Meat Inspection Act oversight of facility"
+    ],
+    "missing_info_questions": [
+     "Which federal agency employed the inspector (e.g., USDA FSIS)?",
+     "Over what specific dates or time period did the monthly payments take place?",
+     "Did the meat products enter interstate commerce?",
+     "Where was the meat plant located?"
+    ],
+    "search_queries": [
+     "18 USC 201 bribery public official",
+     "21 USC 622 meat inspector bribery",
+     "bribery of a federal meat inspector",
+     "false inspection reports meat packing facility",
+     "giving things of value to federal inspector"
+    ]
+   },
+   "told_agents_a_lie": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Whether contractor made false statements to FBI agents regarding meetings with a councilman.",
+    "summary": "FBI agents questioned a city contractor about whether he had ever met with a specific city councilman. The contractor denied ever meeting with the councilman. Phone records and photographs contradict this statement, showing the two had dinner together six times that year.",
+    "key_facts": [
+     "FBI agents questioned a city contractor.",
+     "Agents asked the contractor if he had ever met with a certain councilman.",
+     "The contractor stated that he had never met with the councilman.",
+     "Phone records indicate contact between the contractor and the councilman.",
+     "Photographs show the contractor and councilman having dinner together.",
+     "The contractor and councilman had dinner together six times within that year."
+    ],
+    "relevant_entities": [
+     "Federal Bureau of Investigation (FBI)",
+     "City Contractor",
+     "City Councilman"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "that year"
+    ],
+    "federal_hooks": [
+     "False statements made directly to FBI agents conducting an official inquiry"
+    ],
+    "missing_info_questions": [
+     "Was the contractor's statement to the FBI given under oath or recorded?",
+     "Was the contractor informed that making false statements to federal agents is a crime?",
+     "What was the broader subject or context of the FBI's investigation?"
+    ],
+    "search_queries": [
+     "18 USC 1001 false statements",
+     "false statements to federal investigators",
+     "materially false statement federal agent",
+     "contractor lying to FBI agents",
+     "statements or representations generally"
+    ]
+   },
+   "shredded_files": {
+    "case_type": "criminal",
+    "legal_domain": "Obstruction of Justice",
+    "primary_issue": "Destruction of financial records and electronic devices amid a federal investigation",
+    "summary": "A finance director learned that investigators from Washington were investigating their company. In response, the finance director spent an entire night shredding invoice documents. Additionally, the finance director wiped two company laptops.",
+    "key_facts": [
+     "Investigators from Washington were investigating the company",
+     "Finance director learned about the investigation",
+     "Finance director stayed all night shredding invoices",
+     "Finance director fed invoices directly into a shredder",
+     "Finance director wiped data from two laptops"
+    ],
+    "relevant_entities": [
+     "Finance director",
+     "Investigators from Washington",
+     "Company"
+    ],
+    "locations": [
+     "Washington"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Destruction of records in contemplation of an investigation by investigators from Washington",
+     "Wiping laptops relevant to an inquiry by federal investigators from Washington"
+    ],
+    "missing_info_questions": [
+     "Which specific federal agency or department do the investigators from Washington represent?",
+     "Was a federal subpoena or formal notice issued prior to the destruction of the invoices and laptops?"
+    ],
+    "search_queries": [
+     "18 USC 1519 destruction of records",
+     "18 USC 1505 obstruction proceedings",
+     "destruction alteration of records federal investigation",
+     "alteration of documents obstruction of justice",
+     "tampering with records in federal investigation"
+    ]
+   },
+   "attacked_for_ethnicity": {
+    "case_type": "criminal",
+    "legal_domain": "Hate Crimes",
+    "primary_issue": "Whether stabbing a victim motivated by race or national origin constitutes a federal hate crime.",
+    "summary": "A man followed an Asian couple exiting a grocery store while yelling xenophobic statements demanding they leave the country. The assailant then stabbed the husband using a knife purchased in another state. The conduct suggests a racially or ethnically motivated violent attack involving a weapon moved in interstate commerce.",
+    "key_facts": [
+     "A man followed an Asian couple out of a grocery store",
+     "The assailant shouted that their kind should leave the country",
+     "The assailant stabbed the husband with a knife",
+     "The knife used in the stabbing was purchased in another state",
+     "The victims were an Asian husband and wife"
+    ],
+    "relevant_entities": [
+     "Assailant (male suspect)",
+     "Victim husband (Asian male)",
+     "Victim wife (Asian female)",
+     "Grocery store"
+    ],
+    "locations": [
+     "Grocery store",
+     "Another state (where knife was purchased)"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Assailant used a weapon that traveled in interstate commerce to commit a racially motivated assault",
+     "Assault motivated by the actual or perceived race, color, or national origin of the victims"
+    ],
+    "missing_info_questions": [
+     "What state and municipality did the incident occur in?",
+     "What was the extent of the physical injuries sustained by the victim?",
+     "Did the weapon travel in interstate commerce immediately prior to the offense?",
+     "Has local or federal law enforcement taken the assailant into custody?"
+    ],
+    "search_queries": [
+     "18 USC 249 hate crime acts",
+     "hate crimes prevention act weapon interstate commerce",
+     "assault motivated by race national origin",
+     "hate crime causing bodily injury dangerous weapon"
+    ]
+   },
+   "ex_boyfriend_messages": {
+    "case_type": "criminal",
+    "legal_domain": "Cyberstalking",
+    "primary_issue": "Interstate cyberstalking and harassment via online messages and physical surveillance threats.",
+    "summary": "The reporting individual's ex-partner relocated to another state and sent hundreds of messages using fake accounts. The individual states that the ex-partner posts their location, claims to watch their residence, and sent photos of their vehicle through the mail. The reporting individual states they are afraid to leave their home.",
+    "key_facts": [
+     "Ex-partner moved to a different state",
+     "Ex-partner sent hundreds of messages from fake accounts",
+     "Ex-partner posts reporting individual's location",
+     "Ex-partner claims to be watching the reporting individual's house",
+     "Ex-partner mailed photographs of the reporting individual's car",
+     "Reporting individual fears going outside"
+    ],
+    "relevant_entities": [
+     "Reporting individual",
+     "Ex-partner"
+    ],
+    "locations": [
+     "Reporting individual's house",
+     "Out-of-state location of ex-partner"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Ex-partner transmitted electronic messages across state lines to harass the individual",
+     "Ex-partner utilized the United States mail to deliver surveillance photographs across state lines",
+     "Electronic communication facilities used across state lines to cause substantial emotional distress"
+    ],
+    "missing_info_questions": [
+     "What specific states are involved?",
+     "Over what specific dates or timeframe did the messages and mailings occur?",
+     "Which messaging platforms or email services were used to send the messages?",
+     "Was the United States Postal Service or a private carrier used to mail the photographs?"
+    ],
+    "search_queries": [
+     "18 USC 2261A",
+     "interstate stalking or cyberstalking",
+     "18 USC 875",
+     "harassment using interactive computer service",
+     "mailing threatening or harassing communications"
+    ]
+   },
+   "bought_gun_for_felon": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Firearms Law",
+    "primary_issue": "Straw purchase of firearms and transfer to a convicted felon.",
+    "summary": "A woman with a clean record purchased four pistols at a gun shop using cash provided by her boyfriend. On the firearms transaction record, she stated that the firearms were for her personal use. Immediately following the transaction, she transferred possession of the four pistols to her boyfriend in the parking lot, who has a prior robbery conviction.",
+    "key_facts": [
+     "A woman with no criminal record entered a gun shop to purchase firearms.",
+     "She bought four pistols at the gun shop.",
+     "She signed a form stating the pistols were for herself.",
+     "Her boyfriend provided the cash used to purchase the firearms.",
+     "Her boyfriend has a prior conviction for robbery.",
+     "The woman transferred possession of the four pistols to her boyfriend in the gun shop parking lot."
+    ],
+    "relevant_entities": [
+     "Purchasing woman",
+     "Boyfriend (convicted felon)",
+     "Gun shop / Federal Firearms Licensee (FFL)"
+    ],
+    "locations": [
+     "Gun shop",
+     "Gun shop parking lot"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "False statement on federal firearms transaction record ATF Form 4473 regarding the actual buyer",
+     "Acquisition of firearms from a federal firearms licensee on behalf of a prohibited person",
+     "Possession and receipt of firearms by a person convicted of a felony"
+    ],
+    "missing_info_questions": [
+     "Was the gun shop a licensed federal firearms dealer (FFL)?",
+     "Did the boyfriend's robbery conviction qualify as a felony punishable by more than one year imprisonment?",
+     "Did the firearms move in or affect interstate commerce?"
+    ],
+    "search_queries": [
+     "18 USC 922 false statement firearm",
+     "18 USC 924 straw purchasing firearms",
+     "straw purchase firearm actual buyer form 4473",
+     "unlawful transfer firearm convicted felon",
+     "felon in possession of firearm 18 USC"
+    ]
+   },
+   "restaurant_burned": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Criminal Law",
+    "primary_issue": "Arson of commercial property affecting interstate commerce resulting in personal injury to a public safety officer.",
+    "summary": "The owner of a struggling restaurant hired an associate to destroy the establishment by setting it on fire with gasoline during the night. The restaurant regularly served customers traveling between states. A responding firefighter suffered physical injuries while attempting to extinguish the blaze.",
+    "key_facts": [
+     "The owner operated a failing restaurant.",
+     "The restaurant owner paid a friend to set the restaurant building on fire.",
+     "The building was set on fire at night using gasoline as an accelerant.",
+     "The commercial restaurant served interstate travelers.",
+     "A firefighter sustained injuries while suppressing the fire."
+    ],
+    "relevant_entities": [
+     "Restaurant Owner",
+     "Co-conspirator Friend",
+     "Injured Firefighter",
+     "Restaurant Business"
+    ],
+    "locations": [
+     "Commercial restaurant building"
+    ],
+    "dates": [
+     "Nighttime (exact date unknown)"
+    ],
+    "federal_hooks": [
+     "Arson of commercial restaurant property used in an activity affecting interstate commerce",
+     "Personal injury caused to a public safety officer responding to fire of commercial property"
+    ],
+    "missing_info_questions": [
+     "Was an insurance claim filed or attempted in connection with the fire damage?",
+     "What is the full extent and medical diagnosis of the injured firefighter's injuries?",
+     "Were interstate communications, banks, or wires used to pay the friend to set the fire?",
+     "In which state and judicial district did the incident occur?"
+    ],
+    "search_queries": [
+     "18 USC 844 arson interstate commerce",
+     "18 USC 844 personal injury firefighter",
+     "arson commercial building affecting interstate commerce",
+     "use of fire or explosive damage property",
+     "malicious destruction property fire personal injury"
+    ]
+   },
+   "agency_ignores_request": {
+    "case_type": "administrative",
+    "legal_domain": "Freedom of Information",
+    "primary_issue": "Federal agency failed to respond to a public records request within statutory timeframes.",
+    "summary": "A reporter submitted a records request to a federal agency seeking inspection reports for a local dam seven months ago. The federal agency acknowledged receipt of the request but has provided no further communication or documents since. The requester is seeking information on available options following the agency's lack of response.",
+    "key_facts": [
+     "Requester is a reporter.",
+     "Requester sent a written records request to a federal agency seven months ago.",
+     "The records requested are copies of inspection reports for a local dam.",
+     "The federal agency sent an acknowledgment of the request.",
+     "The federal agency has provided no further response or documents since the acknowledgment."
+    ],
+    "relevant_entities": [
+     "Reporter (requester)",
+     "Federal agency (recipient of records request)",
+     "Local dam facility"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "Seven months ago"
+    ],
+    "federal_hooks": [
+     "Request for records submitted directly to a federal government agency",
+     "Federal agency failure to produce dam inspection records under public disclosure laws"
+    ],
+    "missing_info_questions": [
+     "Which specific federal agency received the records request?",
+     "Did the initial request explicitly cite the Freedom of Information Act (FOIA)?",
+     "Did the agency's acknowledgment provide a tracking number or estimated completion date?",
+     "Have you filed an administrative appeal or followed up with the agency's FOIA Public Liaison?"
+    ],
+    "search_queries": [
+     "5 USC 552 freedom of information",
+     "5 USC 552 agency response time limit",
+     "failure of agency to respond records request",
+     "judicial review agency withholding records",
+     "public information agency rules records availability"
+    ]
+   },
+   "reported_waste_demoted": {
+    "case_type": "administrative",
+    "legal_domain": "Whistleblower Protection",
+    "primary_issue": "Alleged retaliation against a federal employee following a report to the inspector general.",
+    "summary": "The user is a civilian employee at a federal agency who reported suspected financial waste to the inspector general regarding undelivered equipment. Approximately one month after making the disclosure, the employee was relocated to a basement office. Additionally, the employee received their first negative performance review in twelve years of service.",
+    "key_facts": [
+     "User is employed as a civilian worker within a federal agency.",
+     "User reported to the Inspector General that their division was paying for equipment that never arrived.",
+     "Approximately one month after reporting to the Inspector General, user was relocated to a basement office.",
+     "User received a negative performance evaluation following the report.",
+     "The negative evaluation was user's first poor review in twelve years of employment."
+    ],
+    "relevant_entities": [
+     "Federal agency employer",
+     "Office of Inspector General",
+     "Civilian federal employee (user)",
+     "Employing division"
+    ],
+    "locations": [
+     "Basement office"
+    ],
+    "dates": [
+     "One month after report",
+     "Twelve-year employment period"
+    ],
+    "federal_hooks": [
+     "Civilian employee of an executive branch federal agency",
+     "Protected disclosure made to a federal Inspector General",
+     "Alleged prohibited personnel practice under federal civil service laws"
+    ],
+    "missing_info_questions": [
+     "What specific federal agency employs you?",
+     "Have you filed a complaint with the Office of Special Counsel or Merit Systems Protection Board?",
+     "Did you suffer any loss in pay, grade, or job responsibilities alongside the negative review and relocation?"
+    ],
+    "search_queries": [
+     "5 USC 2302 prohibited personnel practices",
+     "whistleblower protection act inspector general report",
+     "federal employee retaliation adverse personnel action",
+     "5 USC whistleblower disclosure inspector general",
+     "personnel action retaliatory performance evaluation"
+    ]
+   },
+   "deployed_lost_job": {
+    "case_type": "civil",
+    "legal_domain": "Military Employment Rights",
+    "primary_issue": "Employer refused full reemployment and reduced pay following National Guard service deployment.",
+    "summary": "An employee serving in the National Guard was called up for ten months of active service. Upon returning, the employee sought reinstatement to their previous position at a trucking company. The employer refused reemployment in the original role, stating it had been filled, and instead offered part-time work at lower pay.",
+    "key_facts": [
+     "Individual is a member of the National Guard",
+     "Individual was called up for ten months of service",
+     "Individual was previously employed at a trucking company",
+     "Upon return, individual requested their former job back",
+     "Employer stated the former position had been filled",
+     "Employer offered part-time employment instead of the former position",
+     "Offered position provided lower pay than original position"
+    ],
+    "relevant_entities": [
+     "National Guard Service Member",
+     "Trucking Company Employer"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "ten months"
+    ],
+    "federal_hooks": [
+     "National Guard service member reemployment rights under USERRA",
+     "Trucking company employer denial of civilian job restoration following military call-up"
+    ],
+    "missing_info_questions": [
+     "Did you give advance written or verbal notice to the trucking company before leaving for National Guard service?",
+     "Under what specific federal or state military orders were you activated?",
+     "How much time elapsed between your release from military service and your request for reemployment?",
+     "Did you receive an honorable discharge or separation under honorable conditions from the active duty period?"
+    ],
+    "search_queries": [
+     "38 USC 4312 reemployment rights",
+     "38 USC 4311 employment discrimination uniformed services",
+     "uniformed services employment and reemployment rights",
+     "reemployment rights after national guard duty",
+     "failure to reemploy returning service member",
+     "demotion reduction in pay after military service"
+    ]
+   },
+   "orders_break_lease": {
+    "case_type": "civil",
+    "legal_domain": "Military Housing Law",
+    "primary_issue": "Landlord demanding remaining lease rent and withholding deposit after tenant received active-duty military relocation orders.",
+    "summary": "An active-duty sailor received military orders to relocate to a base across the country. In response to breaking the lease, the landlord is demanding payment for the remaining seven months of rent and refusing to return the security deposit. The dispute centers on lease termination rights for active-duty servicemembers reassigned under military orders.",
+    "key_facts": [
+     "Tenant is an active-duty sailor in the military",
+     "Tenant received official military orders to relocate to a base across the country",
+     "Tenant has seven months remaining on their residential lease",
+     "Landlord claims the tenant owes the remaining seven months of rent",
+     "Landlord is withholding the tenant's security deposit"
+    ],
+    "relevant_entities": [
+     "Active-duty sailor (tenant)",
+     "Landlord",
+     "United States Navy / Armed Forces"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Active-duty military servicemember reassigned under federal military relocation orders",
+     "Residential lease termination rights under the federal Servicemembers Civil Relief Act"
+    ],
+    "missing_info_questions": [
+     "Did you provide written notice of termination and a copy of your military orders to your landlord?",
+     "When were your relocation orders issued, and what is your required reporting date?",
+     "What date was notice of lease termination delivered to the landlord?",
+     "In which state is the rental property located?"
+    ],
+    "search_queries": [
+     "50 USC 3955 lease termination servicemembers",
+     "Servicemembers Civil Relief Act residential lease",
+     "active duty military orders terminate lease",
+     "landlord tenant military orders security deposit"
+    ]
+   },
+   "night_vision_export": {
+    "case_type": "criminal",
+    "legal_domain": "Export Control Law",
+    "primary_issue": "Unlicensed export and mislabeling of military-grade night vision scopes sent overseas.",
+    "summary": "An individual acquired military-grade night vision scopes and shipped them to an overseas buyer. The shipments were placed in packages falsely labeled as camping lamps. The individual did not seek or obtain an export license from the Department of State.",
+    "key_facts": [
+     "A man purchased military-grade night vision scopes.",
+     "The night vision scopes were shipped to a buyer located overseas.",
+     "The shipping boxes were labeled as camping lamps.",
+     "The items were mailed internationally.",
+     "The sender never applied for or obtained an export license from the State Department."
+    ],
+    "relevant_entities": [
+     "Individual sender",
+     "Overseas buyer",
+     "United States Department of State",
+     "Postal or shipping service"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "International shipment of defense articles subject to federal export regulations",
+     "Unlicensed export of items controlled under State Department jurisdiction",
+     "Use of international mail to transport defense articles overseas",
+     "False labeling of defense articles on export packaging"
+    ],
+    "missing_info_questions": [
+     "What specific model and technical specifications define the night vision scopes?",
+     "Which country was the overseas destination for the packages?",
+     "Did the individual use the United States Postal Service or a private international courier?",
+     "Were false statements made on official customs declaration forms?"
+    ],
+    "search_queries": [
+     "22 USC 2778 control of arms exports",
+     "18 USC 554 smuggling goods from United States",
+     "export defense articles without license",
+     "unlicensed export military night vision scopes",
+     "arms export control act violation"
+    ]
+   },
+   "dirty_food_plant": {
+    "case_type": "criminal",
+    "legal_domain": "Food Safety Law",
+    "primary_issue": "Whether shipping known salmonella-contaminated peanut butter across state lines constitutes criminal food adulteration.",
+    "summary": "Internal tests at a peanut butter factory returned positive results for salmonella contamination. Factory managers proceeded to distribute the contaminated jars to retail stores across twelve states. Consequently, dozens of consumers became ill after consuming the product.",
+    "key_facts": [
+     "A peanut butter factory conducted internal testing on its products.",
+     "The factory's tests returned positive results for salmonella contamination.",
+     "Factory managers knowingly distributed jars of the contaminated peanut butter.",
+     "Shipments of the product were sent to stores across twelve states.",
+     "Dozens of consumers became ill after the product was distributed."
+    ],
+    "relevant_entities": [
+     "Peanut butter factory",
+     "Factory managers",
+     "Retail stores",
+     "Affected consumers"
+    ],
+    "locations": [
+     "Twelve states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Distribution of adulterated food products across twelve states into interstate commerce"
+    ],
+    "missing_info_questions": [
+     "Which specific twelve states received the contaminated shipments?",
+     "What specific dates or timeframes did the testing and shipments occur?",
+     "Are federal regulatory bodies such as the FDA or DOJ actively investigating the facility?"
+    ],
+    "search_queries": [
+     "21 USC 331 adulterated food interstate commerce",
+     "21 USC 333 penalties prohibited acts adulteration",
+     "introduction of adulterated food into interstate commerce",
+     "knowingly shipping salmonella contaminated food products"
+    ]
+   },
+   "dead_mother_checks": {
+    "case_type": "criminal",
+    "legal_domain": "Federal Program Fraud",
+    "primary_issue": "Conversion and theft of deceased mother's government retirement benefits over eleven years.",
+    "summary": "An individual failed to notify the government regarding the death of his mother. Over an eleven-year span, he continued to access and spend monthly retirement benefit payments deposited into her account. The total amount of funds unlawfully obtained is approximately $160,000.",
+    "key_facts": [
+     "A man's mother passed away.",
+     "The man failed to notify the government of his mother's death.",
+     "The government continued issuing monthly retirement benefit direct deposits to the deceased mother's account.",
+     "The conduct continued over a period of eleven years.",
+     "The man continuously accessed and spent the deposited funds.",
+     "The total amount spent from the deposited benefits was approximately $160,000."
+    ],
+    "relevant_entities": [
+     "Son (individual recipient/spender)",
+     "Deceased mother (original beneficiary)",
+     "Government benefit agency",
+     "Financial institution holding beneficiary account"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "11-year duration"
+    ],
+    "federal_hooks": [
+     "Theft of federal retirement benefit funds deposited by a government agency",
+     "Concealment of beneficiary's death to continue receiving federal monthly payments"
+    ],
+    "missing_info_questions": [
+     "Which government agency issued the retirement benefits (e.g., Social Security Administration, Office of Personnel Management, Railroad Retirement Board)?",
+     "In which state or federal judicial district did the transactions take place?",
+     "Did the individual submit affirmative false statements or forged documents to maintain payment flow?"
+    ],
+    "search_queries": [
+     "18 USC 641 theft government property",
+     "42 USC 408 social security fraud",
+     "theft of public money",
+     "deceased beneficiary improper payments retirement",
+     "concealment of death retirement benefits"
+    ]
+   },
+   "union_pension_theft": {
+    "case_type": "criminal",
+    "legal_domain": "Employee Benefits Fraud",
+    "primary_issue": "Embezzlement or theft by plan administrator from an employee retirement benefit fund",
+    "summary": "An administrator of a retirement plan for carpenters allegedly wrote unauthorized checks to himself from the plan's account. The diverted funds were purportedly used for personal expenses including a kitchen remodel and gambling trips. Approximately 600 retirees rely on the fund for their retirement benefits.",
+    "key_facts": [
+     "Individual served as administrator of a carpenters' retirement plan.",
+     "Administrator wrote checks to himself drawn on the plan's bank account.",
+     "Plan funds were used to pay for a personal kitchen remodel.",
+     "Plan funds were used to finance personal gambling trips.",
+     "Approximately 600 retirees rely on the retirement plan fund."
+    ],
+    "relevant_entities": [
+     "Plan Administrator",
+     "Carpenters' Retirement Plan",
+     "Plan Beneficiaries (Retirees)"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Theft or embezzlement from an employee pension or welfare benefit plan covered by federal law"
+    ],
+    "missing_info_questions": [
+     "What is the total monetary value of the checks written by the administrator?",
+     "Over what specific time frame did these unauthorized disbursements take place?",
+     "Is the retirement plan governed by the Employee Retirement Income Security Act (ERISA)?"
+    ],
+    "search_queries": [
+     "18 USC 664 theft embezzlement pension",
+     "embezzlement from employee benefit plan",
+     "theft from retirement fund administrator",
+     "29 USC 1109 breach fiduciary duty",
+     "administrator converts employee welfare funds"
+    ]
+   },
+   "trench_collapse": {
+    "case_type": "criminal",
+    "legal_domain": "Occupational Safety Law",
+    "primary_issue": "Employer liability for fatal trench cave-in after ignoring warnings and lacking required shoring",
+    "summary": "A construction company directed workers into a twelve-foot trench that lacked shoring or shields. Two workers warned the company that the trench walls were cracking prior to entry. The trench caved in, resulting in the death of one worker.",
+    "key_facts": [
+     "Construction company sent workers into a twelve-foot trench",
+     "The trench lacked shoring or protective shields",
+     "Two workers warned that the trench walls were cracking",
+     "The trench caved in",
+     "One worker was killed in the collapse"
+    ],
+    "relevant_entities": [
+     "Construction company",
+     "Deceased worker",
+     "Two warning workers"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Employer willful violation of federal OSHA trenching safety standards causing employee death"
+    ],
+    "missing_info_questions": [
+     "In what state or jurisdiction did the incident occur?",
+     "What specific safety directives or instructions did supervisors give after receiving the warning?",
+     "Was the company subject to federal OSHA jurisdiction or an OSHA-approved state plan?"
+    ],
+    "search_queries": [
+     "29 USC 666 willful violation death",
+     "Occupational Safety and Health Act trenching cave-in",
+     "willful violation safety standard employee death",
+     "construction employer trench collapse fatality"
+    ]
+   },
+   "fired_for_organizing": {
+    "case_type": "administrative",
+    "legal_domain": "Labor Law",
+    "primary_issue": "Retaliatory termination and threats of store closure for union organizing activities.",
+    "summary": "Employees at a coffee chain began distributing union authorization cards to organize. In response, a district manager convened a meeting, threatened to shut down the store, and discharged the two employees who were most vocal. The matter involves potential unfair labor practice claims concerning protected concerted activity.",
+    "key_facts": [
+     "Employees worked at a coffee chain store.",
+     "Multiple employees distributed cards to form a union.",
+     "The district manager conducted a meeting with workers.",
+     "The district manager threatened to close the store.",
+     "Two workers who spoke up the most were terminated."
+    ],
+    "relevant_entities": [
+     "Coffee chain employer",
+     "District manager",
+     "Terminated employees",
+     "Organizing employees"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Interference with employee rights to organize under the National Labor Relations Act (29 U.S.C. 158)",
+     "Commercial coffee chain operating in interstate commerce subject to NLRB jurisdiction"
+    ],
+    "missing_info_questions": [
+     "What is the name of the coffee chain and how many locations does it operate?",
+     "On what dates did the union card distribution, manager meeting, and terminations occur?",
+     "What official reasons, if any, were provided for the terminations of the two employees?",
+     "Were any formal unfair labor practice charges filed with the National Labor Relations Board?"
+    ],
+    "search_queries": [
+     "29 USC 158 unfair labor practices",
+     "29 USC 157 right to organize",
+     "unfair labor practice employer retaliation union",
+     "threaten store closure union organizing",
+     "discharge employee concerted union activity"
+    ]
+   },
+   "school_refuses_testing": {
+    "case_type": "administrative",
+    "legal_domain": "Special Education Law",
+    "primary_issue": "Public school refusing or delaying requested evaluation for special education services.",
+    "summary": "The parent of an eight-year-old child reports that the child cannot read and is suspected by a physician of having dyslexia. The parent has submitted three written requests to the public school for a special education evaluation. The school has repeatedly declined to evaluate the student, advising the parent to wait.",
+    "key_facts": [
+     "Child is eight years old and cannot read",
+     "Child's physician suspects dyslexia",
+     "Child attends a public school",
+     "Parent requested special education evaluation in writing three times",
+     "Public school told parent to wait and see instead of evaluating"
+    ],
+    "relevant_entities": [
+     "Parent",
+     "Child (student)",
+     "Treating physician",
+     "Public school"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Public school recipient of federal funding subject to Individuals with Disabilities Education Act child find mandates",
+     "Denial of evaluation for suspected disability under Section 504 of the Rehabilitation Act"
+    ],
+    "missing_info_questions": [
+     "In what state or school district is the public school located?",
+     "On what specific dates were the three written evaluation requests submitted?",
+     "Did the school provide written notice explaining its refusal to evaluate?"
+    ],
+    "search_queries": [
+     "20 USC 1414 evaluation special education",
+     "20 USC 1412 child find",
+     "public school failure to evaluate disability",
+     "special education evaluation written request refusal",
+     "Rehabilitation Act Section 504 evaluation"
+    ]
+   },
+   "reimbursed_donations": {
+    "case_type": "criminal",
+    "legal_domain": "Campaign Finance Law",
+    "primary_issue": "Reimbursement of employee campaign contributions to disguise the true donor's identity in a federal election.",
+    "summary": "A developer solicited fourteen employees to make maximum individual contributions to a Senate candidate. The developer subsequently reimbursed each employee through a bonus payment. This arrangement was designed to conceal the developer's identity as the actual source of the political funds.",
+    "key_facts": [
+     "A developer directed fourteen employees to donate to a Senate campaign.",
+     "Each employee was instructed to contribute the maximum permissible amount.",
+     "The developer reimbursed all fourteen employees for the full amount of their contributions.",
+     "Reimbursements were disguised as employee bonuses.",
+     "The purpose of the scheme was to prevent the contributions from being traced to the developer."
+    ],
+    "relevant_entities": [
+     "Developer",
+     "Fourteen employees",
+     "Senate candidate / campaign committee"
+    ],
+    "locations": [
+     "unknown"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Contributions made to a federal candidate running for the United States Senate",
+     "Making campaign contributions in the name of another to circumvent federal limits"
+    ],
+    "missing_info_questions": [
+     "In what election cycle or calendar year did the contributions and bonus reimbursements occur?",
+     "Were the reimbursed bonuses paid from a corporate account or the developer's personal funds?",
+     "Did the candidate or the campaign committee have knowledge of the reimbursement arrangement?"
+    ],
+    "search_queries": [
+     "52 USC 30122 contributions name another",
+     "contributions in the name of another",
+     "straw donor federal campaign finance",
+     "conspiracy to defraud United States 18 USC 371",
+     "reimbursing campaign contributions bonus"
+    ]
+   },
+   "rolled_back_mileage": {
+    "case_type": "criminal",
+    "legal_domain": "Consumer Fraud",
+    "primary_issue": "Used car dealer altered vehicle odometers and sold the vans to out-of-state buyers.",
+    "summary": "A used car dealer purchased high-mileage vans at an auction and altered their dashboard mileage readings from approximately 180,000 miles to 70,000 miles. The dealer subsequently sold these altered vehicles to families residing across three different states. The conduct involves potential fraudulent misrepresentation of vehicle mileage across state lines.",
+    "key_facts": [
+     "Dealer purchased high-mileage vans at auction",
+     "Original odometer readings were approximately 180,000 miles",
+     "Dealer altered dashboard odometer readings to approximately 70,000 miles",
+     "Dealer sold the altered vans to families",
+     "Sales involved purchasers in three different states"
+    ],
+    "relevant_entities": [
+     "Used car dealer",
+     "Vehicle auction house",
+     "Purchasing families"
+    ],
+    "locations": [
+     "Three unnamed states"
+    ],
+    "dates": [
+     "unknown"
+    ],
+    "federal_hooks": [
+     "Sale of vehicles with altered odometers across three states",
+     "Transportation or sale of motor vehicles in interstate commerce with rolled-back odometers"
+    ],
+    "missing_info_questions": [
+     "In which specific states were the vehicles purchased, titled, and sold?",
+     "Did the dealer alter the physical odometer, digital cluster, or vehicle title paperwork?",
+     "Were any written odometer disclosure statements provided or forged during the transactions?",
+     "Did the transactions involve interstate bank transfers or postal/commercial carrier deliveries?"
+    ],
+    "search_queries": [
+     "49 USC odometer tampering",
+     "49 USC odometer fraud penalties",
+     "motor vehicle odometer disclosure requirements",
+     "resetting or altering motor vehicle odometer",
+     "interstate sale altered odometer vans"
+    ]
+   }
+  }
+ }
 }

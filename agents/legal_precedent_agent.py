@@ -1,13 +1,9 @@
 # agents/legal_precedent_agent.py
 
-from crewai import Agent, LLM
-from tools.legal_precedent_search_tool import search_legal_precedents
+from crewai import Agent
 
-llm = LLM(
-    model="gpt-4o-mini",
-    temperature=0,
-    max_tokens=1200,  # keep outputs small + structured
-)
+from tools.reliability import make_llm
+from tools.legal_precedent_search_tool import search_legal_precedents
 
 legal_precedent_agent = Agent(
     role="Precedent Finder",
@@ -21,7 +17,7 @@ legal_precedent_agent = Agent(
         "If results are weak or unclear, you return an empty list."
     ),
     tools=[search_legal_precedents],
-    llm=llm,
+    llm=make_llm(),
     verbose=False,
     allow_delegation=False,
 )

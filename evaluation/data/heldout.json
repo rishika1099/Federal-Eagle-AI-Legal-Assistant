@@ -1,0 +1,921 @@
+{
+ "schema_version": "2.0",
+ "notes": "Held-out test set. Scenarios and labels were written by Claude (an AI assistant) before any retrieval change was made, and every citation was checked to exist in the parsed Code. They have NOT been reviewed by a lawyer or by the project owner. Do not tune prompts, indexing or ranking on these cases.",
+ "human_reviewed": false,
+ "cases": [
+  {
+   "id": "newborn_leave",
+   "scenario": "I have worked full time at a 300-person company for four years. I took nine weeks off after my daughter was born and HR approved it in writing. The day I came back my manager said my position was gone and that people who disappear for months cannot expect a job to be waiting.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Labor"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "29 U.S.C. § 2615"
+    ],
+    "secondary": [
+     "29 U.S.C. § 2612",
+     "29 U.S.C. § 2614",
+     "29 U.S.C. § 2617"
+    ]
+   }
+  },
+  {
+   "id": "unpaid_extra_hours",
+   "scenario": "I pack boxes at a warehouse and am paid hourly. Most weeks I work 55 hours but my pay stub shows the same hourly rate for every hour, and the supervisor told us to clock out and keep working on Fridays.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Labor"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "29 U.S.C. § 207"
+    ],
+    "secondary": [
+     "29 U.S.C. § 203",
+     "29 U.S.C. § 206",
+     "29 U.S.C. § 211",
+     "29 U.S.C. § 216"
+    ]
+   }
+  },
+  {
+   "id": "wheelchair_job",
+   "scenario": "I use a wheelchair and applied for a payroll clerk job. The interviewer said I was the strongest candidate, but they withdrew the offer because they did not want to move a desk and add a ramp at the side door.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Disability Rights",
+    "Civil Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 12112"
+    ],
+    "secondary": [
+     "42 U.S.C. § 12111",
+     "42 U.S.C. § 12117",
+     "42 U.S.C. § 12203"
+    ]
+   }
+  },
+  {
+   "id": "passed_over_religion",
+   "scenario": "My boss at a 90-person firm learned I am Muslim and stopped putting me on client accounts. He told a coworker he would never promote someone of my faith. After I complained to the personnel office my hours were cut in half.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Civil Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 2000e-2"
+    ],
+    "secondary": [
+     "42 U.S.C. § 2000e-3",
+     "42 U.S.C. § 2000e-5"
+    ]
+   }
+  },
+  {
+   "id": "older_worker_layoff",
+   "scenario": "A software company laid off eleven people from my team. All eleven were over 50. The vice president wrote in a chat that the group needed fresh young energy, and the replacements hired the next month were all in their twenties.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Civil Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "29 U.S.C. § 623"
+    ],
+    "secondary": [
+     "29 U.S.C. § 626",
+     "29 U.S.C. § 631"
+    ]
+   }
+  },
+  {
+   "id": "landlord_children",
+   "scenario": "We tried to rent a two-bedroom apartment in a 60-unit building. When the manager saw our three kids she said the owners prefer adults only and that nothing was available. A friend without children called an hour later and was offered the same unit.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Housing",
+    "Civil Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 3604"
+    ],
+    "secondary": [
+     "42 U.S.C. § 3602",
+     "42 U.S.C. § 3613",
+     "42 U.S.C. § 3617"
+    ]
+   }
+  },
+  {
+   "id": "police_beating",
+   "scenario": "City officers pulled my brother out of his car during a traffic stop. He was handcuffed and lying still when one officer kicked him repeatedly and broke two ribs. A bystander filmed it. We want to know what claim he has against the officers.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Civil Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 1983"
+    ],
+    "secondary": [
+     "42 U.S.C. § 1988",
+     "18 U.S.C. § 242"
+    ]
+   }
+  },
+  {
+   "id": "clinic_referral_payments",
+   "scenario": "A blood testing lab pays doctors 200 dollars for each elderly patient they send over. The payments are disguised as consulting fees, and the lab then bills Medicare for the tests.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Healthcare Fraud",
+    "Fraud"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 1320a-7b"
+    ],
+    "secondary": [
+     "42 U.S.C. § 1320a-7a",
+     "42 U.S.C. § 1320a-7",
+     "31 U.S.C. § 3729",
+     "18 U.S.C. § 1347"
+    ]
+   }
+  },
+  {
+   "id": "midnight_collector",
+   "scenario": "An agency trying to collect an old medical bill rings me at 1 a.m., swears at me, and has started calling my workplace even though I told them my employer does not allow it.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Consumer Protection",
+    "Debt Collection"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "15 U.S.C. § 1692d",
+     "15 U.S.C. § 1692c"
+    ],
+    "secondary": [
+     "15 U.S.C. § 1692e",
+     "15 U.S.C. § 1692k",
+     "15 U.S.C. § 1692g"
+    ]
+   }
+  },
+  {
+   "id": "credit_file_mistake",
+   "scenario": "A bureau lists a car loan on my credit file that belongs to a stranger with a similar name. I sent letters with proof three times over five months and they keep replying that the entry has been verified.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Consumer Protection"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "15 U.S.C. § 1681i"
+    ],
+    "secondary": [
+     "15 U.S.C. § 1681e",
+     "15 U.S.C. § 1681s-2",
+     "15 U.S.C. § 1681n",
+     "15 U.S.C. § 1681o"
+    ]
+   }
+  },
+  {
+   "id": "prerecorded_calls",
+   "scenario": "My cell phone gets four or five recorded messages a day selling car warranties. I never gave the company my number, I am on the do-not-call list, and pressing the opt-out key does nothing.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Consumer Protection",
+    "Telecommunications"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "47 U.S.C. § 227"
+    ],
+    "secondary": [
+     "15 U.S.C. § 6102"
+    ]
+   }
+  },
+  {
+   "id": "photo_on_billboard",
+   "scenario": "I am a photographer. A hotel chain took a picture from my website, removed my name, and used it on billboards and brochures in nine cities. They never asked and will not pay.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Copyright",
+    "Intellectual Property"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "17 U.S.C. § 501"
+    ],
+    "secondary": [
+     "17 U.S.C. § 106",
+     "17 U.S.C. § 504",
+     "17 U.S.C. § 502",
+     "17 U.S.C. § 107"
+    ]
+   }
+  },
+  {
+   "id": "game_lock_bypass",
+   "scenario": "A man sells small chips that defeat the lock built into game consoles so that people can play pirated discs. He has shipped about 6,000 of them to customers around the country.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Copyright",
+    "Intellectual Property"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "17 U.S.C. § 1201"
+    ],
+    "secondary": [
+     "17 U.S.C. § 1204",
+     "17 U.S.C. § 1203"
+    ]
+   }
+  },
+  {
+   "id": "copied_invention",
+   "scenario": "I hold a granted patent on a folding bicycle hinge. A larger manufacturer took one of my bikes apart and is now making and selling bikes with the identical hinge without a license.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Patent",
+    "Intellectual Property"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "35 U.S.C. § 271"
+    ],
+    "secondary": [
+     "35 U.S.C. § 281",
+     "35 U.S.C. § 284",
+     "35 U.S.C. § 283"
+    ]
+   }
+  },
+  {
+   "id": "knockoff_handbags",
+   "scenario": "Agents found 3,000 purses in a storage unit carrying the logo of a famous fashion house. The logos were fake, the bags were made overseas for eight dollars each, and the owner was selling them online as real.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Trademark",
+    "Intellectual Property"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2320"
+    ],
+    "secondary": [
+     "15 U.S.C. § 1114",
+     "15 U.S.C. § 1125",
+     "15 U.S.C. § 1116"
+    ]
+   }
+  },
+  {
+   "id": "eagle_feathers",
+   "scenario": "A ranch hand shot two bald eagles because he thought they were taking lambs, then sold the feathers and talons to a buyer he met at a swap meet.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Wildlife",
+    "Environment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "16 U.S.C. § 668"
+    ],
+    "secondary": [
+     "16 U.S.C. § 703",
+     "16 U.S.C. § 707",
+     "16 U.S.C. § 3372"
+    ]
+   }
+  },
+  {
+   "id": "grizzly_shooting",
+   "scenario": "A hunter in Montana knowingly killed a grizzly bear, a species on the federal threatened list. He was not in any danger. He cut off the tracking collar and threw it in a river.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Wildlife",
+    "Environment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "16 U.S.C. § 1538"
+    ],
+    "secondary": [
+     "16 U.S.C. § 1540",
+     "16 U.S.C. § 1533"
+    ]
+   }
+  },
+  {
+   "id": "ship_oil_bypass",
+   "scenario": "Engineers on a cargo ship used a hidden pipe to pump oily bilge waste straight into the ocean. They then showed Coast Guard inspectors a log book that said the waste had gone through the proper filtering equipment.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Environment",
+    "Maritime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "33 U.S.C. § 1908"
+    ],
+    "secondary": [
+     "33 U.S.C. § 1321",
+     "18 U.S.C. § 1519",
+     "33 U.S.C. § 1907"
+    ]
+   }
+  },
+  {
+   "id": "river_discharge",
+   "scenario": "A metal plating shop ran a hose from its rinse tanks to a creek behind the building every night for two years. It had no permit. Fish died for a mile downstream and the plant manager knew about the hose.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Environment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "33 U.S.C. § 1311",
+     "33 U.S.C. § 1319"
+    ],
+    "secondary": [
+     "33 U.S.C. § 1342",
+     "33 U.S.C. § 1365"
+    ]
+   }
+  },
+  {
+   "id": "asbestos_teardown",
+   "scenario": "A contractor hired day laborers to rip old insulation out of a school before demolition. He knew it contained asbestos, gave them no masks, did not wet the material down, and let the dust blow into the neighborhood air.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Environment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 7413"
+    ],
+    "secondary": [
+     "42 U.S.C. § 7412"
+    ]
+   }
+  },
+  {
+   "id": "paid_marriage",
+   "scenario": "A woman was paid 15,000 dollars to marry a man she had met twice so that he could get a green card. They never lived together and staged photographs for the interview with immigration officers.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Immigration",
+    "Fraud"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1325"
+    ],
+    "secondary": [
+     "18 U.S.C. § 1546",
+     "18 U.S.C. § 371"
+    ]
+   }
+  },
+  {
+   "id": "hidden_in_truck",
+   "scenario": "A driver was stopped 40 miles north of the border with nineteen people packed in a sealed trailer. None had papers to be in the country, and each had paid a guide to be taken to Houston.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Immigration"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1324"
+    ],
+    "secondary": [
+     "8 U.S.C. § 1325",
+     "8 U.S.C. § 1327"
+    ]
+   }
+  },
+  {
+   "id": "fear_of_return",
+   "scenario": "I came to the United States eight months ago. In my home country I was jailed and beaten for organizing against the ruling party and I believe I will be killed if I am sent back. How can I ask to stay?",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Immigration"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1158"
+    ],
+    "secondary": [
+     "8 U.S.C. § 1101",
+     "8 U.S.C. § 1231"
+    ]
+   }
+  },
+  {
+   "id": "came_back_after_removal",
+   "scenario": "A man who had been deported in 2019 after a felony conviction was found working at a restaurant in Ohio. He had not asked the government for permission to come back.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Immigration"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1326"
+    ],
+    "secondary": [
+     "8 U.S.C. § 1325",
+     "8 U.S.C. § 1182"
+    ]
+   }
+  },
+  {
+   "id": "hidden_assets_bankruptcy",
+   "scenario": "Two weeks before asking the bankruptcy court to wipe out his debts, a man moved a boat and 90,000 dollars to his cousin. On the sworn forms he wrote that he owned nothing of value and had made no transfers.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Bankruptcy",
+    "Fraud"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 152"
+    ],
+    "secondary": [
+     "18 U.S.C. § 157",
+     "11 U.S.C. § 727"
+    ]
+   }
+  },
+  {
+   "id": "creditor_keeps_taking",
+   "scenario": "I filed for bankruptcy in March and the bank was notified. In April the bank still repossessed my car and kept taking money out of my paycheck. Is it allowed to do that while my case is open?",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Bankruptcy"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "11 U.S.C. § 362"
+    ],
+    "secondary": [
+     "11 U.S.C. § 524",
+     "11 U.S.C. § 105"
+    ]
+   }
+  },
+  {
+   "id": "laser_at_jet",
+   "scenario": "A teenager's uncle stood in his backyard and repeatedly shone a green laser pointer into the cockpit of passenger jets landing at the airport. One pilot was temporarily blinded.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Aviation",
+    "Transportation"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 39A"
+    ],
+    "secondary": [
+     "18 U.S.C. § 32"
+    ]
+   }
+  },
+  {
+   "id": "punched_flight_attendant",
+   "scenario": "On a flight from Denver to Boston a drunk passenger refused to sit down, punched a flight attendant in the face, and tried to push past her. The pilot had to divert the plane.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Aviation",
+    "Violent Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "49 U.S.C. § 46504"
+    ],
+    "secondary": [
+     "49 U.S.C. § 46318",
+     "49 U.S.C. § 46506",
+     "18 U.S.C. § 113"
+    ]
+   }
+  },
+  {
+   "id": "overseas_official_gift",
+   "scenario": "To win a contract for a power plant abroad, the sales chief of an American engineering company arranged for a foreign energy minister to receive a vacation house and 400,000 dollars routed through an agent.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Corruption",
+    "White Collar Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "15 U.S.C. § 78dd-2",
+     "15 U.S.C. § 78dd-1"
+    ],
+    "secondary": [
+     "15 U.S.C. § 78ff",
+     "15 U.S.C. § 78m",
+     "15 U.S.C. § 78dd-3"
+    ]
+   }
+  },
+  {
+   "id": "agreed_bids",
+   "scenario": "Three paving companies met at a diner before each highway job and decided who would win, what the winner would charge, and how high the other two would bid so that it looked like real competition.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Antitrust"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "15 U.S.C. § 1"
+    ],
+    "secondary": [
+     "15 U.S.C. § 15",
+     "15 U.S.C. § 2"
+    ]
+   }
+  },
+  {
+   "id": "inspector_envelope",
+   "scenario": "The owner of a meat plant handed a federal inspector an envelope with 5,000 dollars every month. In return the inspector signed off on reports without walking through the building.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Corruption"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 201"
+    ],
+    "secondary": [
+     "18 U.S.C. § 208",
+     "18 U.S.C. § 371"
+    ]
+   }
+  },
+  {
+   "id": "told_agents_a_lie",
+   "scenario": "FBI agents asked a city contractor whether he had ever met with a certain councilman. He said never. Phone records and photos show that they had dinner together six times that year.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Obstruction",
+    "False Statements"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": [
+     "18 U.S.C. § 1519",
+     "18 U.S.C. § 1505"
+    ]
+   }
+  },
+  {
+   "id": "shredded_files",
+   "scenario": "After learning that investigators from Washington were looking into the company, the finance director stayed all night feeding invoices into a shredder and wiped two laptops.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Obstruction"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1519"
+    ],
+    "secondary": [
+     "18 U.S.C. § 1512",
+     "18 U.S.C. § 1503",
+     "18 U.S.C. § 1505"
+    ]
+   }
+  },
+  {
+   "id": "attacked_for_ethnicity",
+   "scenario": "A man followed an Asian couple out of a grocery store, shouted that their kind should leave the country, and stabbed the husband with a knife he had bought in another state.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Civil Rights",
+    "Violent Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 249"
+    ],
+    "secondary": [
+     "18 U.S.C. § 245",
+     "42 U.S.C. § 3631"
+    ]
+   }
+  },
+  {
+   "id": "ex_boyfriend_messages",
+   "scenario": "My ex moved to another state and has sent me hundreds of messages from fake accounts. He posts where I am, says he is watching my house, and has mailed photos of my car. I am scared to go outside.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Cybercrime",
+    "Violent Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2261A"
+    ],
+    "secondary": [
+     "18 U.S.C. § 875",
+     "18 U.S.C. § 2261",
+     "18 U.S.C. § 2262"
+    ]
+   }
+  },
+  {
+   "id": "bought_gun_for_felon",
+   "scenario": "A woman with a clean record bought four pistols at a gun shop and signed the form saying they were for her. Her boyfriend, who has a robbery conviction, gave her the cash and took the guns in the parking lot.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Firearms"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 932",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": [
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 933"
+    ]
+   }
+  },
+  {
+   "id": "restaurant_burned",
+   "scenario": "The owner of a failing restaurant paid a friend to set the building on fire with gasoline at night. The restaurant served interstate travelers and a firefighter was hurt putting it out.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Arson",
+    "Violent Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 844"
+    ],
+    "secondary": [
+     "18 U.S.C. § 1341"
+    ]
+   }
+  },
+  {
+   "id": "agency_ignores_request",
+   "scenario": "I am a reporter. Seven months ago I wrote to a federal agency asking for copies of its inspection reports on a local dam. They sent an acknowledgment and nothing since. What are my options?",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Government Transparency",
+    "Administrative Law"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "5 U.S.C. § 552"
+    ],
+    "secondary": [
+     "5 U.S.C. § 552a"
+    ]
+   }
+  },
+  {
+   "id": "reported_waste_demoted",
+   "scenario": "I am a civilian employee at a federal agency. I told the inspector general that my division was paying for equipment that never arrived. A month later I was moved to a basement office and given my first bad review in twelve years.",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Employment",
+    "Whistleblower"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "5 U.S.C. § 2302"
+    ],
+    "secondary": [
+     "5 U.S.C. § 1214",
+     "5 U.S.C. § 1221",
+     "5 U.S.C. § 1213"
+    ]
+   }
+  },
+  {
+   "id": "deployed_lost_job",
+   "scenario": "I am in the National Guard and was called up for ten months. When I got home and asked for my old job at the trucking company, they said they had filled it and offered me part-time work at lower pay.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Employment",
+    "Military"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "38 U.S.C. § 4312",
+     "38 U.S.C. § 4313"
+    ],
+    "secondary": [
+     "38 U.S.C. § 4311",
+     "38 U.S.C. § 4316",
+     "38 U.S.C. § 4323"
+    ]
+   }
+  },
+  {
+   "id": "orders_break_lease",
+   "scenario": "I am an active-duty sailor and got orders to move to a base across the country. My landlord says I owe the remaining seven months of rent and is keeping my deposit.",
+   "expected_case_type": "civil",
+   "expected_legal_domain": [
+    "Housing",
+    "Military"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "50 U.S.C. § 3955"
+    ],
+    "secondary": [
+     "50 U.S.C. § 3951",
+     "50 U.S.C. § 3918"
+    ]
+   }
+  },
+  {
+   "id": "night_vision_export",
+   "scenario": "A man bought military-grade night vision scopes and mailed them to a buyer overseas in boxes labeled camping lamps. He never asked the State Department for a license.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Export Control",
+    "National Security"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "22 U.S.C. § 2778"
+    ],
+    "secondary": [
+     "50 U.S.C. § 4819",
+     "18 U.S.C. § 554"
+    ]
+   }
+  },
+  {
+   "id": "dirty_food_plant",
+   "scenario": "A peanut butter factory's own tests came back positive for salmonella. Managers shipped the jars to stores in twelve states anyway, and dozens of people got sick.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Food Safety"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 331"
+    ],
+    "secondary": [
+     "21 U.S.C. § 342",
+     "21 U.S.C. § 333"
+    ]
+   }
+  },
+  {
+   "id": "dead_mother_checks",
+   "scenario": "A man never told the government that his mother had died. For eleven years he kept spending the monthly retirement benefit that was deposited in her account, about 160,000 dollars in total.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Fraud",
+    "Social Security"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 408"
+    ],
+    "secondary": [
+     "18 U.S.C. § 641",
+     "42 U.S.C. § 1383a"
+    ]
+   }
+  },
+  {
+   "id": "union_pension_theft",
+   "scenario": "The administrator of a carpenters' retirement plan wrote himself checks from the plan's account to pay for a kitchen remodel and gambling trips. About 600 retirees depend on the fund.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Labor",
+    "Financial Crime"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 664"
+    ],
+    "secondary": [
+     "29 U.S.C. § 1104",
+     "29 U.S.C. § 1109",
+     "29 U.S.C. § 501"
+    ]
+   }
+  },
+  {
+   "id": "trench_collapse",
+   "scenario": "A construction company sent workers into a twelve-foot trench with no shoring or shields even though two of them warned that the walls were cracking. It caved in and one man was killed.",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Workplace Safety",
+    "Employment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "29 U.S.C. § 654"
+    ],
+    "secondary": [
+     "29 U.S.C. § 666",
+     "29 U.S.C. § 657",
+     "29 U.S.C. § 658"
+    ]
+   }
+  },
+  {
+   "id": "fired_for_organizing",
+   "scenario": "Several of us at a coffee chain started handing out cards to form a union. The district manager held a meeting, threatened to close the store, and fired the two people who had spoken up the most.",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Labor",
+    "Employment"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "29 U.S.C. § 158"
+    ],
+    "secondary": [
+     "29 U.S.C. § 157",
+     "29 U.S.C. § 160"
+    ]
+   }
+  },
+  {
+   "id": "school_refuses_testing",
+   "scenario": "My eight-year-old cannot read and his doctor suspects dyslexia. I have asked the public school in writing three times to evaluate him for special education and they keep telling me to wait and see.",
+   "expected_case_type": "administrative",
+   "expected_legal_domain": [
+    "Education",
+    "Disability Rights"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "20 U.S.C. § 1414",
+     "20 U.S.C. § 1412"
+    ],
+    "secondary": [
+     "20 U.S.C. § 1415",
+     "20 U.S.C. § 1400"
+    ]
+   }
+  },
+  {
+   "id": "reimbursed_donations",
+   "scenario": "A developer asked fourteen employees to each give the maximum amount to a Senate candidate, then paid every one of them back with a bonus so the money would not be traced to him.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Election Law",
+    "Campaign Finance"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "52 U.S.C. § 30122"
+    ],
+    "secondary": [
+     "52 U.S.C. § 30116",
+     "52 U.S.C. § 30109"
+    ]
+   }
+  },
+  {
+   "id": "rolled_back_mileage",
+   "scenario": "A used car dealer bought high-mileage vans at auction, changed the readings on the dashboards from about 180,000 miles to 70,000, and sold them to families in three states.",
+   "expected_case_type": "criminal",
+   "expected_legal_domain": [
+    "Consumer Protection",
+    "Fraud"
+   ],
+   "expected_statutes": {
+    "primary": [
+     "49 U.S.C. § 32703"
+    ],
+    "secondary": [
+     "49 U.S.C. § 32705",
+     "49 U.S.C. § 32709",
+     "49 U.S.C. § 32710"
+    ]
+   }
+  }
+ ]
+}

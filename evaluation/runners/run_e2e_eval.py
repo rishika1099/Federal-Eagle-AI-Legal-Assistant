@@ -1,161 +1,170 @@
-"""Full end-to-end evaluation: runs the whole crew per case, then computes
-retrieval + intake + drafter + precedent + cost/latency metrics.
+"""Run the whole crew on every case and score all stages.
 
-Usage:
-    python -m evaluation.runners.run_e2e_eval --mock
-    python -m evaluation.runners.run_e2e_eval                 # real CrewAI run, needs OPENAI_API_KEY + TAVILY_API_KEY + chroma_db
-    python -m evaluation.runners.run_e2e_eval --cases wire_fraud,bank_robbery
+    python -m evaluation.runners.run_e2e_eval --dataset heldout --judge
+    python -m evaluation.runners.run_e2e_eval --dataset original --cases wire_fraud
+    python -m evaluation.runners.run_e2e_eval --dataset heldout --resume logs/e2e_heldout_...
+    python -m evaluation.runners.run_e2e_eval --mock      # no keys, checks the scoring code only
+
+Each finished case is saved to the run folder, so an interrupted run can be resumed. Cases run
+in separate processes, which keeps per-case token counts and stage times separate.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List
 
-from ..metrics.cost_latency import CaseRunMetrics, StageMetric, aggregate_cost_latency, count_tokens, estimate_cost
+from dotenv import load_dotenv
+
+from ..metrics.cost_latency import aggregate_cost_latency
 from ..metrics.drafter import evaluate_drafter_run
 from ..metrics.intake import evaluate_intake_run, parse_loose_json
 from ..metrics.precedent import evaluate_precedent_run
 from ..metrics.retrieval import evaluate_run as evaluate_retrieval
-from .mock_pipeline import run_mock_full_pipeline
-
+from ..metrics.retrieval import normalize_citation
+from .run_agent_eval import DATASETS, load_cases
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_GT_PATH = ROOT / "evaluation" / "data" / "ground_truth.json"
-DEFAULT_OUT_PATH = ROOT / "evaluation" / "results" / "e2e.json"
+OUT_PATH = ROOT / "evaluation" / "results" / "e2e.json"
+STAGES = ("intake", "usc", "precedent", "drafter")
 
 
-def _extract_task_outputs(crew_result: Any) -> Dict[str, Any]:
-    """CrewAI's result exposes individual TaskOutputs via .tasks_output (newer) or
-    list-indexed .tasks_output. We grab them positionally because we control task order."""
-    outs = getattr(crew_result, "tasks_output", None)
-    if outs is None:
-        return {}
-    keys = ["intake", "usc", "precedent", "drafter"]
-    out = {}
-    for k, v in zip(keys, outs):
-        raw = getattr(v, "raw", None) or getattr(v, "output", None) or str(v)
-        ok, parsed = parse_loose_json(str(raw))
-        out[k] = parsed if ok else {"_raw": raw}
-    return out
+def run_case(case: Dict) -> Dict[str, Any]:
+    """One full crew run. Returns raw stage outputs plus measured usage."""
+    load_dotenv()
+    from crew import legal_assistant_crew
+    from tools.observability import get_logger, new_run, start_usage_tracking, usage_snapshot
+    from tools.usc_sections_search_tool import get_section
 
-
-def real_e2e(case: Dict, log=None) -> Dict[str, Any]:
-    from crew import legal_assistant_crew  # type: ignore
-    from tools.usc_sections_search_tool import repair_drafter_excerpts  # type: ignore
-
-    if log:
-        log("case.start", payload={"case_id": case["id"], "scenario_chars": len(case["scenario"])})
-
+    run_id = new_run(label=f"e2e_{case['id']}")
+    start_usage_tracking(get_logger(run_id))
     t0 = time.perf_counter()
     result = legal_assistant_crew.kickoff(inputs={"user_input": case["scenario"]})
     duration = time.perf_counter() - t0
 
-    parts = _extract_task_outputs(result)
-    if log:
-        log("case.crew_done", payload={
-            "case_id": case["id"],
-            "duration_s": duration,
-            "stages_present": list(parts.keys()),
+    parts = {}
+    for stage, output in zip(STAGES, result.tasks_output):
+        ok, parsed = parse_loose_json(output.raw)
+        parts[stage] = parsed if ok and isinstance(parsed, dict) else {"_raw": output.raw}
+    official = {}
+    for s in parts["drafter"].get("statutes") or []:
+        section = get_section(s.get("citation", "")) if isinstance(s, dict) else None
+        if section:
+            official[section["citation"]] = section["text"]
+    return {"case_id": case["id"], "log": run_id, "duration_s": duration, "parts": parts,
+            "official_text": official, **usage_snapshot()}
+
+
+def judge_runs(cases: List[Dict], runs: Dict[str, Dict], workers: int = 6) -> Dict[str, Any]:
+    from concurrent.futures import ThreadPoolExecutor
+    from ..metrics.llm_judge import evaluate_llm_judged
+
+    items = []
+    for c in cases:
+        r = runs[c["id"]]
+        d = r["parts"]["drafter"]
+        statutes = [s for s in d.get("statutes") or [] if isinstance(s, dict)]
+        if not statutes:
+            continue
+        items.append({
+            "case_id": c["id"], "question": c["scenario"],
+            "answer": json.dumps({"summary": d.get("summary"), "statutes": [
+                {k: s.get(k) for k in ("citation", "why_relevant")} for s in statutes]}, ensure_ascii=False),
+            "claims": [f"{s.get('citation')}: {s.get('why_relevant')}" for s in statutes],
+            "contexts": ["FACTS: " + c["scenario"]] + [
+                f"{cite}: {text[:6000]}" for cite, text in r["official_text"].items()],
         })
+    with ThreadPoolExecutor(workers) as pool:
+        scored = list(pool.map(lambda i: evaluate_llm_judged([i]), items))
+    good = [s for s in scored if s["n_judged"]]
+    if not good:
+        return {"n_judged": 0, "judge_errors": len(scored), "faithfulness": None, "answer_relevance": None}
+    return {"n_judged": len(good), "judge_errors": len(scored) - len(good),
+            "faithfulness": sum(s["faithfulness"] for s in good) / len(good),
+            "answer_relevance": sum(s["answer_relevance"] for s in good) / len(good)}
 
-    # Deterministic post-processing: replace drafter paraphrased excerpts with verbatim
-    # substrings of upstream USC content. No extra LLM cost.
-    drafter = parts.get("drafter", {})
-    upstream_top = (parts.get("usc", {}) or {}).get("top_statutes", []) or []
-    if isinstance(drafter, dict) and upstream_top:
-        parts["drafter"] = repair_drafter_excerpts(drafter, upstream_top)
 
-    rm = CaseRunMetrics(case_id=case["id"])
-    # Without LLM callbacks wired in CrewAI we approximate tokens via tiktoken on prompt+output.
-    for stage, key in [("case_intake", "intake"), ("usc_retrieval", "usc"), ("precedent_search", "precedent"), ("drafter", "drafter")]:
-        body = json.dumps(parts.get(key, {}))
-        tok = count_tokens(body, "gpt-4o-mini")
-        rm.add(StageMetric(stage=stage, duration_s=duration / 4, prompt_tokens=tok, completion_tokens=tok, model="gpt-4o-mini", cost_usd=estimate_cost("gpt-4o-mini", tok, tok)))
-    return {"parts": parts, "metrics": rm}
+def score(cases: List[Dict], runs: Dict[str, Dict]) -> Dict[str, Any]:
+    retrieval, intake, drafter, precedent = [], [], [], []
+    for c in cases:
+        parts = runs[c["id"]]["parts"]
+        top = [s for s in parts["usc"].get("top_statutes") or [] if isinstance(s, dict)]
+        retrieval.append({"case_id": c["id"], "expected_statutes": c["expected_statutes"],
+                          "retrieved": [normalize_citation(s.get("citation", "")) for s in top]})
+        intake.append({"case_id": c["id"], "predicted": parts["intake"], "expected": c})
+        drafter.append({"case_id": c["id"], "drafter_output": parts["drafter"],
+                        "upstream_top_statutes": top, "official_text": runs[c["id"]]["official_text"]})
+        precedent.append({"case_id": c["id"], "precedent_output": parts["precedent"]})
+    return {
+        "n_cases": len(cases),
+        # The USC agent returns 3 to 5 statutes, so ranks beyond 5 do not exist here.
+        "retrieval": evaluate_retrieval(retrieval, ks=(1, 3, 5)),
+        "intake": evaluate_intake_run(intake),
+        "drafter": evaluate_drafter_run(drafter),
+        "precedent": evaluate_precedent_run(precedent),
+        "cost_latency": aggregate_cost_latency([runs[c["id"]] for c in cases]),
+        "per_case": retrieval,
+    }
 
 
 def main():
+    load_dotenv()
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default="heldout", choices=list(DATASETS))
+    ap.add_argument("--cases", help="comma-separated case ids")
+    ap.add_argument("--workers", type=int, default=3, help="parallel processes (about 1 GB of memory each)")
+    ap.add_argument("--resume", help="run folder to continue")
+    ap.add_argument("--judge", action="store_true", help="also grade drafts with an LLM")
     ap.add_argument("--mock", action="store_true")
-    ap.add_argument("--cases", help="comma-separated case ids to include")
-    ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--dataset", default=str(DEFAULT_GT_PATH),
-                    help="Path to a ground-truth JSON file (default: 8 hand-labeled cases)")
-    ap.add_argument("--out", default=str(DEFAULT_OUT_PATH),
-                    help="Output report path")
     args = ap.parse_args()
 
-    gt_path = Path(args.dataset)
-    out_path = Path(args.out)
-    all_cases = json.loads(gt_path.read_text())["cases"]
+    if args.mock:
+        from .mock_pipeline import run_mock_case
+        cases = load_cases("original")
+        print(json.dumps(score(cases, {c["id"]: run_mock_case(c) for c in cases}), indent=1, default=str))
+        return
+
+    from tools.reliability import llm_model
+    cases = load_cases(args.dataset)
     if args.cases:
-        wanted = set(args.cases.split(","))
-        all_cases = [c for c in all_cases if c["id"] in wanted]
+        cases = [c for c in cases if c["id"] in args.cases.split(",")]
+    run_dir = Path(args.resume or ROOT / "logs" / f"e2e_{args.dataset}_{time.strftime('%Y%m%d_%H%M%S')}")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    print(f"run folder: {run_dir}", flush=True)
 
-    # Structured eval log
-    from tools.observability import new_run, get_logger  # type: ignore
-    eval_run_id = new_run(label=f"e2e_eval_n{len(all_cases)}{'_mock' if args.mock else ''}")
-    log = get_logger(eval_run_id)
-    log("eval.start", payload={"n_cases": len(all_cases), "mock": args.mock})
+    todo = [c for c in cases if not (run_dir / f"{c['id']}.json").exists()]
+    errors = {}
+    with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+        jobs = {pool.submit(run_case, c): c["id"] for c in todo}
+        for i, job in enumerate(as_completed(jobs), start=1):
+            cid = jobs[job]
+            try:
+                r = job.result()
+                (run_dir / f"{cid}.json").write_text(json.dumps(r, ensure_ascii=False, default=str))
+                print(f"[{i}/{len(todo)}] {cid} {r['duration_s']:.0f}s", flush=True)
+            except Exception as e:
+                errors[cid] = repr(e)[:300]
+                print(f"[{i}/{len(todo)}] {cid} FAILED {errors[cid]}", flush=True)
+    if errors:
+        raise SystemExit(f"{len(errors)} cases crashed. Re-run with --resume {run_dir} before scoring.")
 
-    retrieval_runs, intake_runs, drafter_runs, precedent_runs = [], [], [], []
-    timing_runs: List[CaseRunMetrics] = []
-
-    for c in all_cases:
-        if args.mock:
-            intake, top_st, prec, drafter, rm = run_mock_full_pipeline(c, args.seed)
-        else:
-            r = real_e2e(c, log=log)
-            parts = r["parts"]
-            intake = parts.get("intake", {})
-            top_st = (parts.get("usc", {}) or {}).get("top_statutes", []) or []
-            prec = parts.get("precedent", {}) or {}
-            drafter = parts.get("drafter", {}) or {}
-            rm = r["metrics"]
-        timing_runs.append(rm)
-
-        retrieval_runs.append({
-            "case_id": c["id"],
-            "retrieved": [s.get("citation") for s in top_st],
-            "expected_statutes": c["expected_statutes"],
-        })
-        intake_runs.append({"case_id": c["id"], "predicted": intake, "expected": c})
-        drafter_runs.append({
-            "case_id": c["id"],
-            "drafter_output": drafter,
-            "upstream_top_statutes": top_st,
-            "intake_question": c["scenario"],
-            "relevant_upstream": [s for s in top_st if (s.get("citation") in c["expected_statutes"]["primary"] + c["expected_statutes"]["secondary"])],
-        })
-        precedent_runs.append({"case_id": c["id"], "precedent_output": prec})
-
-    report = {
-        "retrieval": evaluate_retrieval(retrieval_runs),
-        "intake": evaluate_intake_run(intake_runs),
-        "drafter": evaluate_drafter_run(drafter_runs),
-        "precedent": evaluate_precedent_run(precedent_runs),
-        "cost_latency": aggregate_cost_latency(timing_runs),
-        "n_cases": len(all_cases),
-        "mock": args.mock,
-    }
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2, default=str))
-    log("eval.done", payload={
-        "summary": {
-            "retrieval_p_at_1": report["retrieval"].get("precision@1"),
-            "intake_domain_acc": report["intake"].get("legal_domain_accuracy"),
-            "drafter_citation_faithfulness": report["drafter"].get("citation_faithfulness"),
-            "precedent_cases_with": report["precedent"].get("cases_with_precedents"),
-            "cost_total_usd": report["cost_latency"].get("cost_usd", {}).get("total"),
-        }
-    })
-    print(json.dumps(report, indent=2, default=str))
-    print(f"\nFull report -> {out_path}")
-    print(f"Structured log -> logs/{eval_run_id}.jsonl")
+    runs = {c["id"]: json.loads((run_dir / f"{c['id']}.json").read_text()) for c in cases}
+    report = {"model": llm_model(), "date": time.strftime("%Y-%m-%d"), "dataset": args.dataset,
+              "parallel_cases": args.workers, **score(cases, runs)}
+    if args.judge:
+        report["llm_judge"] = judge_runs(cases, runs)
+    if args.cases:
+        print("subset run: evaluation/results/e2e.json left unchanged")
+    else:
+        everything = json.loads(OUT_PATH.read_text()) if OUT_PATH.exists() else {}
+        everything = {k: v for k, v in everything.items() if k in DATASETS}
+        everything[args.dataset] = report
+        OUT_PATH.write_text(json.dumps(everything, indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in report.items() if k != "per_case"}, indent=1))
 
 
 if __name__ == "__main__":

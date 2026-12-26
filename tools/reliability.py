@@ -1,11 +1,10 @@
-"""Reliability primitives: kill switch, vendor fallback, rate limiter, Tavily cache.
+"""Reliability primitives: kill switch, LLM config, rate limiter, Tavily cache.
 
 All four are intentionally small. None of them try to be a real platform; they
 exist so the app can fail safely and predictably in a public-ish deployment.
 
   - is_enabled():               feature flag from FEDERAL_EAGLE_ENABLED.
-  - choose_llm_provider():      OpenAI by default; Anthropic if FEDERAL_EAGLE_PROVIDER=anthropic
-                                or if OpenAI health-check fails.
+  - make_llm(), generate_json(): the single place that picks the model.
   - SessionRateLimiter:         per-key call cap with a sliding window.
   - TavilyCache:                sqlite-backed cache so identical queries return
                                 identical results (stabilizes precedent agent).
@@ -40,70 +39,75 @@ def disabled_message() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Vendor selection / LLM fallback
+# LLM configuration (one place, used by all agents, the reranker and the judge)
 # ---------------------------------------------------------------------------
 
-@dataclass
-class LLMChoice:
-    provider: str               # "openai" | "anthropic"
-    model: str
-    fallback_used: bool = False
-    fallback_reason: Optional[str] = None
+def llm_model() -> str:
+    """'gemini-*' runs on Vertex AI (GOOGLE_CLOUD_PROJECT + application default login);
+    anything else is treated as an OpenAI model (OPENAI_API_KEY)."""
+    return os.getenv("FEDERAL_EAGLE_MODEL", "gpt-4o-mini")
 
 
-def choose_llm_provider(default_model_openai: str = "gpt-4o-mini",
-                        default_model_anthropic: str = "claude-3-5-haiku-latest") -> LLMChoice:
-    """Pick a provider, with a one-shot health-check fallback to Anthropic.
+def make_llm(max_tokens: int = 8192):
+    """CrewAI LLM for the configured model, at temperature 0."""
+    from crewai import LLM
 
-    Order:
-      1) FEDERAL_EAGLE_PROVIDER env override ("openai" or "anthropic").
-      2) OpenAI if OPENAI_API_KEY is set and a tiny health check succeeds.
-      3) Anthropic if ANTHROPIC_API_KEY is set.
-    """
-    forced = (os.getenv("FEDERAL_EAGLE_PROVIDER", "") or "").lower()
-    if forced == "anthropic" and os.getenv("ANTHROPIC_API_KEY"):
-        return LLMChoice("anthropic", default_model_anthropic)
-    if forced == "openai" and os.getenv("OPENAI_API_KEY"):
-        return LLMChoice("openai", default_model_openai)
-
-    if os.getenv("OPENAI_API_KEY") and _openai_healthy():
-        return LLMChoice("openai", default_model_openai)
-
-    if os.getenv("ANTHROPIC_API_KEY"):
-        return LLMChoice(
-            "anthropic", default_model_anthropic,
-            fallback_used=True,
-            fallback_reason="OpenAI health check failed or key missing",
-        )
-
-    # Last resort: try OpenAI anyway so the original error surfaces clearly.
-    return LLMChoice("openai", default_model_openai,
-                     fallback_used=False,
-                     fallback_reason="No ANTHROPIC_API_KEY available for fallback")
+    model = llm_model()
+    if not model.startswith("gemini"):
+        return LLM(model=model, temperature=0, max_tokens=min(max_tokens, 16384))
+    from google.genai import types
+    return LLM(
+        model=f"gemini/{model}",
+        temperature=0,
+        max_output_tokens=max_tokens,  # includes thinking tokens
+        use_vertexai=True,
+        project=os.environ["GOOGLE_CLOUD_PROJECT"],
+        location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
+        thinking_config=types.ThinkingConfig(thinking_level="low"),
+    )
 
 
-def _openai_healthy(timeout_s: float = 4.0) -> bool:
-    """Very light health-check. We don't want a true ping every request, just enough to fail fast."""
-    cache = _OPENAI_HEALTH_CACHE
-    now = time.time()
-    if cache["expires_at"] > now:
-        return cache["healthy"]
-    healthy = False
-    try:
-        from openai import OpenAI  # type: ignore
-        client = OpenAI(timeout=timeout_s)
-        # Lightweight: list models is cached server-side.
-        client.models.list()
-        healthy = True
-    except Exception:
-        healthy = False
-    # Cache for 60s either way.
-    cache["healthy"] = healthy
-    cache["expires_at"] = now + 60
-    return healthy
+_GENAI_CLIENT = None
 
 
-_OPENAI_HEALTH_CACHE: Dict[str, Any] = {"healthy": True, "expires_at": 0.0}
+def generate_json(prompt: str, stage: str = "usc_rerank", attempts: int = 3) -> Dict[str, Any]:
+    """One JSON-mode call outside CrewAI. Retries, records token usage, raises if all attempts fail."""
+    global _GENAI_CLIENT
+    from tools.observability import record_llm_call
+
+    model = llm_model()
+    for attempt in range(attempts):
+        try:
+            t0 = time.perf_counter()
+            if model.startswith("gemini"):
+                from google import genai
+                from google.genai import types
+                if _GENAI_CLIENT is None:
+                    _GENAI_CLIENT = genai.Client(
+                        vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"],
+                        location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
+                        http_options=types.HttpOptions(timeout=60_000))  # ms; without it a stalled call hangs forever
+                r = _GENAI_CLIENT.models.generate_content(
+                    model=model, contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0, response_mime_type="application/json",
+                        thinking_config=types.ThinkingConfig(thinking_level="low")))
+                text, u = r.text, r.usage_metadata
+                used = (u.prompt_token_count or 0,
+                        (u.candidates_token_count or 0) + (u.thoughts_token_count or 0))
+            else:
+                from openai import OpenAI
+                r = OpenAI(timeout=60).chat.completions.create(
+                    model=model, temperature=0, response_format={"type": "json_object"},
+                    messages=[{"role": "user", "content": prompt}])
+                text, used = r.choices[0].message.content, (r.usage.prompt_tokens, r.usage.completion_tokens)
+            record_llm_call(stage, model, *used, time.perf_counter() - t0)
+            return json.loads(text)
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2 ** (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 # ---------------------------------------------------------------------------

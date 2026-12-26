@@ -132,3 +132,84 @@ class StageTimer:
             )
         else:
             self._log(f"{self._stage}.done", payload={**self._payload, "duration_s": dur})
+
+
+# ---------------------------------------------------------------------------
+# Measured LLM usage: real token counts and wall-clock time per stage
+# ---------------------------------------------------------------------------
+
+_ROLE_TO_STAGE = {
+    "Case Intake": "case_intake",
+    "USC Statute Retriever": "usc_retrieval",
+    "Precedent Finder": "precedent_search",
+    "Legal Draft Synthesizer": "drafter",
+}
+_usage: list = []
+_task_times: Dict[str, float] = {}
+_task_started: Dict[str, float] = {}
+_usage_log: Optional[Callable[..., None]] = None
+_listening = False
+
+
+def record_llm_call(stage: str, model: str, prompt: int, completion: int, duration_s: float = 0.0) -> None:
+    rec = {"stage": stage, "model": model, "prompt_tokens": prompt, "completion_tokens": completion,
+           "duration_s": round(duration_s, 3)}
+    _usage.append(rec)
+    if _usage_log:
+        _usage_log("llm.call", payload=rec)
+
+
+def start_usage_tracking(log: Optional[Callable[..., None]] = None) -> None:
+    """Reset counters and listen to CrewAI's event bus. Tracks one crew run at a time."""
+    global _listening, _usage_log
+    _usage.clear()
+    _task_times.clear()
+    _task_started.clear()
+    _usage_log = log
+    if _listening:
+        return
+    from crewai.events import crewai_event_bus
+    from crewai.events.types.llm_events import LLMCallCompletedEvent
+    from crewai.events.types.task_events import TaskCompletedEvent, TaskStartedEvent
+    from crewai.events.types.tool_usage_events import ToolUsageFinishedEvent
+
+    def stage_of(role) -> str:
+        return _ROLE_TO_STAGE.get((role or "").strip(), (role or "unknown").strip())
+
+    @crewai_event_bus.on(LLMCallCompletedEvent)
+    def _on_llm(source, event):
+        u = event.usage or {}
+        record_llm_call(stage_of(event.agent_role), event.model or "",
+                        u.get("prompt_tokens") or u.get("prompt_token_count") or 0,
+                        u.get("completion_tokens") or 0)
+
+    @crewai_event_bus.on(TaskStartedEvent)
+    def _on_task_start(source, event):
+        _task_started[stage_of(source.agent.role)] = event.timestamp.timestamp()
+
+    @crewai_event_bus.on(TaskCompletedEvent)
+    def _on_task_done(source, event):
+        stage = stage_of(source.agent.role)
+        if stage in _task_started:
+            _task_times[stage] = event.timestamp.timestamp() - _task_started[stage]
+        if _usage_log:
+            _usage_log(f"{stage}.done", payload={"duration_s": _task_times.get(stage),
+                                                 "output": str(event.output.raw)[:20000]})
+
+    @crewai_event_bus.on(ToolUsageFinishedEvent)
+    def _on_tool(source, event):
+        if _usage_log:
+            _usage_log("tool.call", payload={"tool": event.tool_name, "args": event.tool_args,
+                                             "output_chars": len(str(event.output))})
+
+    _listening = True
+
+
+def usage_snapshot() -> Dict[str, Any]:
+    """{'calls': [...], 'task_seconds': {stage: seconds}} since start_usage_tracking()."""
+    try:
+        from crewai.events import crewai_event_bus
+        crewai_event_bus.flush()
+    except Exception:
+        time.sleep(0.5)
+    return {"calls": list(_usage), "task_seconds": dict(_task_times)}

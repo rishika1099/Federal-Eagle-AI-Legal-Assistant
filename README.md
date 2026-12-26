@@ -14,9 +14,9 @@ Given a plain-English description of a situation, Federal Eagle can:
 
 * 🔍 Summarize the legal issue and classify the case type
 * ⚖️ Identify why the matter may fall under U.S. federal jurisdiction
-* 📚 Retrieve relevant U.S. Code (USC) sections via hybrid semantic + lexical search
+* 📚 Retrieve relevant U.S. Code (USC) sections from the full Code (53 titles, 50,819 sections in force) using semantic search, keyword search and LLM reranking
 * 🧩 Break statutes into elements and assess whether they appear met, unmet, or unclear
-* 🏛️ Surface high-confidence federal judicial precedents (Supreme Court and Circuit Courts)
+* 🏛️ Find up to 3 related federal court opinions on trusted legal sites (check them yourself: holdings are not verified)
 * 📄 Generate a practical draft document (memo, issue outline, or internal summary)
 * ⬇️ Export drafts as Word or text files
 
@@ -29,112 +29,72 @@ All results are structured, explainable, and designed to support human decision-
 ### High-level data flow
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                                User scenario                                 │
-│                          (free-text fact pattern)                            │
-└──────────────────────────────────────────┬───────────────────────────────────┘
-                                           │
-                              ┌────────────▼────────────┐
-                              │  Streamlit UI (app.py)  │
-                              └────────────┬────────────┘
-                                           │ crew.kickoff(inputs=...)
-                                           ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                       CrewAI sequential pipeline (crew.py)                   │
-│                                                                              │
-│  ┌─────────────────────────┐                                                 │
-│  │  Case Intake Agent      │   gpt-4o-mini, temperature 0, no tools          │
-│  │  agents/case_intake_*   │   Input:  user_input string                     │
-│  │                         │   Output: structured intake JSON (case_type,    │
-│  └────────────┬────────────┘            legal_domain, hooks, queries, ...)   │
-│               │                                                              │
-│               ▼                                                              │
-│  ┌─────────────────────────┐         ┌────────────────────────────────────┐  │
-│  │  USC Retrieval Agent    │ ◄─────► │  USC Search Tool                   │  │
-│  │  agents/usc_section_*   │         │  tools/usc_sections_search_tool.py │  │
-│  │                         │         │  Hybrid retrieval:                 │  │
-│  │  Picks 2-4 best queries │         │   (1) direct citation lookup       │  │
-│  │  from intake, calls the │         │       (metadata-filtered get)      │  │
-│  │  tool per query, merges │         │   (2) MiniLM semantic search       │  │
-│  │  + dedupes top 3-5      │         │       (all-MiniLM-L6-v2)           │  │
-│  │  statutes               │         │   (3) lexical token-overlap        │  │
-│  │                         │         │       fallback                     │  │
-│  └────────────┬────────────┘         └────────────────────────────────────┘  │
-│               │                                              │               │
-│               │                                              ▼               │
-│               │                                ┌─────────────────────┐       │
-│               │                                │  ChromaDB (local)   │       │
-│               │                                │  collection:        │       │
-│               │                                │  usc_complete       │       │
-│               │                                │  ~4.5k sections     │       │
-│               │                                └─────────────────────┘       │
-│               ▼                                                              │
-│  ┌─────────────────────────┐         ┌────────────────────────────────────┐  │
-│  │  Precedent Agent        │ ◄─────► │  Legal Precedent Search Tool       │  │
-│  │  agents/legal_*         │         │  tools/legal_precedent_search_*    │  │
-│  │                         │         │  Wraps Tavily, restricts to        │  │
-│  │  Builds 2-3 queries,    │         │  whitelisted legal-source domains  │  │
-│  │  filters out non-opinion│         │  (cornell, justia, courtlistener,  │  │
-│  │  pages, returns up to 3 │         │  supremecourt.gov, etc.)           │  │
-│  └────────────┬────────────┘         └────────────────────────────────────┘  │
-│               │                                                              │
-│               ▼                                                              │
-│  ┌─────────────────────────┐                                                 │
-│  │  Legal Drafter Agent    │   Receives ALL three upstream JSONs as context. │
-│  │  agents/legal_drafter_* │   Emits single UI-ready JSON:                   │
-│  │                         │     summary, statutes, elements_analysis,       │
-│  │                         │     precedents, next_steps, clarifying_questions│
-│  │                         │     draft_document, disclaimer                  │
-│  └────────────┬────────────┘                                                 │
-└───────────────┼──────────────────────────────────────────────────────────────┘
-                │
-                ▼
-   ┌──────────────────────────────────────────────────────────┐
-   │  Excerpt Repair (post-processor)                         │
-   │  tools/usc_sections_search_tool.py::repair_drafter_*     │
-   │  Deterministically replaces drafter statute excerpts     │
-   │  with verbatim contiguous substrings of upstream USC     │
-   │  text. Catches paraphrase-as-quote hallucinations.       │
-   └────────────┬─────────────────────────────────────────────┘
-                │
-                ▼
-   ┌──────────────────────────────────────────────────────────┐
-   │  Streamlit tabs                                          │
-   │    Summary    | Statutes (USC DB)  | Elements            │
-   │    Precedents | Draft + Export (Word/TXT)                │
-   └──────────────────────────────────────────────────────────┘
+                              User scenario (free text)
+                                         |
+                       app.py: safety checks, rate limit, logging
+                                         |
+                                         v
++------------------------------------------------------------------------------+
+|                    CrewAI sequential pipeline (crew.py)                      |
+|                                                                              |
+|  1. Case Intake Agent                                                        |
+|     Facts, case type, federal hooks, 4 to 6 search queries                   |
+|                 |                                                            |
+|                 v                                                            |
+|  2. USC Retrieval Agent  <---->  USC Search Tool (one call, all queries)     |
+|     Picks the best 3 to 5         a. for EVERY query: semantic search,       |
+|                 |                    BM25 keyword search, citation lookup    |
+|                 |                 b. reciprocal rank fusion, top 40          |
+|                 |                 c. LLM rerank, top 8                       |
+|                 v                                                            |
+|  3. Precedent Agent      <---->  Tavily search, trusted legal sites only     |
+|     Up to 3 federal opinions                                                 |
+|                 |                                                            |
+|                 v                                                            |
+|  4. Legal Drafter Agent                                                      |
+|     Summary, statutes, elements, precedents, next steps, draft document      |
++------------------------------------------------------------------------------+
+                                         |
+                                         v
+        Citation check: every statute is looked up in the parsed U.S. Code.
+        Its excerpt is replaced with the official text, and a citation that
+        is not in the Code is flagged.
+                                         |
+                                         v
+        Streamlit tabs: Summary, Statutes, Elements, Precedents, Draft + export
 ```
 
 ### Offline data preparation (run once before first use)
 
 ```
-  USC bulk XML downloads          usc_parser.py                  usc_complete.json
-  (uscode.house.gov)        ───►  parses XML files,        ───►  flat JSON of
-  one .xml file per title         extracts sections                ~4.5k sections
-                                                                          │
-                                                                          ▼
-                                                              usc_vectordb_builder.py
-                                                                          │
-                                                                          ▼
-                                                                    chroma_db/
-                                                              persistent HNSW
-                                                              index over MiniLM
-                                                              sentence-transformer
-                                                              embeddings
+usc/*.xml                usc_parser.py              usc_complete.json
+(uscode.house.gov)  -->  real chapters,        -->  50,819 sections
+                         full section numbers              |
+                                                           v
+                                              usc_vectordb_builder.py
+                                              splits sections into 221,355
+                                              chunks of 150 words
+                                                           |
+                                +--------------------------+-------------+
+                                v                                        v
+                     ChromaDB (MiniLM vectors)          usc_text.sqlite3 (BM25 index
+                                                        and the official text)
 ```
+
+Chunking matters because the embedding model only reads about the first 200 words of its input, and about half of the sections are longer than that.
 
 ---
 
 ## 🤖 Per-agent detail
 
-| Agent | LLM | Tools | Job |
-|---|---|---|---|
-| Case Intake | gpt-4o-mini, temp 0 | none | Extract facts, classify case_type, identify federal hooks, propose 4-6 search queries (statute-anchor + plain English + fact-specific). |
-| USC Retrieval | gpt-4o-mini, temp 0 | USC Search Tool | Run 2-4 best queries against ChromaDB, merge results, return 3-5 deduped statutes with excerpts. |
-| Precedent | gpt-4o-mini, temp 0 | Tavily Legal Search | Build queries, filter to opinion pages on trusted sources, return up to 3 federal precedents with conservative holdings. |
-| Drafter | gpt-4o-mini, temp 0 | none | Synthesize final structured JSON; preserve upstream citations and precedents verbatim. |
+| Agent | Tools | Job |
+|---|---|---|
+| Case Intake | none | Extract facts, classify case type, identify federal hooks, write 4 to 6 search queries. |
+| USC Retrieval | USC Search Tool | Send all queries in one search, return the best 3 to 5 statutes. |
+| Precedent | Tavily legal search | Find up to 3 federal opinions on trusted sites, or return none. |
+| Drafter | none | Write the final structured output from the upstream facts, statutes and precedents only. |
 
-Determinism: every agent runs at temperature 0. Variance between runs comes from Tavily search results and gpt-4o-mini's small temperature-0 sampling residue.
+All agents share one model setting (`FEDERAL_EAGLE_MODEL`) at temperature 0. Intake and drafter output is enforced by a schema, so it is always valid JSON.
 
 ---
 
@@ -143,8 +103,8 @@ Determinism: every agent runs at temperature 0. Variance between runs comes from
 * **Python 3.11**
 * **Streamlit** for the interactive UI
 * **CrewAI** for multi-agent orchestration
-* **OpenAI gpt-4o-mini** for all four agents (roughly $0.002 per end-to-end case)
-* **ChromaDB** for persistent semantic statute retrieval
+* **Gemini on Vertex AI** or **OpenAI** models, chosen with one setting
+* **ChromaDB** for semantic statute search and **SQLite FTS5** for BM25 keyword search
 * **sentence-transformers (all-MiniLM-L6-v2)** for embeddings
 * **Tavily API** for controlled legal precedent search
 * **python-docx** for Word document export
@@ -165,30 +125,32 @@ pip install -r requirements.txt
 
 ### 2. Add API keys
 
-Create a `.env` file in the repo root:
+Create a `.env` file in the repo root with a Tavily key and ONE of the two model options:
 
 ```
-OPENAI_API_KEY=sk-...
 TAVILY_API_KEY=tvly-...
-PERSIST_DIRECTORY_PATH=./chroma_db
-USC_COLLECTION_NAME=usc_complete
-USC_SEARCH_TOP_K=8
-TAVILY_MAX_RESULTS=8
-TAVILY_SEARCH_DEPTH=advanced
+
+# Option A: Gemini on Vertex AI (used for the published results).
+# First run: gcloud auth application-default login
+FEDERAL_EAGLE_MODEL=gemini-3.8-flash
+GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_CLOUD_LOCATION=global
+
+# Option B: OpenAI
+# FEDERAL_EAGLE_MODEL=gpt-4o-mini
+# OPENAI_API_KEY=sk-...
 ```
 
-### 3. Build the USC vector database (one-time, takes 5-15 minutes)
+### 3. Build the search index (one time)
+
+The U.S. Code XML files are stored with Git LFS, so run `git lfs pull` if the files in `usc/` look tiny.
 
 ```bash
-# Download USC XML files into the usc/ folder from
-# https://uscode.house.gov/download/download.shtml
-# Minimum useful set: titles 18, 21, 26, 31. Full set is 50+ titles.
-
-python usc_parser.py --input-dir usc --output usc_complete.json
-python usc_vectordb_builder.py
+python usc_parser.py              # about 15 seconds
+python usc_vectordb_builder.py    # 25 to 45 minutes on a laptop GPU
 ```
 
-The builder downloads the MiniLM model on first run (~90 MB) and writes the persistent index to `chroma_db/`.
+The builder can be stopped and restarted: finished batches are kept. The index needs about 1.5 GB of disk.
 
 ---
 
@@ -198,7 +160,7 @@ The builder downloads the MiniLM model on first run (~90 MB) and writes the pers
 streamlit run app.py
 ```
 
-The app exposes example scenarios and accepts free-text input. End-to-end cost on gpt-4o-mini is roughly $0.002 per analysis. Latency is roughly 90 seconds per case, dominated by Tavily search and sequential agent execution.
+The app has example scenarios and accepts free text. Measured cost and time per case are in the [evaluation results](evaluation/results/README.md).
 
 ### Command-line mode
 
@@ -211,35 +173,30 @@ python main.py all                 # run all 8 test cases sequentially
 
 ## 🧪 Evaluation
 
-The `evaluation/` directory ships a full benchmark harness covering all four agents plus cost and latency. See `evaluation/README.md` for the metric definitions. Quick start:
+Results, charts and every individual case: **[evaluation/results](evaluation/results/README.md)**.
+
+<!-- RESULTS -->
+| Held-out test (50 cases) | Result (95% interval) |
+|---|---|
+| Search puts a right statute first | 92% (81% to 97%) |
+| Search puts a right statute in the top 5 | 100% (93% to 100%) |
+| Full pipeline lists a right statute first | 92% (81% to 97%) |
+| Cited statutes that exist in the U.S. Code | 100% |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 56% |
+| LLM cost per case | $0.045 |
+| Time per case | 62s (median) |
+<!-- /RESULTS -->
+
+The headline test set has 50 fact patterns that were never used for tuning. They were written by an AI assistant and have not been reviewed by a lawyer.
 
 ```bash
 pip install -r evaluation/requirements-eval.txt
-python -m evaluation.runners.run_e2e_eval --mock           # no API keys needed
-python -m evaluation.runners.run_e2e_eval                  # real CrewAI run
+python -m evaluation.runners.run_e2e_eval --mock                       # checks the scoring code, no keys needed
+python -m evaluation.runners.run_agent_eval                            # intake agent
+python -m evaluation.runners.run_retrieval_eval                        # statute search, with ablations
+python -m evaluation.runners.run_e2e_eval --dataset heldout --judge    # full pipeline
+python -m evaluation.runners.build_results_md                          # results page and charts
 ```
-
-Latest end-to-end numbers on gpt-4o-mini over 8 hand-labeled scenarios:
-
-| Metric | Score |
-|---|---|
-| Retrieval Precision@1 | 1.00 |
-| Retrieval MRR | 1.00 |
-| Retrieval Hit-Rate@3 | 1.00 |
-| Retrieval Recall@5 | 0.56 |
-| Case-type classification | 1.00 |
-| Legal-domain classification | 1.00 |
-| Federal-hooks F1 | 0.44 |
-| Drafter schema validity | 1.00 |
-| Drafter citation faithfulness (no hallucinated statutes) | 1.00 |
-| Drafter excerpt grounding | 1.00 |
-| Drafter draft-format quality | 1.00 |
-| Precedent trusted-source precision | 1.00 |
-| Precedent opinion-page precision | 0.83 |
-| Cases with precedents | 8/8 |
-| Cost per case | ~$0.0020 |
-
-See `evaluation/results/*.json` for the most recent run.
 
 ---
 
@@ -253,13 +210,16 @@ See `evaluation/results/*.json` for the most recent run.
 ├── agents/                           # Four agent definitions (intake, USC, precedent, drafter)
 ├── tasks/                            # Task prompts that pair with each agent
 ├── tools/
-│   ├── usc_sections_search_tool.py   # Hybrid USC retrieval + excerpt-repair post-processor
-│   └── legal_precedent_search_tool.py# Tavily wrapper with trusted-domain whitelist
+│   ├── usc_sections_search_tool.py   # Fused USC search, rerank, citation check
+│   ├── legal_precedent_search_tool.py# Tavily wrapper with trusted-domain whitelist
+│   ├── reliability.py                # Model setting, rate limiter, kill switch, Tavily cache
+│   ├── observability.py              # JSON logs, measured tokens and stage times
+│   └── safety.py                     # Input checks
 ├── usc_parser.py                     # USC XML to JSON (run once)
-├── usc_vectordb_builder.py           # JSON to ChromaDB (run once)
-├── usc/                              # Source USC XML files (gitignored)
-├── usc_complete.json                 # Parsed flat JSON (gitignored)
-├── chroma_db/                        # Persistent ChromaDB index (gitignored)
+├── usc_vectordb_builder.py           # JSON to search index (run once)
+├── usc/                              # Source USC XML files (Git LFS)
+├── usc_complete.json                 # Parsed sections (generated, not in git)
+├── chroma_db/                        # Search index (generated, not in git)
 ├── evaluation/                       # Eval harness (metrics, runners, ground truth)
 │   ├── data/
 │   ├── metrics/
@@ -276,14 +236,22 @@ See `evaluation/results/*.json` for the most recent run.
 
 | Env var | Default | Effect |
 |---|---|---|
-| `OPENAI_API_KEY` | required | Used by all four agents. |
+| `FEDERAL_EAGLE_MODEL` | `gpt-4o-mini` | Model for every LLM step. Names starting with `gemini` use Vertex AI. |
+| `OPENAI_API_KEY` | none | Needed for OpenAI models. Also turns on the OpenAI moderation check on user input. |
+| `GOOGLE_CLOUD_PROJECT` | none | Needed for Gemini models. |
+| `GOOGLE_CLOUD_LOCATION` | `global` | Vertex AI location. |
 | `TAVILY_API_KEY` | required | Used by the precedent search tool. |
-| `PERSIST_DIRECTORY_PATH` | `./chroma_db` | Where the persistent vector DB lives. |
+| `PERSIST_DIRECTORY_PATH` | `./chroma_db` | Where the search index lives. |
 | `USC_COLLECTION_NAME` | `usc_complete` | Chroma collection name. |
-| `USC_SEARCH_TOP_K` | `8` | Top-k from the MiniLM semantic search step. |
-| `USC_LEXICAL_K` | `5` | Top-k from the lexical fallback step. Merged with semantic results. |
+| `USC_SEARCH_TOP_K` | `8` | Sections returned by the search tool. |
+| `USC_RERANK` | `true` | LLM reranking. `false` is cheaper and less accurate. |
+| `USC_RERANK_POOL` | `40` | Candidates shown to the reranker. |
 | `TAVILY_MAX_RESULTS` | `8` | Max raw results from Tavily before filtering. |
-| `TAVILY_SEARCH_DEPTH` | `advanced` | Tavily search depth. `basic` is cheaper and faster. |
+| `TAVILY_SEARCH_DEPTH` | `advanced` | `basic` is cheaper and faster. |
+| `FEDERAL_EAGLE_ENABLED` | `true` | `false` switches the app off. |
+| `FEDERAL_EAGLE_LOG_DIR` | `logs` | Where run logs are written. |
+| `FEDERAL_EAGLE_MAX_CALLS_PER_SESSION` | `10` | Analyses allowed per browser session in each window. A new session resets it. |
+| `FEDERAL_EAGLE_RATE_WINDOW_S` | `600` | Length of that window in seconds. |
 
 ---
 
@@ -291,9 +259,11 @@ See `evaluation/results/*.json` for the most recent run.
 
 * Federal Eagle does NOT replace a lawyer.
 * The precedent agent is intentionally conservative: it returns an empty list rather than guess citations.
-* The drafter only cites statutes the retriever surfaced. Citation faithfulness on the eval set is 1.00 (no hallucinated statutes), but coverage depends on the retriever finding the right sections in the first place.
+* The citation check proves a statute exists and is quoted correctly. It does not prove the statute applies.
+* The legal content has not been reviewed by a lawyer.
+* The Code has 53 titles with content (Title 53 is reserved and empty). Court rules and the Title 5, 11, 28 and 50 appendices are not searchable.
 * Outputs improve with more specific user input. Vague scenarios produce vague hooks and broader statute lists.
-* Latency is roughly 90 seconds per case end-to-end. Most of this is Tavily search at `advanced` depth.
+* Logs in `logs/` include the text users submit. Treat that folder as private.
 
 ---
 

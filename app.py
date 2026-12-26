@@ -63,7 +63,14 @@ def safe_json_loads(raw: str):
     raw = re.sub(r"^```(?:json)?\s*", "", raw, flags=re.IGNORECASE).strip()
     raw = re.sub(r"\s*```$", "", raw).strip()
 
-    # Normalize smart quotes + trailing commas
+    # Valid JSON must not be touched: statute text contains curly quotes, and
+    # turning those into straight quotes corrupts it.
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        pass
+
+    # Repair attempt: normalize smart quotes + trailing commas
     raw = raw.replace("“", '"').replace("”", '"').replace("’", "'")
     raw = re.sub(r",(\s*[}\]])", r"\1", raw)
 
@@ -166,7 +173,7 @@ with st.sidebar:
     st.subheader("ℹ️ About this tool")
     st.write(
         "Describe a situation that may involve U.S. federal law. The app summarizes the issue, "
-        "retrieves relevant U.S. Code (USC) sections from a local semantic database, optionally pulls "
+        "retrieves relevant U.S. Code (USC) sections from a local search index, optionally pulls "
         "federal precedents from trusted legal sources, and generates a practical draft document for "
         "internal use."
     )
@@ -238,9 +245,10 @@ with st.sidebar:
 default_text = st.session_state.get("example", "") or st.session_state.get("last_input", "")
 
 # Public-use safety controls (kill switch, mandatory disclaimer, rate limit)
+from tools.usc_sections_search_tool import get_section, repair_drafter_excerpts
 from tools.reliability import is_enabled, disabled_message, SessionRateLimiter
 from tools.safety import check_input
-from tools.observability import new_run, get_logger, StageTimer
+from tools.observability import new_run, get_logger, StageTimer, start_usage_tracking
 
 if "session_id" not in st.session_state:
     import uuid
@@ -317,29 +325,21 @@ if submitted:
 
         with st.spinner("Running analysis…"):
             with StageTimer(log, "crew", payload={"input_chars": len(clean_input)}):
+                start_usage_tracking(log)
                 result = legal_assistant_crew.kickoff(inputs={"user_input": clean_input})
-            raw_result = str(result)
+            raw_result = result.raw
             log("crew.raw_output", payload={"chars": len(raw_result)})
 
         try:
             data = safe_json_loads(raw_result)
-            # Deterministic excerpt repair: replace any drafter-paraphrased statute
-            # excerpts with verbatim substrings of upstream USC content. No LLM cost.
+            # Replace the model's statute excerpts with the official text, looked up by
+            # citation. Citations that are not in the Code are flagged. No LLM cost.
             try:
-                from tools.usc_sections_search_tool import repair_drafter_excerpts
-                usc_out = getattr(result, "tasks_output", None)
-                upstream_top: list = []
-                if usc_out and len(usc_out) >= 2:
-                    usc_raw = getattr(usc_out[1], "raw", None) or str(usc_out[1])
-                    try:
-                        upstream_top = (safe_json_loads(usc_raw) or {}).get("top_statutes", []) or []
-                    except Exception:
-                        upstream_top = []
-                if isinstance(data, dict) and upstream_top:
-                    data = repair_drafter_excerpts(data, upstream_top)
-                    log("drafter.excerpts_repaired", payload={
-                        "n_repaired": data.get("__excerpts_repaired__", 0),
-                    })
+                data = repair_drafter_excerpts(data)
+                log("drafter.excerpts_repaired", payload={
+                    "unverified": [s.get("citation") for s in data.get("statutes", [])
+                                   if isinstance(s, dict) and not s.get("__verified__")],
+                })
             except Exception as e:
                 log("drafter.repair_failed", payload={"error": str(e)}, level="warn")
             st.session_state.analysis_data = data
@@ -377,7 +377,7 @@ if data:
             st.metric("Confidence", summary.get("confidence", "medium"))
         with col3:
             hooks = summary.get("federal_hook", [])
-            st.metric("Federal Hooks", str(len(hooks)) if isinstance(hooks, list) else "—")
+            st.metric("Federal Hooks", str(len(hooks)) if isinstance(hooks, list) else "n/a")
 
         hooks = summary.get("federal_hook", [])
         if hooks:
@@ -426,11 +426,17 @@ if data:
                 title_name = s.get("title_name", "")
                 section_title = s.get("section_title", "")
 
-                label = f"{citation} — {section_title}" if section_title else citation
+                label = f"{citation}: {section_title}" if section_title else citation
                 if title_name:
                     label += f" ({title_name})"
 
-                with st.expander(label):
+                verified = s.get("__verified__", False)
+                with st.expander(label if verified else f"⚠️ {label}"):
+                    if not verified:
+                        st.warning(
+                            "This citation could not be found in the U.S. Code database. "
+                            "Do not rely on it without checking it yourself."
+                        )
                     st.markdown(f"**Why relevant:** {s.get('why_relevant', '')}")
 
                     elems = s.get("elements", [])
@@ -442,13 +448,13 @@ if data:
                     excerpt = (s.get("excerpt") or "").strip()
                     if excerpt:
                         st.markdown("**Excerpt (retrieved from USC text):**")
-                        st.code(excerpt, language="text")
+                        st.code(excerpt, language="text", wrap_lines=True)
 
-                    if SHOW_FULL_STATUTE_TEXT:
-                        full_text = (s.get("content") or "").strip()
-                        if full_text:
-                            st.markdown("**Full retrieved statute text:**")
-                            st.code(full_text[:6000], language="text")
+                    if verified and SHOW_FULL_STATUTE_TEXT:
+                        source = get_section(citation)
+                        if source:
+                            st.markdown("**Official statute text (first 6,000 characters):**")
+                            st.code(source["text"][:6000], language="text", wrap_lines=True)
 
     # Elements 
     with tabs[2]:

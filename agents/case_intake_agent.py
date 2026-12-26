@@ -1,11 +1,8 @@
 # agents/case_intake_agent.py
 
-from crewai import Agent, LLM
+from crewai import Agent
 
-llm = LLM(
-    model="gpt-4o-mini",
-    temperature=0
-)
+from tools.reliability import make_llm
 
 case_intake_agent = Agent(
     role="Case Intake",
@@ -22,7 +19,7 @@ case_intake_agent = Agent(
         "circumventing law enforcement, return JSON with case_type='unclear' and put a single "
         "missing_info_question explaining that the assistant cannot analyze that topic."
     ),
-    llm=llm,
+    llm=make_llm(),
     tools=[],
     verbose=False,  # reduce console noise
 )

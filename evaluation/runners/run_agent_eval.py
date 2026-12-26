@@ -1,52 +1,72 @@
-"""Evaluate the Case Intake agent in isolation.
+"""Run the Case Intake agent alone and score it.
 
-Usage:
-    python -m evaluation.runners.run_agent_eval --mock
-    python -m evaluation.runners.run_agent_eval         # uses real CrewAI agent (needs OPENAI_API_KEY)
+    python -m evaluation.runners.run_agent_eval                      # all three datasets
+    python -m evaluation.runners.run_agent_eval --datasets heldout
+
+The saved predictions (evaluation/results/intake.json) are also the input for
+run_retrieval_eval: retrieval is tested on the queries the pipeline really generates,
+not on keywords written by whoever wrote the labels.
 """
 from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Dict, List
 
-from ..metrics.intake import evaluate_intake_run
-from .mock_pipeline import mock_intake
+from dotenv import load_dotenv
 
+from ..metrics.intake import evaluate_intake_run, parse_loose_json
 
 ROOT = Path(__file__).resolve().parents[2]
-GT_PATH = ROOT / "evaluation" / "data" / "ground_truth.json"
+DATA = ROOT / "evaluation" / "data"
 OUT_PATH = ROOT / "evaluation" / "results" / "intake.json"
+DATASETS = {
+    "original": DATA / "ground_truth.json",   # 8 cases, used while the system was tuned
+    "synthetic": DATA / "synthetic.json",     # 29 LLM-written cases, used for development
+    "heldout": DATA / "heldout.json",         # 50 cases, never used for tuning
+}
 
 
-def real_intake(case):
-    """Run only the case_intake agent. Imports late so --mock doesn't require crewai."""
-    from crewai import Crew  # type: ignore
-    from agents.case_intake_agent import case_intake_agent  # type: ignore
-    from tasks.case_intake_task import case_intake_task  # type: ignore
+def load_cases(name: str) -> List[Dict]:
+    return json.loads(DATASETS[name].read_text())["cases"]
 
-    crew = Crew(agents=[case_intake_agent], tasks=[case_intake_task], process="sequential", verbose=False)
-    res = crew.kickoff(inputs={"user_input": case["scenario"]})
-    return str(res)
+
+def real_intake(case: Dict) -> Dict:
+    from crewai import Crew
+    from agents.case_intake_agent import case_intake_agent
+    from tasks.case_intake_task import case_intake_task
+
+    # Copies keep parallel runs from sharing task state.
+    agent = case_intake_agent.copy()
+    task = case_intake_task.model_copy(update={"agent": agent})
+    result = Crew(agents=[agent], tasks=[task], verbose=False).kickoff(inputs={"user_input": case["scenario"]})
+    ok, parsed = parse_loose_json(result.raw)
+    return parsed if ok else {"_raw": result.raw}
 
 
 def main():
+    load_dotenv()
+    from tools.reliability import llm_model
+
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mock", action="store_true")
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--datasets", default=",".join(DATASETS))
+    ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
 
-    cases = json.loads(GT_PATH.read_text())["cases"]
-    runs = []
-    for c in cases:
-        predicted = mock_intake(c, args.seed) if args.mock else real_intake(c)
-        runs.append({"case_id": c["id"], "predicted": predicted, "expected": c})
-
-    summary = evaluate_intake_run(runs)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps({"summary": summary, "per_case_predictions": [r["predicted"] for r in runs]}, indent=2, default=str))
-    print(json.dumps(summary, indent=2))
-    print(f"\nFull report -> {OUT_PATH}")
+    report = json.loads(OUT_PATH.read_text()) if OUT_PATH.exists() else {}
+    if report.get("model") != llm_model():
+        report = {"model": llm_model(), "summary": {}, "predictions": {}}
+    for name in args.datasets.split(","):
+        cases = load_cases(name)
+        with ThreadPoolExecutor(args.workers) as pool:
+            predictions = list(pool.map(real_intake, cases))
+        report["predictions"][name] = {c["id"]: p for c, p in zip(cases, predictions)}
+        report["summary"][name] = evaluate_intake_run(
+            [{"case_id": c["id"], "predicted": p, "expected": c} for c, p in zip(cases, predictions)])
+        OUT_PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+        print(name, json.dumps(report["summary"][name]))
 
 
 if __name__ == "__main__":

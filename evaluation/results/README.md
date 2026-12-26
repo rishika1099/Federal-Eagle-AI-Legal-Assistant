@@ -1,91 +1,149 @@
-# Federal Eagle, Evaluation Results
+# Federal Eagle: evaluation results
 
-Latest end-to-end run on **gpt-4o-mini** across **8 hand-labeled scenarios**.
+Model: `gemini-3.8-flash`. Run date: 2026-12-26. Search covers the full U.S. Code (53 titles, 50,819 sections in force).
 
-All metrics are defined in [`evaluation/README.md`](../README.md).
+## Headline (held-out cases)
 
-## TL;DR
+50 fact patterns that were written before the search system was changed and never used to tune it. A case counts only when a **main** statute is found. Ranges are 95% confidence intervals.
 
-The system is solid on the parts it controls (retrieval ranking, citation faithfulness, schema validity, draft format) and weaker on the parts that depend on external services (Tavily precedent results). Headline numbers: retrieval Precision@1 = **1.00**, drafter citation faithfulness = **1.00**, excerpt grounding = **1.00**, all at **$0.0020** per case and **72s** mean latency.
+| What was measured | Result |
+|---|---|
+| Search: right statute ranked first | 92% (81% to 97%) |
+| Search: right statute in the top 5 | 100% (93% to 100%) |
+| Full pipeline: right statute listed first | 92% (81% to 97%) |
+| Full pipeline: right statute among those returned (up to 5) | 98% (90% to 100%) |
+| Case type correct (criminal, civil, administrative) | 96% |
+| Usable drafts | 50 of 50 |
+| Cited statutes that exist in the U.S. Code | 100% |
+| Cited statutes that came from the search step | 100% |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 56% |
+| LLM cost per case | $0.045 |
+| Time per case | 62s typical (median), 74s average, 237s slowest |
 
-## Headline numbers
+## Statute search
 
-| Stage | Metric | Value |
-|---|---|---|
-| Retrieval | Precision@1 | **1.00** |
-| Retrieval | Hit-Rate@3 | **1.00** |
-| Retrieval | MRR | **1.00** |
-| Retrieval | Recall@5 | **0.56** |
-| Retrieval | Distractor rate | **0.00** |
-| Intake | Case-type accuracy | **0.88** |
-| Intake | Legal-domain accuracy | **1.00** |
-| Intake | Federal-hooks F1 | **0.44** |
-| Drafter | Schema validity | **1.00** |
-| Drafter | Citation faithfulness | **1.00** |
-| Drafter | Excerpt grounding | **1.00** |
-| Drafter | Draft-format quality | **1.00** |
-| Precedent | Trusted-source precision | **1.00** |
-| Precedent | Opinion-page precision | **0.83** |
-| Precedent | Cases with precedents | **8/8** |
-| Cost | Mean USD per case | **$0.0020** |
-| Latency | Mean seconds per case | **72s** |
+![Ablation](charts/retrieval_ablation.png)
 
-## Retrieval
+| Configuration | Ranked first | In top 5 | Among the 40 candidates | Recall@5 (main + secondary) |
+|---|---|---|---|---|
+| Full system | 92% (81% to 97%) | 100% (93% to 100%) | 100% | 76% |
+| Without citations the model recalled | 92% (81% to 97%) | 98% (90% to 100%) | 98% | 74% |
+| Without reranking | 64% (50% to 76%) | 94% (84% to 98%) | 100% | 49% |
+| Semantic search only | 38% (26% to 52%) | 68% (54% to 79%) | 96% | 34% |
+| Keyword search (BM25) only | 50% (37% to 63%) | 82% (69% to 90%) | 96% | 47% |
+| No LLM at all | 8% (3% to 19%) | 16% (8% to 29%) | 38% | 10% |
 
-![Retrieval chart](charts/retrieval.png)
+The language model often writes a citation it remembers into its own search queries. The second row removes those, so it shows what search finds without the model's memory. "No LLM at all" searches with the raw text of the scenario.
 
-Retrieval is the strongest stage of the pipeline. Precision@1 means the correct primary statute is the very first hit for every one of the 8 cases. Recall is lower because we score against multiple acceptable statutes per case (primary + secondary) and only retrieve a small top-k, so the secondary citations often drop off the bottom.
+![Datasets](charts/retrieval_datasets.png)
 
-### Per-case top-5 retrieval (standalone, plain-English queries only)
+The two development sets were visible while the system was being built, so read them as a sanity check, not as evidence. Labels in the synthetic set were written by a language model and some are debatable.
 
-| Case | Hit (top-5) | Best rank | Top-1 retrieved |
+<details><summary>Every held-out case: expected statute, top result, rank</summary>
+
+| Case | Main statute(s) | Top result | Rank of main statute |
 |---|---|---|---|
-| `computer_fraud` | ✅ | 1 | `18 U.S.C. § 1030` |
-| `wire_fraud` | ✅ | 1 | `18 U.S.C. § 1343` |
-| `bank_robbery` | ✅ | 1 | `18 U.S.C. § 2113` |
-| `identity_theft` | ✅ | 1 | `18 U.S.C. § 1028` |
-| `drug_trafficking` | ✅ | 1 | `21 U.S.C. § 841` |
-| `money_laundering` | ✅ | 1 | `18 U.S.C. § 1956` |
-| `kidnapping` | ✅ | 1 | `18 U.S.C. § 1201` |
-| `tax_evasion` | ✅ | 1 | `26 U.S.C. § 7201` |
+| `newborn_leave` | 29 U.S.C. § 2615 | 29 U.S.C. § 2614 | 2 |
+| `unpaid_extra_hours` | 29 U.S.C. § 207 | 29 U.S.C. § 207 | 1 |
+| `wheelchair_job` | 42 U.S.C. § 12112 | 42 U.S.C. § 12112 | 1 |
+| `passed_over_religion` | 42 U.S.C. § 2000e-2 | 42 U.S.C. § 2000e-2 | 1 |
+| `older_worker_layoff` | 29 U.S.C. § 623 | 29 U.S.C. § 623 | 1 |
+| `landlord_children` | 42 U.S.C. § 3604 | 42 U.S.C. § 3604 | 1 |
+| `police_beating` | 42 U.S.C. § 1983 | 42 U.S.C. § 1983 | 1 |
+| `clinic_referral_payments` | 42 U.S.C. § 1320a-7b | 42 U.S.C. § 1320a-7b | 1 |
+| `midnight_collector` | 15 U.S.C. § 1692d, 15 U.S.C. § 1692c | 15 U.S.C. § 1692c | 1 |
+| `credit_file_mistake` | 15 U.S.C. § 1681i | 15 U.S.C. § 1681i | 1 |
+| `prerecorded_calls` | 47 U.S.C. § 227 | 47 U.S.C. § 227 | 1 |
+| `photo_on_billboard` | 17 U.S.C. § 501 | 17 U.S.C. § 501 | 1 |
+| `game_lock_bypass` | 17 U.S.C. § 1201 | 17 U.S.C. § 1201 | 1 |
+| `copied_invention` | 35 U.S.C. § 271 | 35 U.S.C. § 271 | 1 |
+| `knockoff_handbags` | 18 U.S.C. § 2320 | 18 U.S.C. § 2320 | 1 |
+| `eagle_feathers` | 16 U.S.C. § 668 | 16 U.S.C. § 668 | 1 |
+| `grizzly_shooting` | 16 U.S.C. § 1538 | 16 U.S.C. § 1538 | 1 |
+| `ship_oil_bypass` | 33 U.S.C. § 1908 | 33 U.S.C. § 1908 | 1 |
+| `river_discharge` | 33 U.S.C. § 1311, 33 U.S.C. § 1319 | 33 U.S.C. § 1311 | 1 |
+| `asbestos_teardown` | 42 U.S.C. § 7413 | 42 U.S.C. § 7413 | 1 |
+| `paid_marriage` | 8 U.S.C. § 1325 | 8 U.S.C. § 1325 | 1 |
+| `hidden_in_truck` | 8 U.S.C. § 1324 | 8 U.S.C. § 1324 | 1 |
+| `fear_of_return` | 8 U.S.C. § 1158 | 8 U.S.C. § 1158 | 1 |
+| `came_back_after_removal` | 8 U.S.C. § 1326 | 8 U.S.C. § 1326 | 1 |
+| `hidden_assets_bankruptcy` | 18 U.S.C. § 152 | 18 U.S.C. § 152 | 1 |
+| `creditor_keeps_taking` | 11 U.S.C. § 362 | 11 U.S.C. § 362 | 1 |
+| `laser_at_jet` | 18 U.S.C. § 39A | 18 U.S.C. § 39A | 1 |
+| `punched_flight_attendant` | 49 U.S.C. § 46504 | 49 U.S.C. § 46504 | 1 |
+| `overseas_official_gift` | 15 U.S.C. § 78dd-2, 15 U.S.C. § 78dd-1 | 15 U.S.C. § 78dd-2 | 1 |
+| `agreed_bids` | 15 U.S.C. § 1 | 15 U.S.C. § 1 | 1 |
+| `inspector_envelope` | 18 U.S.C. § 201 | 21 U.S.C. § 622 | 2 |
+| `told_agents_a_lie` | 18 U.S.C. § 1001 | 18 U.S.C. § 1001 | 1 |
+| `shredded_files` | 18 U.S.C. § 1519 | 18 U.S.C. § 1519 | 1 |
+| `attacked_for_ethnicity` | 18 U.S.C. § 249 | 18 U.S.C. § 249 | 1 |
+| `ex_boyfriend_messages` | 18 U.S.C. § 2261A | 18 U.S.C. § 2261A | 1 |
+| `bought_gun_for_felon` | 18 U.S.C. § 932, 18 U.S.C. § 922 | 18 U.S.C. § 932 | 1 |
+| `restaurant_burned` | 18 U.S.C. § 844 | 18 U.S.C. § 844 | 1 |
+| `agency_ignores_request` | 5 U.S.C. § 552 | 5 U.S.C. § 552 | 1 |
+| `reported_waste_demoted` | 5 U.S.C. § 2302 | 5 U.S.C. § 2302 | 1 |
+| `deployed_lost_job` | 38 U.S.C. § 4312, 38 U.S.C. § 4313 | 38 U.S.C. § 4312 | 1 |
+| `orders_break_lease` | 50 U.S.C. § 3955 | 50 U.S.C. § 3955 | 1 |
+| `night_vision_export` | 22 U.S.C. § 2778 | 22 U.S.C. § 2778 | 1 |
+| `dirty_food_plant` | 21 U.S.C. § 331 | 21 U.S.C. § 331 | 1 |
+| `dead_mother_checks` | 42 U.S.C. § 408 | 18 U.S.C. § 641 | 2 |
+| `union_pension_theft` | 18 U.S.C. § 664 | 18 U.S.C. § 664 | 1 |
+| `trench_collapse` | 29 U.S.C. § 654 | 29 U.S.C. § 666 | 2 |
+| `fired_for_organizing` | 29 U.S.C. § 158 | 29 U.S.C. § 158 | 1 |
+| `school_refuses_testing` | 20 U.S.C. § 1414, 20 U.S.C. § 1412 | 20 U.S.C. § 1414 | 1 |
+| `reimbursed_donations` | 52 U.S.C. § 30122 | 52 U.S.C. § 30122 | 1 |
+| `rolled_back_mileage` | 49 U.S.C. § 32703 | 49 U.S.C. § 32703 | 1 |
 
-All 8 cases now hit at rank 1. This required adding two pieces:
+</details>
 
-1. **Index-time alias enrichment** (`usc_vectordb_builder.py::_STATUTE_ALIASES`): each major federal statute gets a hand-curated common-name line prepended to its embedded text, so MiniLM learns e.g. "drug trafficking" -> § 841 even though § 841's section title is just "Prohibited acts A".
-2. **Query-time alias hard-route** (`tools/usc_sections_search_tool.py::_QUERY_TO_CITATIONS`): when the query contains a known common-name phrase ("CFAA", "wire fraud", "controlled substance", "money laundering", etc.), the canonical citation(s) are pinned to the top of the merged result list before semantic and lexical results are merged. This handles the case where a generic-titled statute would otherwise be out-ranked by a topically-titled but less-central section (e.g. "High Intensity Drug Trafficking Areas Program" would otherwise beat § 841 for the literal phrase "drug trafficking").
+## Case intake
 
-## Case Intake
+| Test set | Case type | Legal domain label | Federal hooks F1 |
+|---|---|---|---|
+| Held-out (never tuned on) | 98% | 84% | not labeled |
+| Synthetic (development) | 86% | 69% | 0.56 |
+| Original (development) | 100% | 75% | 0.59 |
 
-![Intake chart](charts/intake.png)
+The domain and hooks scores compare words, so a correct answer phrased differently counts as a miss.
 
-JSON validity, schema score, case-type accuracy, and legal-domain accuracy are all at **1.00**. The federal-hooks F1 is the lowest intake metric. Qualitatively the hooks are fact-specific (e.g. "50 kg cocaine moved Texas to New York via interstate highway") but they often don't share enough surface tokens with the hand-labeled ground truth to score higher on a soft token-overlap match. The metric likely underestimates real quality.
+## Drafts
 
-## Drafter
+| Check | Result |
+|---|---|
+| Output matches the required structure | 100% |
+| Statutes cited that the search step did not return | 0 |
+| Model's own quotes that match the official text, before repair | 100% |
+| Draft format rules followed | 97% |
+| LLM judge: "why relevant" claims supported by the facts and statute text | 56% |
+| LLM judge: draft addresses the question | 95% |
 
-![Drafter chart](charts/drafter.png)
+Quotes are scored as the model wrote them. The app then replaces every quote with the official text, so users always see the real wording; that step is not counted as a score. A typical unsupported explanation says a statute applies although the facts leave one of its requirements open. The judge is the same model as the pipeline, which tends to be lenient.
 
-Schema validity, citation faithfulness, and draft-format quality are at **1.00**. Citation faithfulness = 1.00 means the drafter never cites a statute that the retriever didn't surface. **Excerpt grounding = 1.00** is achieved deterministically: the post-processor in `tools/usc_sections_search_tool.py::repair_drafter_excerpts` replaces drafter paraphrased excerpts with verbatim contiguous substrings of upstream USC text. The RAGAS metrics are token-overlap proxies; for trustworthy headline numbers, run the LLM-judge module in `evaluation/metrics/llm_judge.py`.
+## Precedents
 
-## Precedent
+| Check | Result |
+|---|---|
+| Cases with at least one precedent | 47 of 50 |
+| Links on trusted legal sites | 98% |
+| Links that look like court opinions | 71% |
 
-![Precedent chart](charts/precedent.png)
+Nobody has checked whether the holdings are described correctly. Search results also change over time.
 
-Trusted-source precision is 1.00 (every returned URL is on the whitelist). Opinion-page precision and the count of cases-with-precedents have high run-to-run variance because Tavily returns different results call-to-call. A SQLite cache in `tools/reliability.py` stabilizes this across re-runs.
+## Cost and time
 
-## Cost and latency
+![Time](charts/stage_time.png)
 
-![Cost and latency chart](charts/cost_latency.png)
+![Cost](charts/stage_cost.png)
 
-End-to-end cost is **$0.0020 per case** on gpt-4o-mini, total **$0.0159** over 8 cases. Latency is dominated by the precedent search step, which is the slowest stage even with Tavily set to `basic` depth.
+Measured from the provider's token counts on every call: 32,190 input and 5,672 output tokens per case (thinking tokens included), over 8.7 calls. Prices: $0.75 per million input tokens and $3.75 per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists double from January 1, 2027. Web search fees are not included. Cases ran 4 at a time, which can make each one a little slower than running alone. The slowest cases made the same number of calls as the rest: the model service was just slower to answer.
 
-## Known caveats
+## Limits of this evaluation
 
-- **n=8 hand-labeled** is a smoke benchmark, not a publishable result. The synthetic set adds statistical power but with weaker labels.
-- **RAGAS faithfulness/answer-relevance/context-recall above are token-overlap proxies.** For real numbers, switch to the LLM-judge module.
-- **Precedent metrics have high Tavily-driven variance.** The cache stabilizes re-runs but a single run is not a reliable estimate.
-- **No human review** of the substantive legal output is included here. Production use of a legal-analysis tool needs a licensed attorney in the loop.
+- **The held-out scenarios and labels were written by an AI assistant (Claude), not a lawyer.** Each citation was checked to exist, but the choice of main statute has not been reviewed by a person.
+- 50 cases is still small. Use the ranges, not the single numbers.
+- The same author wrote each scenario and picked its statute, so these cases are probably easier than questions from real users.
+- Each case ran once. Results move a little between runs.
+- Scenarios are short and mostly involve one clear federal issue. Real situations are messier.
+- Nothing here measures whether the legal analysis is right.
 
----
-
-Regenerate this file with: `python -m evaluation.runners.build_results_md`
-Charts in `evaluation/results/charts/`. Source JSON in `evaluation/results/e2e.json`.
+Regenerate with `python -m evaluation.runners.build_results_md`. Metric definitions: [evaluation/README.md](../README.md).

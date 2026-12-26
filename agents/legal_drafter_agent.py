@@ -1,12 +1,8 @@
 # agents/legal_drafter_agent.py
 
-from crewai import Agent, LLM
+from crewai import Agent
 
-llm = LLM(
-    model="gpt-4o-mini",
-    temperature=0,
-    max_tokens=4096  # helps avoid truncated JSON/drafts
-)
+from tools.reliability import make_llm
 
 legal_drafter_agent = Agent(
     role="Legal Draft Synthesizer",
@@ -27,6 +23,6 @@ legal_drafter_agent = Agent(
         "remains educational-only; never claim this output is legal advice."
     ),
     tools=[],
-    llm=llm,
+    llm=make_llm(),
     verbose=False,
 )

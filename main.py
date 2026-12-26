@@ -20,7 +20,7 @@ def run(user_input: str, case_name: str = "Legal Case"):
         print("\n")
         print("ANALYSIS COMPLETE")
         print("\n")
-        print(result)
+        print(result.raw)
         print("\n")
         
         return result

@@ -14,3 +14,9 @@ usc_complete.json
 
 # Runtime logs
 logs/
+
+# Embedding cache while building the index
+chroma_db.*/
+
+# macOS
+.DS_Store

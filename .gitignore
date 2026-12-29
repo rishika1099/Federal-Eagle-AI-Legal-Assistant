@@ -8,6 +8,7 @@ __pycache__/
 
 # Eval / data artifacts (regenerable, large)
 chroma_db/
+usc.new/
 usc/
 usc_minimal/
 usc_complete.json

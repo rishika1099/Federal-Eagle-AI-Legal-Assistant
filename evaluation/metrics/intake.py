@@ -189,8 +189,10 @@ def evaluate_intake_run(runs: List[Dict]) -> Dict[str, float]:
             continue
         s = schema_validity(parsed)
         schema_scores.append(s["score"])
-        case_type_acc.append(1.0 if classification_correct(parsed.get("case_type", ""), r["expected"]["expected_case_type"]) else 0.0)
-        domain_acc.append(1.0 if domain_match(parsed.get("legal_domain", ""), r["expected"]["expected_legal_domain"]) else 0.0)
+        if r["expected"].get("expected_case_type"):
+            case_type_acc.append(1.0 if classification_correct(parsed.get("case_type", ""), r["expected"]["expected_case_type"]) else 0.0)
+        if r["expected"].get("expected_legal_domain"):
+            domain_acc.append(1.0 if domain_match(parsed.get("legal_domain", ""), r["expected"]["expected_legal_domain"]) else 0.0)
         if r["expected"].get("expected_federal_hooks"):
             f1 = hooks_f1(parsed.get("federal_hooks", []), r["expected"]["expected_federal_hooks"])
             hooks_f1_scores.append(f1["f1"])
@@ -204,8 +206,8 @@ def evaluate_intake_run(runs: List[Dict]) -> Dict[str, float]:
         "n_cases": len(runs),
         "json_validity": mean(json_validity) if json_validity else 0.0,
         "schema_score": mean(schema_scores) if schema_scores else 0.0,
-        "case_type_accuracy": mean(case_type_acc) if case_type_acc else 0.0,
-        "legal_domain_accuracy": mean(domain_acc) if domain_acc else 0.0,
+        "case_type_accuracy": mean(case_type_acc) if case_type_acc else None,
+        "legal_domain_accuracy": mean(domain_acc) if domain_acc else None,
         "federal_hooks_f1": mean(hooks_f1_scores) if hooks_f1_scores else None,
         "federal_hooks_precision": mean(hooks_p) if hooks_p else None,
         "federal_hooks_recall": mean(hooks_r) if hooks_r else None,

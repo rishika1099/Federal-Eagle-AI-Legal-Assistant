@@ -1,7 +1,7 @@
 # app.py
 import os
-import json
 import re
+import time
 from io import BytesIO
 from pathlib import Path
 
@@ -30,8 +30,6 @@ from docx import Document
 from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-from crew import legal_assistant_crew
-
 # Page 
 st.set_page_config(
     page_title="Federal Eagle 🦅",
@@ -56,51 +54,6 @@ if "last_input" not in st.session_state:
     st.session_state.last_input = ""
 
 # Helpers 
-def safe_json_loads(raw: str):
-    raw = str(raw or "").strip().replace("\r\n", "\n")
-
-    # Strip code fences if any
-    raw = re.sub(r"^```(?:json)?\s*", "", raw, flags=re.IGNORECASE).strip()
-    raw = re.sub(r"\s*```$", "", raw).strip()
-
-    # Valid JSON must not be touched: statute text contains curly quotes, and
-    # turning those into straight quotes corrupts it.
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        pass
-
-    # Repair attempt: normalize smart quotes + trailing commas
-    raw = raw.replace("“", '"').replace("”", '"').replace("’", "'")
-    raw = re.sub(r",(\s*[}\]])", r"\1", raw)
-
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        pass
-
-    # Fallback: try extracting the biggest JSON object/array
-    obj_match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-    arr_match = re.search(r"\[.*\]", raw, flags=re.DOTALL)
-
-    candidates = []
-    if obj_match:
-        candidates.append(obj_match.group(0))
-    if arr_match:
-        candidates.append(arr_match.group(0))
-
-    candidates.sort(key=len, reverse=True)
-
-    for cand in candidates:
-        cand = re.sub(r",(\s*[}\]])", r"\1", cand)
-        try:
-            return json.loads(cand)
-        except json.JSONDecodeError:
-            continue
-
-    raise json.JSONDecodeError("Could not parse JSON", raw, 0)
-
-
 def create_docx_from_text(content: str) -> BytesIO:
     doc = Document()
 
@@ -245,10 +198,11 @@ with st.sidebar:
 default_text = st.session_state.get("example", "") or st.session_state.get("last_input", "")
 
 # Public-use safety controls (kill switch, mandatory disclaimer, rate limit)
-from tools.usc_sections_search_tool import get_section, repair_drafter_excerpts
+from tools import jobs
+from tools.usc_sections_search_tool import get_section
 from tools.reliability import is_enabled, disabled_message, SessionRateLimiter
 from tools.safety import check_input
-from tools.observability import new_run, get_logger, StageTimer, start_usage_tracking
+from tools.observability import new_run, get_logger
 
 if "session_id" not in st.session_state:
     import uuid
@@ -278,6 +232,10 @@ with st.form("legal_form"):
         height=190,
         placeholder="What happened? Who was involved? Where/when? Any interstate or federal elements?",
     )
+    want_precedents = st.checkbox(
+        "Include court precedents (searches trusted legal sites)", value=True,
+        help="Turn this off for a cheaper answer based on the statutes alone.",
+    )
     submitted = st.form_submit_button("🔍 Analyze Case", use_container_width=True)
 
 # Run analysis ONLY on submit
@@ -297,7 +255,7 @@ if submitted:
             st.stop()
 
         # Allocate a fresh run_id and logger for this analysis
-        run_id = new_run(label=f"streamlit_{st.session_state.session_id[:8]}")
+        run_id = new_run(label=f"app_{st.session_state.session_id[:8]}")
         log = get_logger(run_id)
         log("request.received", payload={
             "session_id": st.session_state.session_id,
@@ -323,32 +281,45 @@ if submitted:
         st.session_state.last_input = user_input
         st.session_state.last_run_id = run_id
 
-        with st.spinner("Running analysis…"):
-            with StageTimer(log, "crew", payload={"input_chars": len(clean_input)}):
-                start_usage_tracking(log)
-                result = legal_assistant_crew.kickoff(inputs={"user_input": clean_input})
-            raw_result = result.raw
-            log("crew.raw_output", payload={"chars": len(raw_result)})
+        st.session_state.analysis_data = None
+        st.session_state.job_id = jobs.submit(clean_input, want_precedents, run_id)
 
-        try:
-            data = safe_json_loads(raw_result)
-            # Replace the model's statute excerpts with the official text, looked up by
-            # citation. Citations that are not in the Code are flagged. No LLM cost.
-            try:
-                data = repair_drafter_excerpts(data)
-                log("drafter.excerpts_repaired", payload={
-                    "unverified": [s.get("citation") for s in data.get("statutes", [])
-                                   if isinstance(s, dict) and not s.get("__verified__")],
-                })
-            except Exception as e:
-                log("drafter.repair_failed", payload={"error": str(e)}, level="warn")
-            st.session_state.analysis_data = data
-            log("request.completed", payload={"ok": True})
-        except json.JSONDecodeError as je:
-            log("error.invalid_json", payload={"error": str(je)}, level="error")
-            st.error(f"❌ Model returned invalid JSON: {je}")
-            st.code(raw_result, language="text")
-            st.session_state.analysis_data = None
+# Follow the running job. The work happens in a separate process (tools/jobs.py), so it carries on
+# when this page reruns, and a crashed worker is replaced and continues from the last finished stage.
+STAGES = {
+    "intake": "Understood the facts",
+    "usc": "Searched the U.S. Code",
+    "precedent": "Looked for court precedents",
+    "analysis_draft": "Compared the facts with each statute",
+    "document": "Drafted the document",
+    "analysis": "Checked every explanation against the statute text",
+}
+if st.session_state.get("job_id"):
+    with st.status("Analyzing. This usually takes under a minute…", expanded=True) as box:
+        shown, last_check = set(), time.time()
+        while True:
+            job = jobs.status(st.session_state.job_id)
+            if job is None or job["status"] in ("done", "failed"):
+                break
+            if job["status"] == "queued" and job["ahead"]:
+                box.update(label=f"Waiting: {job['ahead']} analysis(es) ahead of yours…")
+            elif job["status"] == "running":
+                box.update(label="Analyzing. This usually takes under a minute…")
+            for name, label in STAGES.items():
+                if name in job["stages"] and name not in shown:
+                    shown.add(name)
+                    st.write(f"✅ {label}")
+            if time.time() - last_check > 10:  # replace the worker if it has died
+                jobs.ensure_workers()
+                last_check = time.time()
+            time.sleep(0.5)
+        st.session_state.job_id = None
+        if job and job["status"] == "done":
+            st.session_state.analysis_data = job["stages"]["report"]
+            box.update(label="Analysis complete", state="complete", expanded=False)
+        else:
+            box.update(label="The analysis did not finish", state="error")
+            st.error((job or {}).get("error") or "This analysis is no longer available. Please submit it again.")
 
 
 # Render from persisted state (survives download reruns) 
@@ -379,11 +350,16 @@ if data:
             hooks = summary.get("federal_hook", [])
             st.metric("Federal Hooks", str(len(hooks)) if isinstance(hooks, list) else "n/a")
 
-        hooks = summary.get("federal_hook", [])
+        not_federal = summary.get("federal_basis") == "none_apparent"
         if hooks:
-            st.markdown("**Why this may be federal:**")
+            st.markdown("**What could make it federal:**" if not_federal else "**Why this may be federal:**")
             for h in hooks:
                 st.write(f"- {h}")
+        if not_federal:
+            st.warning(
+                "Nothing in this description clearly points to a federal matter. State or local law may apply "
+                "instead. Treat the statutes below as background, not as a match."
+            )
 
         assumptions = summary.get("assumptions", [])
         if assumptions:
@@ -414,6 +390,7 @@ if data:
                 rows.append(
                     {
                         "Citation": s.get("citation", ""),
+                        "Fit": s.get("fit", ""),
                         "Section": s.get("section_title", ""),
                         "Title": s.get("title", ""),
                         "Why relevant": s.get("why_relevant", ""),
@@ -430,14 +407,24 @@ if data:
                 if title_name:
                     label += f" ({title_name})"
 
-                verified = s.get("__verified__", False)
-                with st.expander(label if verified else f"⚠️ {label}"):
-                    if not verified:
+                check = s.get("claim_check") or {}
+                source = get_section(citation)
+                with st.expander(label if check.get("status") == "verified" else f"⚠️ {label}"):
+                    st.markdown(f"**Why it may be relevant ({s.get('fit', 'possible')} fit):** {s.get('why_relevant', '')}")
+                    if check.get("status") == "verified":
+                        st.caption("✅ Checked: the quotes behind this explanation were found word for word in the statute or your description.")
+                    else:
                         st.warning(
-                            "This citation could not be found in the U.S. Code database. "
-                            "Do not rely on it without checking it yourself."
+                            "This explanation could not be fully checked against the statute text. "
+                            "Compare it with the official text below before relying on it."
                         )
-                    st.markdown(f"**Why relevant:** {s.get('why_relevant', '')}")
+                    quotes = [c for c in check.get("claims") or [] if c.get("found")]
+                    if quotes:
+                        with st.popover("Show the quotes"):
+                            for c in quotes:
+                                where = citation if c.get("source") == "statute" else "Your description"
+                                st.markdown(f"{c.get('claim', '')}")
+                                st.caption(f"{where}: “{c.get('quote', '')}”")
 
                     elems = s.get("elements", [])
                     if elems:
@@ -450,11 +437,9 @@ if data:
                         st.markdown("**Excerpt (retrieved from USC text):**")
                         st.code(excerpt, language="text", wrap_lines=True)
 
-                    if verified and SHOW_FULL_STATUTE_TEXT:
-                        source = get_section(citation)
-                        if source:
-                            st.markdown("**Official statute text (first 6,000 characters):**")
-                            st.code(source["text"][:6000], language="text", wrap_lines=True)
+                    if source and SHOW_FULL_STATUTE_TEXT:
+                        st.markdown("**Official statute text (first 6,000 characters):**")
+                        st.code(source["text"][:6000], language="text", wrap_lines=True)
 
     # Elements 
     with tabs[2]:

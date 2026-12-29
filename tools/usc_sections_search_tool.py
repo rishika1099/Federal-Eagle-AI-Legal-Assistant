@@ -8,7 +8,6 @@ U.S. Code retrieval.
 
 There are no hard-coded query -> statute answers anywhere in this path.
 """
-import json
 import os
 import re
 import sqlite3
@@ -17,7 +16,6 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from crewai.tools import tool
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -27,6 +25,7 @@ _COLLECTION = os.getenv("USC_COLLECTION_NAME", "usc_complete")
 _EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 _TOP_K = int(os.getenv("USC_SEARCH_TOP_K", "8"))
 _POOL = int(os.getenv("USC_RERANK_POOL", "40"))
+_SEATS = 3  # candidates each query is guaranteed in the rerank pool
 _CHUNKS_PER_QUERY = 80
 _RRF_K = 60
 
@@ -141,17 +140,29 @@ RANKERS = {"semantic": semantic_ranking, "bm25": bm25_ranking, "citation": citat
 
 # ---------- fusion, rerank, public search ----------
 
-def fuse(queries: List[str], rankers=tuple(RANKERS)) -> List[tuple]:
-    """Reciprocal rank fusion over every (query, ranker) pair."""
-    scores, best_chunk = defaultdict(float), {}
+def fuse(queries: List[str], rankers=tuple(RANKERS), limit: Optional[int] = None, seats: int = _SEATS) -> List[tuple]:
+    """Reciprocal rank fusion over every (query, ranker) pair.
+
+    With a limit, each query is guaranteed its own best `seats` sections. Otherwise a law that only one
+    query looks for (a conspiracy or laundering charge, say) is crowded out by the main topic.
+    """
+    scores, best_chunk, reserved = defaultdict(float), {}, set()
     for query in queries:
+        own = defaultdict(float)
         for name in rankers:
             for rank, (sid, cid) in enumerate(RANKERS[name](query), start=1):
                 gain = 1.0 / (_RRF_K + rank)
-                scores[sid] += gain
+                own[sid] += gain
                 if gain > best_chunk.get(sid, (0.0, None))[0]:
                     best_chunk[sid] = (gain, cid)
+        for sid, gain in own.items():
+            scores[sid] += gain
+        reserved.update(sorted(own, key=own.get, reverse=True)[:seats])
     ranked = sorted(scores, key=scores.get, reverse=True)
+    if limit is not None:
+        open_seats = max(0, limit - len(reserved))
+        filler = set([sid for sid in ranked if sid not in reserved][:open_seats])
+        ranked = [sid for sid in ranked if sid in reserved or sid in filler][:limit]
     return [(sid, best_chunk[sid][1]) for sid in ranked]
 
 
@@ -210,7 +221,7 @@ def search(queries: List[str], facts: str = "", k: int = _TOP_K, use_rerank: Opt
         return []
     if use_rerank is None:
         use_rerank = os.getenv("USC_RERANK", "true").lower() == "true"
-    pool = [_to_result(sid, cid) for sid, cid in fuse(queries)[: max(k, _POOL)]]
+    pool = [_to_result(sid, cid) for sid, cid in fuse(queries, limit=max(k, _POOL))]
     if use_rerank:
         try:
             pool = rerank(pool, "\n".join(filter(None, [facts, *queries])), k)
@@ -218,31 +229,3 @@ def search(queries: List[str], facts: str = "", k: int = _TOP_K, use_rerank: Opt
             from tools.observability import log_event
             log_event("retrieval.rerank_failed", payload={"error": str(e)[:300]}, level="warn")
     return pool[:k]
-
-
-@tool("USC Sections Search Tool")
-def search_usc_sections(queries: List[str], facts: str = "") -> str:
-    """Search the full U.S. Code. Pass ALL search queries for the matter in one call as a list, plus a
-    2-4 sentence plain-English summary of the facts. Results from every query are merged and ranked
-    together. Returns a JSON list of sections, best first, with the official text excerpt."""
-    if isinstance(queries, str):
-        queries = [queries]
-    return json.dumps(search(queries, facts), ensure_ascii=False)
-
-
-# ---------- drafter post-processing ----------
-
-def repair_drafter_excerpts(drafter_output: Dict) -> Dict:
-    """Replace each drafted statute excerpt with the official text, looked up by citation.
-
-    `__verified__` is False, and the excerpt is cleared, when the citation is not in the Code.
-    """
-    if not isinstance(drafter_output, dict) or not isinstance(drafter_output.get("statutes"), list):
-        return drafter_output
-    for statute in drafter_output["statutes"]:
-        if not isinstance(statute, dict):
-            continue
-        source = get_section(statute.get("citation", ""))
-        statute["__verified__"] = source is not None
-        statute["excerpt"] = source["text"][:600] if source else ""
-    return drafter_output

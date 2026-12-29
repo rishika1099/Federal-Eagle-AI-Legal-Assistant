@@ -16,6 +16,7 @@ Given a plain-English description of a situation, Federal Eagle can:
 * ⚖️ Identify why the matter may fall under U.S. federal jurisdiction
 * 📚 Retrieve relevant U.S. Code (USC) sections from the full Code (53 titles, 50,819 sections in force) using semantic search, keyword search and LLM reranking
 * 🧩 Break statutes into elements and assess whether they appear met, unmet, or unclear
+* 🔎 Check every explanation against the facts and the law, with exact quotes you can open
 * 🏛️ Find up to 3 related federal court opinions on trusted legal sites (check them yourself: holdings are not verified)
 * 📄 Generate a practical draft document (memo, issue outline, or internal summary)
 * ⬇️ Export drafts as Word or text files
@@ -28,7 +29,7 @@ All results are structured, explainable, and designed to support human decision-
 
 ### High-level data flow
 
-![Federal Eagle architecture: Four agents run in order. Intake turns the story into facts and four to six search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Precedent search uses Tavily on trusted legal sites. The drafter writes the analysis. Plain code then looks up every citation and replaces each quote with the official text before the Streamlit app shows it.](docs/architecture.svg)
+![Federal Eagle architecture: Intake turns the story into facts and five to ten search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Three jobs then run at the same time: a legal analysis, a draft document, and an optional precedent search on trusted legal sites. A claim check requires an exact quote for every statement in the analysis, and plain code confirms each quote. The Streamlit app shows the finished report. A background worker saves every step, so an interrupted run continues where it stopped.](docs/architecture.svg)
 
 <details>
 <summary>Same flow with file names, inputs and outputs</summary>
@@ -36,35 +37,38 @@ All results are structured, explainable, and designed to support human decision-
 ```
                               User scenario (free text)
                                          |
-                       app.py: safety checks, rate limit, logging
+                    app.py: safety checks, rate limit, logging
+                                         |
+                    tools/jobs.py: job queue and background worker
                                          |
                                          v
 +------------------------------------------------------------------------------+
-|                    CrewAI sequential pipeline (crew.py)                      |
+|                               crew.py: analyze()                             |
 |                                                                              |
 |  1. Case Intake Agent                                                        |
-|     Facts, case type, federal hooks, 4 to 6 search queries                   |
+|     Facts, case type, federal hooks, 5 to 10 search queries                  |
 |                 |                                                            |
 |                 v                                                            |
-|  2. USC Retrieval Agent  <---->  USC Search Tool (one call, all queries)     |
-|     Picks the best 3 to 5         a. for EVERY query: semantic search,       |
-|                 |                    BM25 keyword search, citation lookup    |
-|                 |                 b. reciprocal rank fusion, top 40          |
-|                 |                 c. LLM rerank, top 8                       |
-|                 v                                                            |
-|  3. Precedent Agent      <---->  Tavily search, trusted legal sites only     |
-|     Up to 3 federal opinions. The official text of each statute is then      |
-|     attached for the drafter (no LLM call)                                   |
+|  2. Statute search (plain code plus one rerank call)                         |
+|     a. for EVERY query: semantic search, BM25 keywords, citation lookup      |
+|     b. reciprocal rank fusion, top 40; every query keeps a few seats         |
+|     c. LLM rerank, best 5 sections kept                                      |
 |                 |                                                            |
+|        +--------+-------------------+---------------------------+            |
+|        v                            v                           v            |
+|  3a. Legal Analyst           3b. Document Drafter     3c. Precedent Agent    |
+|      why each law fits,          memo, letter or          optional, Tavily,  |
+|      elements, open facts        outline                  trusted sites only |
+|        |                            |                           |            |
+|        v                            |                           |            |
+|  4. Claim check, one call per       |                           |            |
+|     statute, exact quotes           |                           |            |
+|     confirmed by code               |                           |            |
+|        +--------+-------------------+---------------------------+            |
 |                 v                                                            |
-|  4. Legal Drafter Agent                                                      |
-|     Summary, statutes, elements, precedents, next steps, draft document      |
+|  5. assemble(): citations, titles and excerpts are copied from the U.S.      |
+|     Code by code, never typed by the model                                   |
 +------------------------------------------------------------------------------+
-                                         |
-                                         v
-        Citation check: every statute is looked up in the parsed U.S. Code.
-        Its excerpt is replaced with the official text, and a citation that
-        is not in the Code is flagged.
                                          |
                                          v
         Streamlit tabs: Summary, Statutes, Elements, Precedents, Draft + export
@@ -95,14 +99,24 @@ Chunking matters because the embedding model only reads about the first 200 word
 
 ## 🤖 Per-agent detail
 
-| Agent | Tools | Job |
+| Step | Uses | Job |
 |---|---|---|
-| Case Intake | none | Extract facts, classify case type, identify federal hooks, write 4 to 6 search queries. |
-| USC Retrieval | USC Search Tool | Send all queries in one search, return the best 3 to 5 statutes. |
-| Precedent | Tavily legal search | Find up to 3 federal opinions on trusted sites, or return none. |
-| Drafter | none | Write the final structured output from the upstream facts, statutes and precedents only. |
+| Case Intake agent | LLM | Extract facts, classify case type, identify federal hooks, write 5 to 10 search queries, including separate ones for add-on charges such as conspiracy. |
+| Statute search | code, 1 LLM call | Search with all queries at once, merge, rerank, keep the best 5. No agent sits in between. |
+| Legal Analyst agent | LLM | Say why each statute may apply, how well it fits, and which facts are missing. Say so when nothing federal is clear. |
+| Claim check | 1 LLM call per statute, code | Look for mistakes in each explanation, correct them, and confirm every supporting quote word for word. |
+| Document Drafter agent | LLM | Write the memo, letter or outline. |
+| Precedent agent | LLM, Tavily | Find up to 3 federal opinions. Code drops any link that did not come back from the search. Can be switched off. |
 
-All agents share one model setting (`FEDERAL_EAGLE_MODEL`) at temperature 0. Intake and drafter output is enforced by a schema, so it is always valid JSON.
+The last four run at the same time, except that the claim check waits for the analysis. All steps share one model setting (`FEDERAL_EAGLE_MODEL`) at temperature 0. If the precedent search or the claim check fails, the report is still delivered and says so.
+
+### Built to keep running
+
+* **Background workers.** The app puts each analysis in a small SQLite queue and a separate worker process runs it. Closing the browser tab or restarting the app does not stop it.
+* **Resume.** Every finished step is saved. If a worker dies, another one continues from the last finished step, up to 3 attempts.
+* **Backup requests.** Some model requests stall for a minute or more. If there is no answer after a few seconds, a second, slightly different copy is sent and the first answer wins.
+* **Tracing and monitoring.** Every run has its own log with tokens, cost and seconds per step. `python -m tools.observability 7` summarizes the last 7 days: runs, failures, slowest steps, cost and claim-check results.
+* **Versioned law index.** `python usc_vectordb_builder.py --update` checks uscode.house.gov for a newer release, downloads it and re-embeds only the sections that changed. The old index is kept, and `--rollback` brings it back.
 
 ---
 
@@ -175,6 +189,7 @@ The app has example scenarios and accepts free text. Measured cost and time per 
 ```bash
 python main.py wire_fraud          # one of the named test cases
 python main.py all                 # run all 8 test cases sequentially
+python main.py wire_fraud --no-precedents   # faster and cheaper
 ```
 
 ---
@@ -184,25 +199,29 @@ python main.py all                 # run all 8 test cases sequentially
 Results, charts and every individual case: **[evaluation/results](evaluation/results/README.md)**.
 
 <!-- RESULTS -->
-| Held-out test (50 cases) | Result (95% interval) |
-|---|---|
-| Search puts a right statute first | 92% (81% to 97%) |
-| Search puts a right statute in the top 5 | 100% (93% to 100%) |
-| Full pipeline lists a right statute first | 94% (84% to 98%) |
-| Cited statutes that exist in the U.S. Code | 100% |
-| "Why relevant" explanations fully supported by the facts (LLM judge) | 89% |
-| LLM cost per case | $0.047 |
-| Time per case | 56s (median) |
+| What was measured | Test cases | Result (95% interval) |
+|---|---|---|
+| Search ranks a prosecutor-cited statute first | 96 real cases | 55% (45% to 65%) |
+| Search puts a prosecutor-cited statute in the top 5 | 96 real cases | 94% (87% to 97%) |
+| Full pipeline lists the right statute first | 50 AI-written cases | 88% (76% to 94%) |
+| Cited statutes that exist in the U.S. Code | 50 AI-written cases | 100% |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 50 AI-written cases | 90% |
+| LLM cost per case | 50 AI-written cases | $0.043 |
+| LegalBench tax-law reasoning (`sara_entailment`) | 272 published questions | 96.0% balanced accuracy |
+| Tricky inputs handled correctly | 24 written tests | 23 of 24 |
+| Time per case, one at a time | 10 AI-written cases | 25s (median) |
 <!-- /RESULTS -->
 
-The headline test set has 50 fact patterns that were never used for tuning. They were written by an AI assistant and have not been reviewed by a lawyer.
+Search is tested on real cases from Department of Justice press releases, labeled with the statutes prosecutors cited. The full pipeline is tested on 50 fact patterns written by an AI assistant and not reviewed by a lawyer, plus 24 tricky inputs. LegalBench is a published benchmark made by others; here it tests the model's reasoning, not the search. Explanations are graded by a model from a different company (OpenAI) than the one that writes them (Google).
 
 ```bash
 pip install -r evaluation/requirements-eval.txt
+python -m pytest tests                                                 # unit tests, no keys needed
 python -m evaluation.runners.run_e2e_eval --mock                       # checks the scoring code, no keys needed
 python -m evaluation.runners.run_agent_eval                            # intake agent
 python -m evaluation.runners.run_retrieval_eval                        # statute search, with ablations
 python -m evaluation.runners.run_e2e_eval --dataset heldout --judge    # full pipeline
+python -m evaluation.runners.run_e2e_eval --dataset adversarial        # tricky inputs
 python -m evaluation.runners.build_results_md                          # results page and charts
 ```
 
@@ -213,21 +232,23 @@ python -m evaluation.runners.build_results_md                          # results
 ```
 .
 ├── app.py                            # Streamlit UI entry point
-├── crew.py                           # CrewAI orchestration (sequential pipeline)
+├── crew.py                           # The pipeline: steps, parallel parts, final assembly
 ├── main.py                           # CLI runner with 8 named test scenarios
-├── agents/                           # Four agent definitions (intake, USC, precedent, drafter)
-├── tasks/                            # Task prompts that pair with each agent
+├── agents/                           # Agent definitions (intake, analyst, document drafter, precedent)
+├── tasks/                            # Prompts for each agent, and claim_check.py
 ├── tools/
-│   ├── usc_sections_search_tool.py   # Fused USC search, rerank, citation check
+│   ├── usc_sections_search_tool.py   # Fused USC search, rerank, official text
 │   ├── legal_precedent_search_tool.py# Tavily wrapper with trusted-domain whitelist
-│   ├── reliability.py                # Model setting, rate limiter, kill switch, Tavily cache
-│   ├── observability.py              # JSON logs, measured tokens and stage times
+│   ├── reliability.py                # Model setting, backup requests, rate limiter, Tavily cache
+│   ├── jobs.py                       # Job queue and background workers
+│   ├── observability.py              # JSON logs, tokens, stage times, monitoring report
 │   └── safety.py                     # Input checks
 ├── usc_parser.py                     # USC XML to JSON (run once)
 ├── usc_vectordb_builder.py           # JSON to search index (run once)
 ├── usc/                              # Source USC XML files (Git LFS)
 ├── usc_complete.json                 # Parsed sections (generated, not in git)
 ├── chroma_db/                        # Search index (generated, not in git)
+├── tests/                            # Unit tests (no keys needed)
 ├── evaluation/                       # Eval harness (metrics, runners, ground truth)
 │   ├── data/
 │   ├── metrics/
@@ -258,6 +279,12 @@ python -m evaluation.runners.build_results_md                          # results
 | `TAVILY_SEARCH_DEPTH` | `advanced` | `basic` is cheaper and faster. |
 | `FEDERAL_EAGLE_ENABLED` | `true` | `false` switches the app off. |
 | `FEDERAL_EAGLE_LOG_DIR` | `logs` | Where run logs are written. |
+| `FEDERAL_EAGLE_JUDGE_MODEL` | `gpt-5.4-2026-03-05` | Evaluation judge. Use a different company than the pipeline model. |
+| `FEDERAL_EAGLE_WORKERS` | `1` | Background workers, which is also how many analyses run at once. |
+| `FEDERAL_EAGLE_JOBS_DB` | `logs/jobs.sqlite` | The job queue. |
+| `FEDERAL_EAGLE_JOB_STALE_S` | `30` | Seconds without a sign of life before another worker takes over a job. |
+| `FEDERAL_EAGLE_JOB_KEEP_S` | `86400` | Finished jobs are deleted after this many seconds. |
+| `FEDERAL_EAGLE_WORKER_IDLE_S` | `1800` | An idle worker stops after this many seconds. |
 | `FEDERAL_EAGLE_MAX_CALLS_PER_SESSION` | `10` | Analyses allowed per browser session in each window. A new session resets it. |
 | `FEDERAL_EAGLE_RATE_WINDOW_S` | `600` | Length of that window in seconds. |
 
@@ -267,11 +294,12 @@ python -m evaluation.runners.build_results_md                          # results
 
 * Federal Eagle does NOT replace a lawyer.
 * The precedent agent is intentionally conservative: it returns an empty list rather than guess citations.
-* The citation check proves a statute exists and is quoted correctly. It does not prove the statute applies.
+* Quotes and citations are guaranteed to be real. That does not prove a statute applies, or that an explanation is right.
+* The job queue is a local SQLite file, so it serves one machine. Several servers would need a shared queue.
 * The legal content has not been reviewed by a lawyer.
 * The Code has 53 titles with content (Title 53 is reserved and empty). Court rules and the Title 5, 11, 28 and 50 appendices are not searchable.
 * Outputs improve with more specific user input. Vague scenarios produce vague hooks and broader statute lists.
-* Logs in `logs/` include the text users submit. Treat that folder as private.
+* Logs and the job queue in `logs/` include the text users submit. Treat that folder as private.
 
 ---
 

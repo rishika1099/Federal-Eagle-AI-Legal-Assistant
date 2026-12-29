@@ -18,7 +18,7 @@ from typing import Dict, List
 from dotenv import load_dotenv
 
 from ..metrics.retrieval import evaluate_run
-from .run_agent_eval import DATASETS, load_cases
+from .run_agent_eval import SEARCH_SETS, load_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 INTAKE_PATH = ROOT / "evaluation" / "results" / "intake.json"
@@ -48,7 +48,7 @@ def retrieve(case: Dict, intake: Dict, config: str) -> List[str]:
         queries = intake.get("search_queries") or [case["scenario"]]
     if source == "intake_uncited":
         queries = [q for q in (usc.CITATION_RE.sub(" ", q).strip() for q in queries) if q]
-    pool = [usc._to_result(sid, cid) for sid, cid in usc.fuse(queries, rankers)[: usc._POOL]]
+    pool = [usc._to_result(sid, cid) for sid, cid in usc.fuse(queries, rankers, limit=usc._POOL)]
     if use_rerank:
         pool = usc.rerank(pool, "\n".join([intake.get("summary", ""), *queries]), usc._TOP_K)
     return [r["citation"] for r in pool]
@@ -59,7 +59,7 @@ def main():
     from tools.reliability import llm_model
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--datasets", default=",".join(DATASETS))
+    ap.add_argument("--datasets", default=",".join(SEARCH_SETS))
     ap.add_argument("--configs", default=",".join(CONFIGS))
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()

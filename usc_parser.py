@@ -13,13 +13,18 @@ one record per operative section. Three details matter for retrieval quality:
 """
 
 import argparse
+import io
 import json
 import re
+import shutil
+import urllib.request
+import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List
 
+DOWNLOAD_PAGE = "https://uscode.house.gov/download.html"
 NS = "{http://xml.house.gov/schemas/uslm/1.0}"
 DEAD_STATUSES = {"repealed", "omitted", "transferred", "renumbered", "reserved", "vacant"}
 SKIP_TAGS = {NS + t for t in ("notes", "note", "sourceCredit", "toc")}
@@ -108,6 +113,60 @@ def parse_all_usc_files(input_dir: str = "usc", output_file: str = "usc_complete
     print(f"\n{len(sections)} sections from {len({s['title'] for s in sections})} titles -> {output_file}")
     print(f"With a chapter: {sum(bool(s['chapter_title']) for s in sections)}; repeated citations: {repeats}")
     return sections
+
+
+# ---------- keeping the law current ----------
+
+def local_release(input_dir: str = "usc") -> str:
+    """The release the XML files on disk came from, such as '119-59'."""
+    first = next(iter(sorted(Path(input_dir).glob("usc*.xml"))), None)
+    found = re.search(r"<docPublicationName>[^<@]*@([^<]+)<", first.read_text(encoding="utf-8")[:5000]) if first else None
+    return found.group(1) if found else "none"
+
+
+def latest_release() -> tuple:
+    """(release, zip address) of the newest full U.S. Code XML on uscode.house.gov."""
+    request = urllib.request.Request(DOWNLOAD_PAGE, headers={"User-Agent": "Mozilla/5.0"})
+    page = urllib.request.urlopen(request, timeout=60).read().decode("utf-8", "ignore")
+    found = re.search(r'href="(download/releasepoints/[\w/]+/xml_uscAll@([\w-]+)\.zip)"', page)
+    if not found:
+        raise RuntimeError(f"No full XML download found on {DOWNLOAD_PAGE}. The page may have changed.")
+    return found.group(2), f"https://uscode.house.gov/{found.group(1)}"
+
+
+def install_release(archive: bytes, input_dir: str = "usc") -> int:
+    """Unpack a release next to the current files and swap it in only if it looks complete."""
+    current = Path(input_dir)
+    fresh = current.with_name(current.name + ".new")
+    shutil.rmtree(fresh, ignore_errors=True)
+    fresh.mkdir()
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        for item in z.infolist():
+            name = Path(item.filename).name  # never trust folders inside an archive
+            if re.fullmatch(r"usc\d+[a-zA-Z]?\.xml", name):
+                (fresh / name).write_bytes(z.read(item))
+    got, had = len(list(fresh.iterdir())), len(list(current.glob("usc*.xml")))
+    if got < 50 or got < 0.95 * had:
+        shutil.rmtree(fresh)
+        raise RuntimeError(f"The download has only {got} titles (currently {had}). Nothing was changed.")
+    for old in current.glob("usc*.xml"):
+        old.unlink()
+    for new in fresh.iterdir():
+        new.rename(current / new.name)
+    fresh.rmdir()
+    return got
+
+
+def update(input_dir: str = "usc") -> bool:
+    """Download the newest release if it differs from the one on disk. Returns True if it did."""
+    have, (latest, url) = local_release(input_dir), latest_release()
+    print(f"On disk: Public Law {have}. Newest: Public Law {latest}.")
+    if have == latest:
+        return False
+    print(f"Downloading {url}")
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    print(f"Installed {install_release(urllib.request.urlopen(request, timeout=600).read(), input_dir)} titles")
+    return True
 
 
 if __name__ == "__main__":

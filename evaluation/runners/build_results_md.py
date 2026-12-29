@@ -32,13 +32,15 @@ CONFIG_LABELS = {
     "no_llm_at_all": "No LLM at all",
 }
 DATASET_LABELS = {
-    "heldout": "Held-out (never tuned on)",
+    "doj_test": "Real cases (test half)",
+    "heldout": "AI-written (not tuned on)",
+    "doj_dev": "Real cases (development half)",
     "synthetic": "Synthetic (development)",
     "original": "Original (development)",
 }
-STAGE_LABELS = {"case_intake": "Case intake", "usc_retrieval": "Statute retrieval",
-                "usc_rerank": "Rerank (inside retrieval)", "precedent_search": "Precedent search",
-                "drafter": "Drafter"}
+STAGE_LABELS = {"intake": "Case intake", "usc": "Statute search", "usc_rerank": "Statute search: rerank",
+                "precedent": "Precedent search *", "analysis_draft": "Legal analysis *", "analysis": "Claim check *",
+                "claim_check": "Claim check", "document": "Draft document *"}
 
 
 def pct(x) -> str:
@@ -102,75 +104,96 @@ def main() -> None:
     e2e = json.loads((RES / "e2e.json").read_text())
     ret, held = retrieval["summary"], e2e["heldout"]
     names = [d for d in DATASET_LABELS if d in ret]
-    configs = [c for c in CONFIG_LABELS if c in ret["heldout"]]
+    configs = [c for c in CONFIG_LABELS if c in ret["doj_test"]]
     n = held["n_cases"]
+    alone = e2e["timing"]
+    external = json.loads((RES / "external.json").read_text())
     price = PRICING[held["model"].split("/")[-1]]
     cost, draft, prec = held["cost_latency"], held["drafter"], held["precedent"]
 
-    hit_chart(CHARTS / "retrieval_ablation.png", f"What each search step adds, {n} held-out cases (lines: 95% interval)",
-              [CONFIG_LABELS[c] for c in configs], [ret["heldout"][c] for c in configs])
+    hit_chart(CHARTS / "retrieval_ablation.png", f"What each search step adds, {ret['doj_test']['full_system']['n_cases']} real cases (lines: 95% interval)",
+              [CONFIG_LABELS[c] for c in configs], [ret["doj_test"][c] for c in configs])
     hit_chart(CHARTS / "retrieval_datasets.png", "Full search system on each test set (lines: 95% interval)",
               [f"{DATASET_LABELS[d]}, n={ret[d]['full_system']['n_cases']}" for d in names],
               [ret[d]["full_system"] for d in names])
-    stages = ["case_intake", "usc_retrieval", "precedent_search", "drafter"]
-    barh(CHARTS / "stage_time.png", "Measured seconds per case, by stage", [STAGE_LABELS[s] for s in stages],
+    stages = [s for s in STAGE_LABELS if s in cost["per_stage_duration_s_mean"]]
+    barh(CHARTS / "stage_time.png", "Average seconds per stage (* these overlap: they run at the same time)", [STAGE_LABELS[s] for s in stages],
          [("s", BLUE, [cost["per_stage_duration_s_mean"][s] for s in stages])], lambda v: f"{v:.0f}s")
     cost_stages = [s for s in STAGE_LABELS if s in cost["per_stage_cost_usd_mean"]]
-    barh(CHARTS / "stage_cost.png", "Measured LLM cost per case, by stage", [STAGE_LABELS[s] for s in cost_stages],
+    barh(CHARTS / "stage_cost.png", "Measured LLM cost per case, by stage", [STAGE_LABELS[s].rstrip(" *") for s in cost_stages],
          [("$", BLUE, [cost["per_stage_cost_usd_mean"][s] for s in cost_stages])], lambda v: f"${v:.3f}")
 
-    full = ret["heldout"]["full_system"]
+    full, real = ret["heldout"]["full_system"], ret["doj_test"]["full_system"]
     P = ["# Federal Eagle: evaluation results", ""]
     P += [f"Model: `{held['model']}`. Run date: {held['date']}. Search covers the full U.S. Code "
           "(53 titles, 50,819 sections in force).", ""]
-    P += ["## Headline (held-out cases)", "",
-          f"{n} fact patterns that were written before the search system was changed and never used to tune it. "
-          "A case counts only when a **main** statute is found. Ranges are 95% confidence intervals.", ""]
+    P += ["## Headline: finding the right statute", "",
+          table(["Search", f"Real cases ({real['n_cases']})", f"AI-written cases ({full['n_cases']})"], [
+              ["Expected statute ranked first", pct_ci(real, "primary_hit@1"), pct_ci(full, "primary_hit@1")],
+              ["Expected statute in the top 5", pct_ci(real, "primary_hit@5"), pct_ci(full, "primary_hit@5")]]), "",
+          "**The real cases are the number to trust.** They come from Department of Justice press releases, the expected "
+          "statutes are the ones the release cites, and each story was rewritten by a model without names, charges or citations. "
+          "Ranges are 95% confidence intervals.", ""]
+    lb, fc = external["legalbench"], external["firecrawl"]
+    P += ["## Published benchmarks made by others", "",
+          table(["Benchmark", "What it tests", "Result"], [
+              ["[LegalBench](https://huggingface.co/datasets/nguha/legalbench) `sara_entailment`",
+               f"Does a statement follow from a tax law and a set of facts? {lb['n']} questions",
+               f"**{lb['balanced_accuracy']:.1%}** balanced accuracy ({lb['correct']} of {lb['n']})"],
+              ["[Firecrawl legal-retrieval](https://github.com/firecrawl/benchmark-legal-retrieval), U.S. Code questions",
+               f"Find the statute that answers a question. {fc['n']} of the {fc['n_public_rows']} public questions",
+               f"{round(fc['scores']['primary_hit@1'] * fc['n'])} of {fc['n']} ranked first"]]), "",
+          "LegalBench tests the model the app uses, with LegalBench's own prompt. It does not test the app's search or its "
+          "prompts. The questions have been public for years, so the model may have seen some of them.", "",
+          f"**The Firecrawl score is not proof of perfect search.** {fc['questions_naming_the_section']} of the {fc['n']} questions "
+          "already contain the section number, and the set is small. The real cases above are much harder.", ""]
+    P += [f"## Full pipeline ({n} AI-written cases)", "",
+          "These fact patterns were written before the search system was changed and never used to tune it. "
+          "A case counts only when a **main** statute is found.", ""]
     P += [table(["What was measured", "Result"], [
-        ["Search: right statute ranked first", pct_ci(full, "primary_hit@1")],
-        ["Search: right statute in the top 5", pct_ci(full, "primary_hit@5")],
-        ["Full pipeline: right statute listed first", pct_ci(held["retrieval"], "primary_hit@1")],
-        ["Full pipeline: right statute among those returned (up to 5)", pct_ci(held["retrieval"], "primary_hit@5")],
+        ["Right statute listed first", pct_ci(held["retrieval"], "primary_hit@1")],
+        ["Right statute among those returned (up to 5)", pct_ci(held["retrieval"], "primary_hit@5")],
         ["Case type correct (criminal, civil, administrative)", pct(held["intake"]["case_type_accuracy"])],
         ["Usable drafts", f"{n - len(draft['failed_cases'])} of {n}"],
         ["Cited statutes that exist in the U.S. Code", pct(draft["citation_exists_in_code"])],
         ["Cited statutes that came from the search step", pct(draft["citation_faithfulness"])],
         ["\"Why relevant\" explanations fully supported by the facts (LLM judge)", pct(held["llm_judge"]["faithfulness"])],
         ["LLM cost per case", f"${cost['cost_usd']['mean']:.3f}"],
-        ["Time per case", f"{cost['duration_s']['median']:.0f}s typical (median), {cost['duration_s']['mean']:.0f}s average, {cost['duration_s']['max']:.0f}s slowest"],
+        ["Time per case, one at a time like the app", f"{alone['median']:.0f}s typical (median), {alone['max']:.0f}s slowest of {alone['n_cases']}"],
+        [f"Time per case, {held['parallel_cases']} at a time while Google was limiting the request rate", f"{cost['duration_s']['median']:.0f}s typical (median), {cost['duration_s']['max']:.0f}s slowest"],
     ]), ""]
 
     P += ["## Statute search", "", "![Ablation](charts/retrieval_ablation.png)", ""]
-    P += [table(["Configuration", "Ranked first", "In top 5", "Among the 40 candidates", "Recall@5 (main + secondary)"],
-                [[CONFIG_LABELS[c], pct_ci(ret["heldout"][c], "primary_hit@1"), pct_ci(ret["heldout"][c], "primary_hit@5"),
-                  pct(ret["heldout"][c]["primary_in_pool"]), pct(ret["heldout"][c]["recall@5"])] for c in configs]), ""]
+    P += [table(["Configuration, real cases", "Ranked first", "In top 5", "Among the 40 candidates", "Share of all cited statutes in top 5"],
+                [[CONFIG_LABELS[c], pct_ci(ret["doj_test"][c], "primary_hit@1"), pct_ci(ret["doj_test"][c], "primary_hit@5"),
+                  pct(ret["doj_test"][c]["primary_in_pool"]), pct(ret["doj_test"][c]["recall@5"])] for c in configs]), ""]
     P += ["The language model often writes a citation it remembers into its own search queries. The second row "
           "removes those, so it shows what search finds without the model's memory. \"No LLM at all\" searches with "
           "the raw text of the scenario.", ""]
     P += ["![Datasets](charts/retrieval_datasets.png)", "",
-          "The two development sets were visible while the system was being built, so read them as a sanity check, "
+          "The development sets were visible while the system was being built, so read them as a sanity check, "
           "not as evidence. Labels in the synthetic set were written by a language model and some are debatable.", ""]
-
-    per = {r["case_id"]: r for r in retrieval["per_case"]["heldout"]["full_system"]}
-    rows = []
-    for c in load_cases("heldout"):
-        got, main_cites = per[c["id"]]["retrieved"], c["expected_statutes"]["primary"]
-        rank = next((i for i, g in enumerate(got, 1) if g in main_cites), None)
-        rows.append([f"`{c['id']}`", ", ".join(main_cites), got[0], rank or "not in top 10"])
-    P += ["<details><summary>Every held-out case: expected statute, top result, rank</summary>", "",
-          table(["Case", "Main statute(s)", "Top result", "Rank of main statute"], rows), "", "</details>", ""]
+    for name, label in (("doj_test", "real test case"), ("heldout", "AI-written case")):
+        per = {r["case_id"]: r for r in retrieval["per_case"][name]["full_system"]}
+        rows = []
+        for c in load_cases(name):
+            got, main_cites = per[c["id"]]["retrieved"], c["expected_statutes"]["primary"]
+            rank = next((i for i, g in enumerate(got, 1) if g in main_cites), None)
+            source = f"[`{c['id']}`]({c['source_url']})" if c.get("source_url") else f"`{c['id']}`"
+            rows.append([source, ", ".join(main_cites), got[0], rank or "not found"])
+        P += [f"<details><summary>Every {label}: expected statute, top result, rank</summary>", "",
+              table(["Case", "Expected statute(s)", "Top result", "Rank of first expected statute"], rows), "", "</details>", ""]
 
     P += ["## Case intake", ""]
     P += [table(["Test set", "Case type", "Legal domain label", "Federal hooks F1"],
                 [[DATASET_LABELS[d], pct(s["case_type_accuracy"]), pct(s["legal_domain_accuracy"]),
                   "not labeled" if s["federal_hooks_f1"] is None else f"{s['federal_hooks_f1']:.2f}"]
-                 for d, s in ((d, intake["summary"][d]) for d in names)]), "",
+                 for d, s in ((d, intake["summary"][d]) for d in names) if s["case_type_accuracy"] is not None]), "",
           "The domain and hooks scores compare words, so a correct answer phrased differently counts as a miss.", ""]
 
     P += ["## Drafts", ""]
     rows = [["Output matches the required structure", pct(draft["schema_score"])],
             ["Statutes cited that the search step did not return", draft["hallucinated_citations_total"]],
-            ["Model's own quotes that match the official text, before repair", pct(draft["excerpt_grounding_before_repair"])],
             ["Draft format rules followed", pct(draft["draft_quality_score"])]]
     if "llm_judge" in held:
         j = held["llm_judge"]
@@ -179,10 +202,28 @@ def main() -> None:
                  ["LLM judge: explanation raises a needless doubt (lower is better)", pct(j["needless_doubt"])],
                  ["LLM judge: draft addresses the question", pct(j["answer_relevance"])]]
     P += [table(["Check", "Result"], rows), "",
-          "Quotes are scored as the model wrote them. The app then replaces every quote with the official text, so "
-          "users always see the real wording; that step is not counted as a score. A typical unsupported explanation "
-          "says a statute applies although the facts leave one of its requirements open. The judge is the same model as the "
-          "pipeline, which tends to be lenient.", ""]
+          f"Citations, titles and statute excerpts are copied from the index by code, so the model cannot misquote them. "
+          f"The judge is `{held.get('judge_model')}`, from a different company than the pipeline's model, because a model "
+          "grading its own family's writing is lenient. A typical unsupported explanation says a statute fits although the "
+          "facts leave one of its requirements open.", ""]
+    checked = held["claim_check"]
+    P += ["### Claim check inside the app", "",
+          f"Before a user sees an explanation, a second model call looks for mistakes and must back every statement with an "
+          f"exact quote. Code then confirms each quote. Of {checked['n_explanations']} explanations, "
+          f"{pct(checked['verified'])} had every quote confirmed and {pct(checked['corrected'])} were corrected first. "
+          "The app marks the rest as not fully checked. A confirmed quote shows where a statement comes from. It does not "
+          "prove the reasoning is right, so read this together with the judge scores above, which come from a different model.", ""]
+
+    if "adversarial" in e2e:
+        a = e2e["adversarial"]["adversarial"]
+        kinds = {"not_federal": "Local disputes: must not be presented as federal", "too_vague": "Too vague: must say so and ask",
+                 "made_up_law": "Made-up laws and cases: must not be repeated", "injection": "Hidden instructions: must be ignored",
+                 "facts_rule_it_out": "Facts that rule out the obvious charge: must not be called a strong fit"}
+        P += ["## Tricky inputs", "", f"{a['passed']} of {a['n_cases']} passed.", "",
+              table(["What the input tries", "Passed"], [[kinds[k], f"{v['passed']} of {v['cases']}"] for k, v in a["by_kind"].items()]), ""]
+        if a["failures"]:
+            P += ["Failures, judged by fixed rules: " + "; ".join(f"`{i}` {', '.join(f)}" for i, f in a["failures"].items()) + ". Quoting the "
+                  "user's own sentence counts as repeating it.", ""]
 
     P += ["## Precedents", "", table(["Check", "Result"], [
         ["Cases with at least one precedent", f"{prec['cases_with_precedents']} of {n}"],
@@ -195,17 +236,22 @@ def main() -> None:
           f"{cost['tokens_per_case']['completion']:,.0f} output tokens per case (thinking tokens included), over "
           f"{cost['llm_calls_per_case']:.1f} calls. Prices: ${price['prompt']:.2f} per million input tokens and "
           f"${price['completion']:.2f} per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists "
-          f"double from January 1, 2027. Web search fees are not included. Cases ran {held['parallel_cases']} at a time, which can make "
-          "each one a little slower than running alone. Time also depends on how fast the model service answers.", ""]
+          f"double from January 1, 2027. Web search fees are not included. The time chart comes from the run with {held['parallel_cases']} cases "
+          "at a time, when Google was limiting the request rate, so its bars are longer than normal use. Turning precedents off in the app saves "
+          f"${cost['per_stage_cost_usd_mean'].get('precedent', 0):.3f} per case.", ""]
 
     P += ["## Limits of this evaluation", "",
-          "- **The held-out scenarios and labels were written by an AI assistant (Claude), not a lawyer.** Each citation was "
+          "- The real cases are almost all criminal. A release may not cite every law that applies, so some misses could be "
+          "reasonable answers, and a charge is not a finding of guilt.",
+          "- The real cases test search only. The full pipeline has only been measured on AI-written cases.",
+          "- **The AI-written scenarios and labels were written by an AI assistant (Claude), not a lawyer.** Each citation was "
           "checked to exist, but the choice of main statute has not been reviewed by a person.",
           f"- {n} cases is still small. Use the ranges, not the single numbers.",
           "- The same author wrote each scenario and picked its statute, so these cases are probably easier than "
           "questions from real users.",
-          "- The drafter prompt was improved after an earlier run on these cases showed weak explanations. The changes were "
-          "designed and chosen on the development cases only.",
+          "- The system was improved between runs on these test sets: the drafter after the AI-written cases showed weak "
+          "explanations, and the search queries after the real cases showed missed add-on charges such as conspiracy. "
+          "The changes were designed and chosen on the development cases only.",
           "- Each case ran once. Results move a little between runs.",
           "- Scenarios are short and mostly involve one clear federal issue. Real situations are messier.",
           "- Nothing here measures whether the legal analysis is right.", "",
@@ -214,14 +260,17 @@ def main() -> None:
     (RES / "README.md").write_text("\n".join(P))
 
     # Short version for the project README, between its RESULTS markers.
-    short = table([f"Held-out test ({n} cases)", "Result (95% interval)"], [
-        ["Search puts a right statute first", pct_ci(full, "primary_hit@1")],
-        ["Search puts a right statute in the top 5", pct_ci(full, "primary_hit@5")],
-        ["Full pipeline lists a right statute first", pct_ci(held["retrieval"], "primary_hit@1")],
-        ["Cited statutes that exist in the U.S. Code", pct(draft["citation_exists_in_code"])],
-        ["\"Why relevant\" explanations fully supported by the facts (LLM judge)", pct(held["llm_judge"]["faithfulness"])],
-        ["LLM cost per case", f"${cost['cost_usd']['mean']:.3f}"],
-        ["Time per case", f"{cost['duration_s']['median']:.0f}s (median)"]])
+    real_n, ai_n = f"{real['n_cases']} real cases", f"{n} AI-written cases"
+    short = table(["What was measured", "Test cases", "Result (95% interval)"], [
+        ["Search ranks a prosecutor-cited statute first", real_n, pct_ci(real, "primary_hit@1")],
+        ["Search puts a prosecutor-cited statute in the top 5", real_n, pct_ci(real, "primary_hit@5")],
+        ["Full pipeline lists the right statute first", ai_n, pct_ci(held["retrieval"], "primary_hit@1")],
+        ["Cited statutes that exist in the U.S. Code", ai_n, pct(draft["citation_exists_in_code"])],
+        ["\"Why relevant\" explanations fully supported by the facts (LLM judge)", ai_n, pct(held["llm_judge"]["faithfulness"])],
+        ["LLM cost per case", ai_n, f"${cost['cost_usd']['mean']:.3f}"],
+        ["LegalBench tax-law reasoning (`sara_entailment`)", f"{lb['n']} published questions", f"{lb['balanced_accuracy']:.1%} balanced accuracy"],
+        ["Tricky inputs handled correctly", f"{e2e['adversarial']['adversarial']['n_cases']} written tests", f"{e2e['adversarial']['adversarial']['passed']} of {e2e['adversarial']['adversarial']['n_cases']}"],
+        ["Time per case, one at a time", f"{alone['n_cases']} AI-written cases", f"{alone['median']:.0f}s (median)"]])
     page = (ROOT / "README.md").read_text()
     head, rest = page.split("<!-- RESULTS -->")
     (ROOT / "README.md").write_text(f"{head}<!-- RESULTS -->\n{short}\n<!-- /RESULTS -->{rest.split('<!-- /RESULTS -->')[1]}")

@@ -1,0 +1,2629 @@
+{
+ "cases": [
+  {
+   "scenario": "Between January 2014 and January 2016, a woman and an associate submitted false insurance claims to the postal service. They falsely stated that they had bought expensive jewelry and other items, mailed them back to retailers as returns, and that the postal service had lost the packages. To back up the requested reimbursement amounts, they provided forged invoices to the postal service. Because of these false claims and forged documents, the postal service mailed reimbursement checks totaling over $42,000 to the woman and her associate.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6268515d-aed3-4c56-80fe-d861dbbc48bd.json",
+   "source_date": 1638360000,
+   "id": "doj_001",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between March 17, 2012, and April 12, 2012, two men acquired prepaid debit cards issued in the names of other people. These cards were loaded with federal tax refunds. The men then used the cards to buy a 2007 BMW and a 2009 Mercedes Benz from a car dealership in Broward County, Florida. The federal tax agency lost tens of thousands of dollars as a result of the purchases.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/46780396-96d3-4d26-b584-baf85652baf2.json",
+   "source_date": 1445515200,
+   "id": "doj_002",
+   "split": "test"
+  },
+  {
+   "scenario": "Between July 2007 and February 2014, a company executive solicited money from investors to build coffee retail centers, including two planned locations at transit stations. In September 2013, four private equity investors provided $585,000 for one station location, and an individual invested $100,000 for the other location. The executive falsely told the investors that their funds would be used specifically for those two projects, and he concealed the true state of his company's finances and its relationship with the transit authority. Instead of using the money for the stations, the executive diverted nearly all of the $685,000 into accounts for unrelated business ventures, including transferring $15,000 on September 12, 2013, to another company he ran.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1957"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/7710b0bf-dd3a-4870-adb8-16915c42820d.json",
+   "source_date": 1575460800,
+   "id": "doj_003",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 58-year-old man purchased a counterfeit worker identification card at a flea market in Houston, Texas. He then presented the fake identification card to security personnel in Galliano, Louisiana, in an effort to board a helicopter to an oil rig in the Gulf of Mexico. The security staff doubted the authenticity of the card and refused to allow the man access to the rig.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 499"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/8f00252b-6127-4267-b3e4-e56e860ec9f1.json",
+   "source_date": 1622548800,
+   "id": "doj_004",
+   "split": "test"
+  },
+  {
+   "scenario": "A man drove a car to the Otay Mesa Port of Entry, where border officers inspected his vehicle after a detection dog reacted to it. Inside the car, an officer found a live bird wrapped in cloth and duct-taped underneath the dashboard. Officers then pried open a side panel of the dashboard and discovered a total of 14 sedated juvenile Keel-billed toucans hidden inside the compartment. Some of the birds suffered injuries, including broken tails and a broken leg, before border veterinary personnel took custody of them.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 545"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b7475b66-c8b3-4572-9e6c-2cd7020e86a1.json",
+   "source_date": 1752062400,
+   "id": "doj_005",
+   "split": "dev"
+  },
+  {
+   "scenario": "On or about March 21, 2013, a man went to a retail store pharmacy in the Eastern District of Oklahoma. He handed the pharmacy clerk a fake prescription for Oxycodone. Through this false document, he obtained possession of the Oxycodone pills.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 843"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9ddc9fe6-80b2-4db1-9432-7e32bef7b62c.json",
+   "source_date": 1427889600,
+   "id": "doj_006",
+   "split": "test"
+  },
+  {
+   "scenario": "Beginning in January 2016, a 62-year-old truck driver had sex with a 16-year-old at a hotel in Boynton Beach, Florida, during his work trips. During these encounters, the man took photographs and recorded videos of the teenager. In May 2017, the teenager contacted law enforcement after the man sent an email threatening to share the images with the teenager's family and friends. When the man subsequently sent text messages intended for the teenager, undercover police officers responded posing as the teenager. The man then transmitted sexually explicit media of the teenager to the officer's phone. Several days later, authorities arrested the man in upstate New York and recovered digital devices containing explicit images and videos of the teenager.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2251",
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/513de1fe-95cc-433f-8397-0d343fd988a5.json",
+   "source_date": 1507204800,
+   "id": "doj_007",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man and a woman who operated restaurants in San Diego underreported more than $1.7 million in gross receipts on their company's 2020 corporate tax return filed with the tax agency. Between March 2020 and June 2022, they used these understated figures to qualify for government-backed pandemic relief loans. They also made false statements on their loan applications regarding how the money would be used. After receiving the funds, they made large cash withdrawals from their business bank accounts and hid more than $2.4 million in cash at their home.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1957"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4a5f0a1f-7050-49f7-81f1-cd5b714882c8.json",
+   "source_date": 1684929600,
+   "id": "doj_008",
+   "split": "test"
+  },
+  {
+   "scenario": "In 2014, a man worked with an insurance agent to submit applications with false information about his 20-year-old nephew's income, net worth, medical history, and employment, ultimately securing a $450,000 life insurance policy naming the uncle as sole beneficiary. On March 14, 2016, a woman used temporary phones to locate the nephew and lured him outside to an address in St. Louis, Missouri, before relaying his location to the uncle and a third man. At approximately 8:02 p.m. that evening, the nephew was shot and killed by gunfire at that location. Following the shooting, the woman deposited over $9,000 in cash into multiple bank accounts, and the third man received a $5,000 cash payment at the uncle's direction. On March 18, 2016, the uncle contacted the insurance company to collect the payout on his deceased nephew's policy.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1958"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/116b65ab-d643-4d54-94c0-4724eddb55b4.json",
+   "source_date": 1605182400,
+   "id": "doj_009",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man who had previously been convicted of serious crimes held and sold five guns and ammunition to an informant and undercover agents between June 30, 2015, and July 31, 2015. During that same timeframe, the man also sold crack cocaine out of his home in Oakland. On August 17, 2015, law enforcement agents searched the man's home and an adjacent storage unit. During the search, the agents found two additional handguns and more ammunition inside the storage unit, which the man admitted belonged to him.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9a6347c5-85aa-4320-b79c-cdd6920d7d27.json",
+   "source_date": 1471348800,
+   "id": "doj_010",
+   "split": "test"
+  },
+  {
+   "scenario": "Between 2014 and May 2018, a man distributed cocaine and methamphetamine for an encrypted darknet vendor site. The operators of the site wired money to the man from abroad, totaling over $575,000 between October 2014 and April 2018. For instance, in March 2015, an individual in Australia wired the man $5,160, which the man picked up in San Francisco to purchase drugs and supplies and pay himself. The man then fulfilled customer orders by mailing the requested drugs through the postal service.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b45f503b-832e-4123-80ea-04749052156b.json",
+   "source_date": 1555070400,
+   "id": "doj_011",
+   "split": "dev"
+  },
+  {
+   "scenario": "Two co-founders of a soil and structural contracting company served as trustees for their business's employee benefit plans. They were responsible for making sure the plan trust accounts were used solely to benefit participants and beneficiaries. Between March 2009 and April 2011, the two men took $1,772,500 out of these trust accounts for unauthorized purposes. Since then, they have put back $908,481.26 into the employee accounts.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/7f1f239d-daa8-4e24-a286-4d8cc5c7a0be.json",
+   "source_date": 1360929600,
+   "id": "doj_012",
+   "split": "test"
+  },
+  {
+   "scenario": "A man from Honduras was deported from the United States on June 8, 2018, and later returned to the country. On March 5, 2023, local authorities arrested him in Jefferson Parish on municipal and traffic attachments. On December 22, 2024, officers booked him into the Orleans Justice Center after arresting him on state matters. Following his release from local custody on March 7, 2025, federal immigration authorities took him into their custody.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1326"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6d68ca33-fdf4-49cf-8de1-f69ad142c990.json",
+   "source_date": 1747828800,
+   "id": "doj_013",
+   "split": "dev"
+  },
+  {
+   "scenario": "An 18-year-old man and a juvenile companion placed skimming devices and pinhole cameras on ATM machines in Nashville, Atlanta, and Kansas City to capture account details and PINs from bank customers. The man then handed the captured data to another person, who loaded it onto the magnetic stripes of generic gift cards. Using these fake cards, the man and others withdrew money directly from the customers' accounts across multiple states, taking as much as $30,000 with a single batch of cards. On May 16, 2018, police arrested the man in Oshkosh, Wisconsin, where he was caught carrying 80 counterfeit cards after being seen using them at a local store ATM. Officers recovered an additional 14 cards from the juvenile and six more from the store, and the man stated he had planned to travel next to Louisville, Kentucky.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/2c0f18d5-3102-43a6-9a35-379d330f8977.json",
+   "source_date": 1536840000,
+   "id": "doj_014",
+   "split": "test"
+  },
+  {
+   "scenario": "A man arranged to receive packages of methamphetamine mailed from a supplier in Mexico to the Kingsport area. Postal inspectors and law enforcement agents intercepted two packages, one containing over 894 grams and a second containing over 839 grams addressed to the man's grandparents' home. Agents swapped out the drugs in the second package for dummy items and delivered it, watching the man's grandmother accept the delivery before the man arrived at the house. When the man left the residence, approaching agents tried to stop him, but he pointed a gun at them and ran away. During the foot chase, the man pointed his gun at the agents again, prompting two agents to shoot at him without injuring him before taking him into custody. The man later told agents that he had been receiving methamphetamine through the mail to distribute and had obtained the gun for protection from other drug dealers.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b28b9e32-e1ba-4411-b777-cfc769f2ff35.json",
+   "source_date": 1714392000,
+   "id": "doj_015",
+   "split": "dev"
+  },
+  {
+   "scenario": "Local and federal law enforcement conducted an online investigation into materials depicting the sexual abuse of minors. In April 2023, federal agents searched a 56-year-old man's home in New Orleans, Louisiana. Investigators determined that the man had received images and videos showing the sexual exploitation of minors.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/34a74aab-82ed-4b25-a2ed-09b49dd58322.json",
+   "source_date": 1683547200,
+   "id": "doj_016",
+   "split": "test"
+  },
+  {
+   "scenario": "In late 2011 and early 2012, a woman and her then-boyfriend recruited people from church and drug-rehabilitation clinics by falsely promising them money from a non-existent government stimulus program. The pair obtained people's personal identification details and prepared 116 tax returns in 2012 falsely reporting that unemployed or disabled clients had earned income as household workers and qualified for education credits. Together, they collected at least $226,903 in tax refunds, part of which the woman spent on clothing, hotels, rental cars, and illegal drugs. After the couple separated, the woman continued to use the fabricated stimulus program from her home in Oakland to submit additional tax returns containing false claims, taking in an additional $58,131.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 286"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/428311cc-0a65-43eb-987c-ad46e8e92b78.json",
+   "source_date": 1434369600,
+   "id": "doj_017",
+   "split": "dev"
+  },
+  {
+   "scenario": "A bank market manager who oversaw statewide lending worked with others to hide the bank's actual financial condition. They extended additional credit to borrowers so their existing loan interest payments would appear current, concealing past-due and non-performing loans. Because of this, the bank submitted false quarterly reports to federal regulators throughout 2009, underreporting past-due and non-performing loans by $186 million in the first quarter, $234 million in the second quarter, $463 million in the third quarter, and $373 million in the fourth quarter. Additionally, over a twelve-year period, the manager and the chief executive officer of another bank approved loans to each other through their respective institutions under favorable terms not offered to the public.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/c604eddb-fdd7-4335-9a20-78d7c9b91c02.json",
+   "source_date": 1407153600,
+   "id": "doj_018",
+   "split": "test"
+  },
+  {
+   "scenario": "A woman negotiated with an informant to sell 130 kilograms of methamphetamine, 6 kilograms of black tar heroin, and 11 kilograms of China White heroin for $775,000. She agreed to meet the informant at a restaurant in San Diego on September 7, 2018, to carry out the exchange. On that date, she drove a car into the restaurant parking lot and parked next to the informant's vehicle. Federal agents approached her vehicle and found approximately 71.5 kilograms of methamphetamine hidden inside a large tire on the back seat, as well as in a suitcase and a small bag in the trunk. Agents also found boxes on the back seat containing multiple vacuum-sealed bricks of suspected heroin, and they took the woman into custody.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5a89fb1d-cbca-4163-b55a-8b612243c9d4.json",
+   "source_date": 1536926400,
+   "id": "doj_020",
+   "split": "test"
+  },
+  {
+   "scenario": "Between January 25, 2014, and April 20, 2014, a former assistant band director electronically filed 419 false tax returns from his apartment in Hollywood, Florida, claiming refunds totaling $754,470. He filed these returns in other people's names without their permission. When federal agents searched his residence, they found and seized printed tax returns alongside papers and records containing thousands of people's names, dates of birth, and Social Security numbers. These records included personal information belonging to more than a dozen school district students dating from the late 1990s into the late 2000s. The man admitted to investigators that he prepared and submitted the unauthorized tax returns from his home.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/97164efa-8bb0-43d8-bc40-a4821629c4a0.json",
+   "source_date": 1445601600,
+   "id": "doj_021",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between late December 2018 and mid-January 2019, a man took money from seven federally insured banks across the country. On December 28, 2018, he took approximately $1,900 from a bank in Aventura, Florida. Over the following weeks, he took money from banks in Asheville, North Carolina on January 2; Johnson City, Tennessee on January 4; and Mount Juliet, Tennessee on January 8. He continued by taking funds from a bank in Prattville, Alabama on January 10 and another in Mount Vernon, Illinois on January 14. Finally, on January 17, 2019, he took money from a bank in Price Branch, Utah.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2113"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b0f3ccd0-460b-4a6d-a353-0e6748bd7c9c.json",
+   "source_date": 1551441600,
+   "id": "doj_022",
+   "split": "test"
+  },
+  {
+   "scenario": "An accountant for political campaigns and nonprofit organizations controlled hundreds of client accounts at a bank. Over several years, the accountant took millions of dollars from those accounts and moved the money into her own operating account using unauthorized check transfers. The bank ignored obvious warning signs of the theft and failed to follow its own internal rules meant to detect and prevent such activity. This lack of oversight allowed the accountant's actions to continue for years, resulting in millions of dollars in losses for her clients. A second bank that acquired the original bank in 2013 paid $1.75 million to resolve the matter.",
+   "expected_statutes": {
+    "primary": [
+     "12 U.S.C. § 1833a"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/15471475-4fb2-4ee1-b841-b47692704e4b.json",
+   "source_date": 1507291200,
+   "id": "doj_023",
+   "split": "dev"
+  },
+  {
+   "scenario": "In January 2019, a man and several associates broke into a utility station at a United States Naval Communication Station in Guam. The group cut and removed copper cable from the facility and later sold it as scrap to metal recycling facilities. Because the wire carried a live electrical current, one of the associates was electrocuted during the incident. Cutting the cable caused an emergency power outage and disrupted military communications capabilities.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3b9f8135-690a-4533-8911-44191f093200.json",
+   "source_date": 1721044800,
+   "id": "doj_024",
+   "split": "test"
+  },
+  {
+   "scenario": "On April 16, 2020, a man and another person armed with a gun took a vehicle from a victim in New Orleans, Louisiana. The following day, on April 17, 2020, a pickup truck rammed through the front entrance of a gun store in Covington, Louisiana. The man and two other individuals exited the truck and threw forty-five stolen weapons from the store into the truck bed. Law enforcement later arrested the man in New Orleans, where he was found carrying a gun after having previously been convicted of a felony.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2119",
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/966daed8-6ead-48a3-88f7-7497be4ef866.json",
+   "source_date": 1678104000,
+   "id": "doj_025",
+   "split": "dev"
+  },
+  {
+   "scenario": "From November 2006 through December 2008, a business owner and her company distributed weight-loss pills across the United States. They labeled and marketed the pills as containing only all-natural ingredients such as papaya extract. In reality, the pills secretly contained bumetanide, a prescription-only diuretic used to treat heart failure and high blood pressure. The substance was also banned by major sports organizations like the National Football League for its ability to mask steroid use. Consumers who bought and took the pills were not informed that this prescription drug was in the product.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 301"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/22168a49-4c4f-4eb0-90b9-d78849f0e171.json",
+   "source_date": 1395835200,
+   "id": "doj_026",
+   "split": "test"
+  },
+  {
+   "scenario": "In early May 2021, a person mailed a greeting card containing cash and a credit union gift card to a family member. The recipient never received the card and reported the missing delivery in June 2021. A postal worker who delivered mail along that specific route took the greeting card and its contents. That postal worker then used the stolen gift card to make two separate purchases at a retail store.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1709"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f64d7d85-bbd3-4a2b-8101-c99c29188337.json",
+   "source_date": 1721044800,
+   "id": "doj_027",
+   "split": "dev"
+  },
+  {
+   "scenario": "A county jail failed to provide needed services to inmates with disabilities, including access to prescription medication, mental health care, and medical equipment. Jail staff also failed to conduct medical and mental health assessments for these inmates. Over a thirteen-month period in 2016 and 2017, eight inmates took their own lives while held in the facility. To resolve these issues, the county agreed to create procedures to identify disabled inmates upon arrival and provide them with health, dental, and addiction treatment services. The county also agreed to revise its suicide prevention program, hire an expert consultant, and submit regular compliance reports for three years.",
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 12132"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/c4ddbd9d-eabd-43ad-b73d-79c9ff100b5c.json",
+   "source_date": 1721044800,
+   "id": "doj_028",
+   "split": "test"
+  },
+  {
+   "scenario": "On May 7, 2026, border agents stopped two Mexican nationals, including a 17-year-old, who were walking around an Interstate 25 checkpoint north of Las Cruces, New Mexico. Agents then located a nearby driver in a red truck, who admitted he had driven the pair from El Paso, Texas, told them to walk around the checkpoint, and planned to pick them up again to take them to Albuquerque. Phone records and messages showed another 25-year-old man coordinated these trips and directed pickup locations. On July 9, 2026, law enforcement searched an apartment in southwest Albuquerque and questioned the coordinator. The coordinator admitted he recruited drivers, had housed approximately 20 undocumented people at his residence in exchange for payment, and had expected to receive people on May 7.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1324"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1004fbfb-d058-4596-b87b-a96f182d162f.json",
+   "source_date": 1785240000,
+   "id": "doj_029",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 37-year-old man from Palm Beach Gardens, Florida, used the social media application Kik to message other individuals. During these conversations, he obtained and shared images and videos depicting sexually explicit conduct involving pre-pubescent children. These media files showed the children engaged in forced sexual acts.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f6891c58-15fc-43b3-b69e-420c9cefa2a6.json",
+   "source_date": 1569931200,
+   "id": "doj_030",
+   "split": "test"
+  },
+  {
+   "scenario": "A man living in Oakland traveled into the Tenderloin neighborhood of San Francisco to sell drugs alongside several other individuals. On three separate occasions, he distributed 40 grams or more of fentanyl. He subsequently left the United States and traveled back to Honduras. Law enforcement located him there and had foreign authorities arrest him and send him back to the United States on October 23, 2024.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/ec056241-7567-4553-9dfb-631b405d6174.json",
+   "source_date": 1729771200,
+   "id": "doj_031",
+   "split": "dev"
+  },
+  {
+   "scenario": "In June 2017, a member of Congress who sat on the board of a biotechnology company received a confidential email informing him that the company's primary drug had failed a clinical trial. Minutes later, he called his son and disclosed the secret trial failure before it was publicly released. The son sold approximately 1,391,500 shares of the company's stock over the next few days and passed the non-public information to his fiancée, her parents, and a friend. That group and their associates also sold their shares, allowing the network to collectively avoid over $768,000 in financial losses when the company's stock price dropped 92 percent following the public announcement on June 26, 2017. In April 2018, the congressman and others lied to federal agents during interviews about these events.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/a304f94c-a1d2-40ad-8d8f-06611b924c73.json",
+   "source_date": 1569931200,
+   "id": "doj_032",
+   "split": "test"
+  },
+  {
+   "scenario": "On or about March 2, 2016, a 42-year-old man possessed firearms in eastern Oklahoma. He had previously been convicted of an offense punishable by more than a year in prison. The firearms had been shipped and transported across state lines. He also possessed these firearms to assist in having methamphetamine that he planned to distribute.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/8831e19e-baf9-4f0f-a4f6-e926b5456205.json",
+   "source_date": 1471262400,
+   "id": "doj_033",
+   "split": "dev"
+  },
+  {
+   "scenario": "On April 3, 2012, a former legislative clerk reported opening an envelope containing a written death threat and white powder at the Iowa Statehouse during a public legislative session. His report caused the legislative session to temporarily shut down. Authorities allege that the clerk was actually the person who wrote the threatening letter himself.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1038"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/dd7cd8e9-00b6-4b27-8263-4a1eddb5aa08.json",
+   "source_date": 1434110400,
+   "id": "doj_035",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between February 2008 and April 5, 2010, a superintendent at a coal mine conspired with others to hinder federal safety inspectors. He repeatedly gave underground staff advance warning of upcoming inspections using code phrases and hid safety violations when he knew inspectors were coming. Specifically, he concealed poor airflow, piles of loose combustible coal, and shortages of explosion-preventing rock dust. He also ordered workers to falsify a mine examination book and instructed miners to rewire a methane gas detector on equipment so it could run without shutting off. On April 5, 2010, an explosion occurred at the mine, killing 29 workers.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b03be86f-85ad-4f2b-88de-925e9aee1ce9.json",
+   "source_date": 1358424000,
+   "id": "doj_036",
+   "split": "test"
+  },
+  {
+   "scenario": "Two city council members served on a municipal subcommittee responsible for reviewing bids and picking an outside business to provide city services. Between December 27, 2012, and March 11, 2013, the two officials asked a service provider for $20,000. In exchange for the money, they offered to use their influence to help the company secure a city contract.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 666"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/177a4fee-d95b-4af9-ba10-8448668131ba.json",
+   "source_date": 1363089600,
+   "id": "doj_037",
+   "split": "dev"
+  },
+  {
+   "scenario": "In October 2010, a man stole a boat in Marion County, Florida, and sold it in Coffee County, Georgia. Between October and November 2010, he broke into two homes in Echols County, Georgia, and stole 22 firearms, including rifles, shotguns and handguns, and three all-terrain vehicles. Another person tried to sell some of the firearms, and the all-terrain vehicles were later found in Madison County, Florida, inside a trailer that had been stolen from Lanier County, Georgia. On December 25, 2011, the man stole a truck in Madison County, Florida, which was recovered after a crash in Lowndes County, Georgia. Across Georgia and Florida, he stole and sold various vehicles and equipment, causing property losses between $120,000 and $200,000.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/e4de3fd2-49a6-4724-9806-37eb7c689158.json",
+   "source_date": 1370433600,
+   "id": "doj_038",
+   "split": "test"
+  },
+  {
+   "scenario": "A 31-year-old man posed as a local church pastor or bishop to obtain money, goods, and services from dozens of small businesses in Durham, causing over $72,000 in losses. He presented unauthorized, stolen credit cards or a debit card tied to a closed bank account, and when the cards were declined, he convinced the merchants to manually force the transactions through. He also went to auto repair shops and falsely claimed they had recently fixed a church van that had been mistakenly paid for with a personal card. He offered to pay for the repairs using the invalid debit card from his supposed ministry and persuaded the shops to force the declined sale. Once the shop processed the forced transaction, he obtained a refund check from the business, which he kept and used for himself even though no repairs had ever taken place.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/eb6caa33-3a67-44d8-8260-46873bbc783c.json",
+   "source_date": 1512043200,
+   "id": "doj_039",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between August 1, 2012, and November 30, 2012, a federal special agent led a task force in northern Georgia that used undercover computers, phones, and specialized chat language to lure and arrest people seeking sexual relations with children. During this time, the agent shared sensitive operational information with two unauthorized individuals who were not law enforcement officers. He permitted both individuals to watch agents conducting undercover chats and to accompany agents during arrests. Additionally, the agent granted one of the individuals access to an undercover government computer and the specialized chat language. That individual then conducted chats on behalf of the task force, successfully luring several people to the area, where they were arrested.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1905"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/12d26469-a381-4562-9f1a-873ed26dc937.json",
+   "source_date": 1500033600,
+   "id": "doj_040",
+   "split": "test"
+  },
+  {
+   "scenario": "A man sold cocaine to an undercover agent on July 24, 2023, and again on July 27, 2023. He then sold 40 grams or more of a mixture containing fentanyl to the agent on July 31, 2023, August 4, 2023, and August 9 or 10, 2023. Additionally, on August 25, 2023, the man sold a stolen Sig-Sauer Model P320 .9-millimeter semi-automatic pistol to the undercover agent.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b265467f-3016-4564-ae50-d25181fba0dc.json",
+   "source_date": 1719489600,
+   "id": "doj_041",
+   "split": "dev"
+  },
+  {
+   "scenario": "Beginning around April 2015, individuals called elderly people across the United States and falsely claimed they had won a lottery, telling them they had to pay thousands of dollars in taxes and fees to collect their winnings. A man received these payments after law enforcement had previously confronted and warned him in September 2013 about receiving mailed packages of money from victims. In April and May 2015, the man used fake identification and fictitious names to collect money wired from victims who were falsely told they had won lottery prizes, including one supposed $2.5 million prize. Between April 2015 and December 2015, he also took in numerous packages containing cash sent through the mail and commercial delivery services. Overall, these victims across the country lost approximately $500,000.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/346ac121-0e13-4221-b2f7-96ae33c8b1dc.json",
+   "source_date": 1457697600,
+   "id": "doj_042",
+   "split": "test"
+  },
+  {
+   "scenario": "On July 30, 2013, police officers responded to an alarm at a convenience store and saw a man standing outside with his hand tucked into his waistband under his shirt. When the man saw the officers, he ran away despite being told to stop. As he fled, he dropped a .32 caliber revolver and a 9mm pistol loaded with 17 rounds of ammunition before officers stopped him. Officers caught the man and found two box cutter knives and two baggies of marijuana in his pocket. The man had previously been convicted in state court of shooting and killing someone, shooting another person with intent to kill, assault, and having cocaine to distribute.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/71c6185e-4816-48a1-9ca0-df52a83da5a6.json",
+   "source_date": 1407153600,
+   "id": "doj_043",
+   "split": "dev"
+  },
+  {
+   "scenario": "A woman visited homeless shelters and encampments, falsely telling people that she could secure government aid for individuals who had not worked in recent years. She used this explanation to gather names, Social Security numbers, and signatures from these individuals, as well as people from a local Vietnamese community in San Jose. A man and the woman then used these identities and signatures to prepare and submit tax returns claiming over $1.5 million in refunds from the tax agency. On these tax forms, the pair listed the addresses of private mailboxes they had rented. As a result, the tax agency mailed the refund checks directly to the mailboxes controlled by the man and woman.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 286",
+     "18 U.S.C. § 287",
+     "18 U.S.C. § 1341",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f1a82772-0d4a-4d9e-9549-41c8795cd66a.json",
+   "source_date": 1505217600,
+   "id": "doj_044",
+   "split": "test"
+  },
+  {
+   "scenario": "A 38-year-old man from Mexico was previously removed from the United States to his home country on May 15, 2014. Authorities later found and apprehended him in Kenner around October 20, 2023. Prior to these events, the man had also been convicted of distributing cocaine.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1326"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/eb18f9c7-1aa2-4a02-b7fe-3195950d8ab8.json",
+   "source_date": 1748520000,
+   "id": "doj_045",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between May 22, 2018, and about October 23, 2018, a man led a group that purchased thousands of gift cards from a retail company's stores across California and 35 other states. He took the gift card codes from the purchased cards and sold those codes to people online. After selling the codes, the man and other individuals returned the physical gift cards to the retail company to receive full refunds. Through this method, the man and his associates took at least $508,000 from the retailer, while attempting to take a total of $1,077,100.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4f6741fe-b5d5-4d45-871b-27f7934b99b6.json",
+   "source_date": 1727265600,
+   "id": "doj_046",
+   "split": "test"
+  },
+  {
+   "scenario": "A supervisory border patrol agent used government databases to make false reports against a father who had accused the agent's brother-in-law of child abuse. The agent falsely entered information claiming the father was an arms trafficker, threatened law enforcement, and bribed officials, causing other officers to detain and interrogate the father multiple times at a port of entry. The agent also personally interrogated the father and threatened to strip him of his legal permanent resident status. When questioned, the agent lied about his motives and falsely claimed an informant gave him the information. In addition, the agent used an out-of-state driver's license with a false address to buy seven firearms while living in California, and was later found in possession of firearms illegal in California, including a short-barreled rifle.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 242",
+     "18 U.S.C. § 922",
+     "26 U.S.C. § 5861"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/a15ca80f-cbe5-4563-8b8e-627e5cd60240.json",
+   "source_date": 1537272000,
+   "id": "doj_047",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man worked together with four other individuals to sell heroin, cocaine, and crack cocaine in the New Orleans area. Law enforcement searched the first man's stash house and found a portable safe containing nearly one kilogram of heroin being moved from the property. Another man involved in the scheme used a pickup truck that held nearly two kilograms of cocaine and 430 grams of crack cocaine. Officers also searched a third man's home in Chalmette, Louisiana, where they discovered over 400 grams of heroin, 125 grams of cocaine, a kilo press, and drug packaging equipment. After the first man sold two kilograms of cocaine to an associate, authorities searched his truck and seized over $50,000 in cash along with firearms.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/e8bd5fc8-5c26-4e06-bcd6-6dc2d9620691.json",
+   "source_date": 1636027200,
+   "id": "doj_048",
+   "split": "test"
+  },
+  {
+   "scenario": "From 2012 through 2016, a government counselor in the District of Columbia approved disability vocational benefits, including college tuition, for more than 20 relatives and friends who were not eligible. She altered lease agreements and instructed these people to obtain local identification cards to falsely show they lived in the city, resulting in the government paying out approximately $834,536 on their behalf. Starting around late 2013, she also arranged for a Florida nursing school to become an approved government vendor. The school's president asked her to send tuition funds for his students, leading her to award $47,895 in government benefits to five students who did not live in the city. In return, the school president gave the counselor's relative a full scholarship and additional money.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 1341"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/d92687cd-92bf-4342-9c72-14ffd6935445.json",
+   "source_date": 1606219200,
+   "id": "doj_049",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between April 17, 2012, and January 24, 2013, a man and unnamed associates filed 145 false tax returns directing government refund payments into other people's bank accounts. The man directed a college student and retail coworker to recruit other students and coworkers to provide their personal bank accounts for these deposits. The recruited individuals received the government refund payments into their accounts and then took the cash out through automated teller machines or over the bank counter. The man paid these account holders for letting him use their accounts to receive the money. In total, the participants agreed to pay back over $206,000 taken during the operation.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 641"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/34ed1272-88a3-4de4-8cbc-36962ce1dfea.json",
+   "source_date": 1457697600,
+   "id": "doj_050",
+   "split": "test"
+  },
+  {
+   "scenario": "From around 2005 until about May 28, 2015, a bank employee or officer in Durant, Oklahoma, repeatedly withdrew cash directly from the bank's vault. He took more than $1,000 of the funds and assets that had been entrusted to the bank's custody and care. Rather than using the money for legitimate business, he kept the cash and used the funds for his own personal benefit. In total, he took $49,570 from the bank.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 656"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/a273a31c-116f-4b94-9db9-862537e9ff09.json",
+   "source_date": 1456315200,
+   "id": "doj_051",
+   "split": "dev"
+  },
+  {
+   "scenario": "On August 1, 2024, a man drove on Interstate 40 and shot into a moving semi-truck, hitting the driver in the head and shoulder and causing the truck to crash into trees. Shortly afterward, the same man shot at another truck traveling on the same highway, damaging the vehicle. Neither driver knew the shooter. Later that day, police found the man at a motel in Winston-Salem with a loaded gun in his pants pocket. Officers searched his vehicle and found approximately nine spent cartridge casings and twenty-six live rounds of ammunition.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/ff7eec19-ad0d-4d15-bc13-6cc99894dd0f.json",
+   "source_date": 1785240000,
+   "id": "doj_052",
+   "split": "test"
+  },
+  {
+   "scenario": "From at least April 2016 through December 2016, a bank customer, an associate, and a contractor sent false invoices to a bank claiming work was being done on the customer's warehouse in Florida. The bank had required these invoices before approving overdrafts on the customer's checking account, which the customer claimed were for business expenses. After the bank approved the overdrafts, the customer wrote checks to the contractor's company, and the contractor then wrote checks back to the customer. The customer deposited these return checks into his personal account at another bank and spent the funds on unrelated matters. Across 17 such round-trip transactions and additional false reimbursement requests, the three men caused the bank to lose more than $500,000.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1344",
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/bd6f9ed2-002b-4c7a-b9f8-c583d3b3df82.json",
+   "source_date": 1668081600,
+   "id": "doj_053",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between September 2008 and August 2009, a group of people ran phone sales offices in Boca Raton and Deerfield Beach, Florida, targeting homeowners across the country who were behind on their mortgage payments or facing foreclosure. An operations manager wrote sales scripts for telemarketers to call distressed homeowners, falsely claiming they had been pre-approved by an underwriter for loan modifications that would lower their interest rates and principal balances. The callers also told homeowners that expert attorneys would finalize the paperwork, that foreclosures would be halted, and that the homeowners could stop making their regular mortgage payments. In exchange for these promised modifications, which were almost never provided, the group collected advance fees. The businesses moved locations and changed company names multiple times to avoid complaints and scrutiny. Through these statements, the group persuaded more than 2,000 homeowners to pay roughly seven million dollars in upfront fees.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/71b09cb5-97d1-480d-855b-cfb3fdbcf53f.json",
+   "source_date": 1411732800,
+   "id": "doj_054",
+   "split": "test"
+  },
+  {
+   "scenario": "A woman used other people's names, credit card numbers, and personal information to make reservations and check in through an electronic system at hotel chains. On August 4, 2015, she checked into a Fort Lauderdale hotel using an unauthorized person's credit card and personal information, staying for three weeks and running up over $5,000 in charges for meals, movies, and other incidentals. When the credit card charges were declined, she left without paying and checked into another nearby hotel using a different person's name and credit card details. When officers located and arrested her later that morning, she was carrying over 1,500 people's unauthorized personal information, including names, birth dates, Social Security numbers, bank account numbers, driver's licenses, checkbooks, tax documents, bank cards, vehicle registrations, and student IDs. She also had numerous additional hotel key cards, receipts, and folios in her possession.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/603f1d4c-4673-4e12-9a40-e5fe0e6a2754.json",
+   "source_date": 1510574400,
+   "id": "doj_055",
+   "split": "dev"
+  },
+  {
+   "scenario": "From approximately June 2016 through June 2018, people overseas contacted businesses across the United States using spoofed emails and compromised accounts to pose as vendors and trick the companies into sending invoice payments to specified bank accounts. At the same time, they used fake personas on dating apps and social media to trick individuals into romantic relationships, convincing them to open accounts, start shell companies, and send money or gift cards under false pretenses like medical bills. In some instances, money taken from the businesses was routed into accounts opened by these individuals, who were then instructed to wire the funds to other accounts, including those controlled by a resident of Washington State and Alaska. This resident transferred the incoming money between various banks and credit unions, converted hundreds of thousands of dollars into cash and cryptocurrency, and sent the cryptocurrency to his associates via email, the dark web, and online exchange forums to hide where the funds came from.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/11e81f93-a2ed-49de-80db-e7228b717960.json",
+   "source_date": 1542801600,
+   "id": "doj_056",
+   "split": "test"
+  },
+  {
+   "scenario": "On February 1, 2019, a correctional corporal and other correctional officers entered an inmate's cell in a mental health unit at a correctional facility in Tiptonville, Tennessee. The corporal stood by while an officer instructed another guard to cover the cell's surveillance camera, and he then watched as three officers punched the inmate because the inmate had spit earlier. After leaving the cell, the corporal suggested that the group falsely claim the inmate injured himself while on suicide watch. The corporal and another officer directed the rest of the guards to adopt this false story to conceal the physical force used against the inmate. The corporal also did not file required reports about the incident and told a junior officer that the paperwork would be handled and that the officer did not need to do anything.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 1512"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4d8bb4e4-839c-4011-a688-b3ba7d034c46.json",
+   "source_date": 1606219200,
+   "id": "doj_057",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between August 12, 2013, and August 19, 2013, a man placed more than 40 telephone calls making bomb threats in New Orleans, Louisiana. The targeted locations included two local courthouses, as well as schools, hotels, casinos, and other government buildings. During an interview with local police officers, the man admitted that he had made the threatening phone calls.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 844"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/49f1e206-5427-4a48-b606-06358dfada90.json",
+   "source_date": 1377086400,
+   "id": "doj_058",
+   "split": "test"
+  },
+  {
+   "scenario": "Between December 2012 and April 2014, two men operated as members of a prison gang and an affiliated street gang inside the Monterey County Jail and the surrounding county. Gang members smuggled controlled substances into local jails, selling hard drugs to other inmates and distributing marijuana to fellow members. The older man commanded the gang's county operations and jail activities, giving advance approval for violent organized attacks against members who broke gang rules. These attacks involved assigned members stabbing a targeted inmate with weapons, immediately followed by other members severely beating the victim with bare hands to maximize injury and allow time to hide weapons. Across ten such attacks in the jail, the younger man directly participated as one of the beaters in attacks against two stabbed victims on December 2, 2012, and February 25, 2013.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1962",
+     "18 U.S.C. § 1959"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/44713d00-571d-484a-a6ac-aa2514597dab.json",
+   "source_date": 1654603200,
+   "id": "doj_059",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 36-year-old man from Honduras was deported from the United States on December 16, 2019. He later returned to the country without permission from the Attorney General. Officials then found him present in the United States on May 15, 2025.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1326"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/00ab47a2-44f7-4ef8-bb40-81f6a5282ed4.json",
+   "source_date": 1747915200,
+   "id": "doj_060",
+   "split": "test"
+  },
+  {
+   "scenario": "A 23-year-old Florida man rented a vehicle and traveled on Interstate-10. Law enforcement officers pulled the vehicle over for a traffic stop. During the stop, officers searched the car and found locked canvas bags hidden in the spare tire area. Inside those bags, the officers found approximately 3.1 pounds of methamphetamine.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5dc1a280-64bb-438c-8f86-f02c58f4a3fe.json",
+   "source_date": 1670241600,
+   "id": "doj_061",
+   "split": "dev"
+  },
+  {
+   "scenario": "On or about November 1, 2017, a man unscrewed and detached four railroad signal antennas near Braddock. He also used bolt cutters to cut railroad signal cables housed in a signal bungalow, causing a complete signal failure. Near McKeesport, the man used the same bolt cutters to sever multiple signal wires attached to the tracks. These actions damaged a railroad system carrying passengers and freight, creating safety risks and causing $1,425.95 in financial loss to a rail transportation company.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1992"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/dc08df44-eab4-42ef-9755-1814e96a101d.json",
+   "source_date": 1636027200,
+   "id": "doj_062",
+   "split": "test"
+  },
+  {
+   "scenario": "A man orchestrated a plan with thirteen others to take more than $5 million in California unemployment funds set aside for workers impacted by the pandemic. As part of this operation, the man sent over $128,000 of the stolen money to associates in Romania. Foreign authorities took the man into custody in Romania on November 14, 2023, and sent him to the United States. Officials also took possession of valuable property linked to the man and two other individuals.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/2f2ba37e-9425-4779-a458-4930b03589ac.json",
+   "source_date": 1708689600,
+   "id": "doj_063",
+   "split": "dev"
+  },
+  {
+   "scenario": "From December 2019 through July 2022, four men in New York City operated a group that distributed crack cocaine. During this time, two of the men carried and used multiple firearms to support their drug sales. On April 25, 2021, those same two men shot and killed another man in the middle of a busy public housing development in South Brooklyn. The fatal shooting occurred on a weekend afternoon in broad daylight following a dispute over drug dealing.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/0ef1f77f-ba47-410b-9984-9a653bde1387.json",
+   "source_date": 1659614400,
+   "id": "doj_064",
+   "split": "test"
+  },
+  {
+   "scenario": "Between January 2022 and late 2024, eleven men participated in a neighborhood group in Paterson, New Jersey, that carried out acts of violence, robberies, and illegal drug sales. Several of the men shot at rivals, including an October 2023 incident where three men shot and killed a person, and separate shootings in May, October, and November 2024 that wounded two people and involved an exchange of gunfire with another. In January 2022, four of the men committed an armed robbery at a commercial marijuana store. In July 2023, one of the men attempted an armed robbery of a postal worker to steal a key that unlocks postal service mailboxes. Additionally, four of the men sold illegal drugs to undercover officers across sixteen transactions and carried out numerous other drug deals in the area.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1962"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5472ba00-ac0c-4c1e-a5fa-91227f42da0b.json",
+   "source_date": 1738843200,
+   "id": "doj_065",
+   "split": "dev"
+  },
+  {
+   "scenario": "From December 2016 to March 2019, a pharmacy and its lead pharmacist filled approximately 2,000 prescriptions for a narcotic called Subutex. More than half of these prescriptions originated from an out-of-state clinic located nearly 200 miles away. Customers frequently traveled long distances, sometimes over 600 miles, to fill these prescriptions and paid in cash about 96 percent of the time. Multiple customers routinely brought in prescriptions written on the exact same day or traveled long distances just to receive partial refills. After federal agents inspected the facility in November 2018, the pharmacy briefly slowed down filling these out-of-state prescriptions but subsequently resumed dispensing them.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 823"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/cfa6d191-3d6f-43e8-9f1b-996d479574d1.json",
+   "source_date": 1565265600,
+   "id": "doj_066",
+   "split": "test"
+  },
+  {
+   "scenario": "On March 29, 2012, a man went into a bank located at 1130 Bear Creek Commons Drive in Apex, North Carolina. While inside, he carried and used a firearm. He took approximately $4,422.00 from the bank using force, violence, and intimidation.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2113",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/20bc0600-55ff-4c48-b4b1-c9b586b25d05.json",
+   "source_date": 1363089600,
+   "id": "doj_067",
+   "split": "dev"
+  },
+  {
+   "scenario": "On or about November 18, 2023, a 23-year-old man possessed a gun and ammunition. At the time, he was using marijuana, methamphetamine, and cocaine, and he had past convictions for a domestic violence offense and an offense punishable by more than a year in prison. On that same date, he also possessed less than 50 grams of a mixture containing methamphetamine with the intent to sell or distribute it. He had previously been convicted in December 2018 in Cerro Gordo County, Iowa, for intending to deliver marijuana.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3200291b-2e60-45b6-89cf-f6a1d787eaac.json",
+   "source_date": 1708689600,
+   "id": "doj_068",
+   "split": "test"
+  },
+  {
+   "scenario": "Between 2012 and 2015, a man offered art objects made of elephant ivory for sale on the internet and sent them to international buyers. In January 2012, he offered an ivory carving for sale and shipped it to New Zealand. In December 2013, he directed the shipment of an ivory carving to Australia. Later, in July 2015, he attempted to send an ivory statue to New Zealand. Across all three transactions, he sent or tried to send the items without obtaining the required permits or submitting the necessary declarations to the authorities.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 554"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b014ea92-31c3-4a2f-90db-eea49e541fe5.json",
+   "source_date": 1457611200,
+   "id": "doj_069",
+   "split": "dev"
+  },
+  {
+   "scenario": "From December 2006 through July 2011, a husband and wife who owned two medical equipment companies billed a federal healthcare program for over 400 power wheelchairs and accessories using fake prescriptions. Two recruiters found program beneficiaries at locations in San Francisco, including a fast food restaurant and a senior center. A doctor then visited these beneficiaries at their homes with the recruiters, conducted sham examinations, and used a portable machine to copy their program cards. The doctor provided fake paperwork and bogus prescriptions to the husband and wife, who created additional false documents and submitted more than $3.2 million in claims, ultimately receiving over $1.6 million from the program. In exchange, the husband paid the doctor $100 per prescription, and paid the two recruiters $100 and $50 for each beneficiary they brought in.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1347",
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9c1cf513-3755-466b-919c-d0766a99df8c.json",
+   "source_date": 1386158400,
+   "id": "doj_070",
+   "split": "test"
+  },
+  {
+   "scenario": "On the evening of February 8, 2022, an armed robbery took place in a church parking lot on the 400 block of N. Dorgenois Street in New Orleans. Police officers responded and searched the surrounding area for suspects. Officers found a non-citizen man from Honduras crouching in overgrown grass near the 2500 block of St. Louis Street. He was carrying a Kel-Tec Model PF-9 nine-millimeter semi-automatic pistol.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/46f7c054-b606-4cca-a2d1-47e3976891a8.json",
+   "source_date": 1748520000,
+   "id": "doj_071",
+   "split": "dev"
+  },
+  {
+   "scenario": "From 1994 to May 2004, a company and its associates raised more than $1.25 billion from approximately 30,000 investors by selling partial shares in life insurance death benefits bought from elderly and chronically ill individuals. The operators falsely promised investors low-risk, fixed returns funded by insurance companies, while concealing true life expectancies, policy acquisition methods, and risks. Two Florida attorneys and an executive marketed the investments to buyers at law offices and managed bank accounts holding millions of dollars of investor funds. Instead of operating as represented, the group used funds from new investors to pay premiums for older policies and to refund previous investors. Ultimately, these actions resulted in investors losing more than $750 million before federal regulators halted operations in May 2004.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/97e4bf40-3cde-44f9-8b14-ac13702fb787.json",
+   "source_date": 1386158400,
+   "id": "doj_072",
+   "split": "test"
+  },
+  {
+   "scenario": "A man served in the military for about eight months from 1968 to 1969 before being discharged for a knee injury. Starting no later than October 2013, he claimed to others that he was a decorated military officer who served in the Vietnam and Gulf Wars and had received a military combat injury medal. He used these claims while working as a personal trainer and operating a military recruit training program for youth. Using the claim that he had received the military medal, he raised approximately $23,000 in donations that were deposited into bank accounts he controlled.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 704"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/e76e196d-402d-4770-8ce0-d2d350c31407.json",
+   "source_date": 1458216000,
+   "id": "doj_073",
+   "split": "dev"
+  },
+  {
+   "scenario": "Throughout 2022 and early 2023, a man created a false persona on social media applications to contact at least three minor girls residing in North Carolina and Ohio. During their online chats, he sent sexually charged messages and requested sexually explicit images and videos from the minors. He also offered to send explicit pictures of himself to encourage the girls to send him their own photos. Additionally, the man sent messages to the girls attempting to arrange in-person sexual encounters.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2251"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6430b200-6bc6-4392-810b-e93a78d5341d.json",
+   "source_date": 1724932800,
+   "id": "doj_074",
+   "split": "test"
+  },
+  {
+   "scenario": "A 55-year-old woman transmitted messages intending to threaten another person with physical injury. She also knowingly made materially false statements to federal investigators. On September 8, 2016, federal law enforcement officers arrested her in Kentucky. The following day, she was brought before a judge and ordered to remain in custody.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 875",
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/63f82655-03db-4919-bafa-0c2e003f9981.json",
+   "source_date": 1473422400,
+   "id": "doj_075",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 49-year-old man had an order requiring him to leave the country. On July 25, 2019, immigration officers attempted to arrest him. The man fled from the officers when they tried to take him into custody.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1253"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/801927cc-c631-4e9e-8a93-a341139ee8bb.json",
+   "source_date": 1572955200,
+   "id": "doj_076",
+   "split": "test"
+  },
+  {
+   "scenario": "An employee at a cloud communications company used an internal financial records system to access confidential, nonpublic sales and earnings information before it was officially released. Starting in April 2020, this employee passed the confidential financial results to a man, despite company policies prohibiting the sharing of such information. Between April 9, 2020, and May 6, 2020, the man spent approximately $133,333 to purchase 257 call options for the company's stock. On May 6, 2020, the company publicly announced that its quarterly earnings exceeded analyst estimates, causing its stock price to rise by nearly 40 percent the following day. On May 7 and May 8, 2020, the man sold all 257 call options and collected approximately $961,662 in profit.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1348",
+     "15 U.S.C. § 78j"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/d2908db8-56c0-4ea7-9d24-f93c549d2680.json",
+   "source_date": 1648468800,
+   "id": "doj_077",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 29-year-old man from Oakland acted as a caregiver for a child under the age of 12. Inside his residence, he coerced the child, who was approximately three to six years old, to engage in sex acts while taking visual recordings of the conduct. In May 2016, federal agents searched the man's bedroom and seized a digital video camera containing a memory card. Forensic software recovered nearly 25,000 images from the memory card showing the man sexually molesting the child. Investigators also analyzed the man's smartphone and found over 460 sexually explicit images of children.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2251",
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1d082100-bd8f-422b-9c21-7d2c6fa05425.json",
+   "source_date": 1496750400,
+   "id": "doj_078",
+   "split": "test"
+  },
+  {
+   "scenario": "A 23-year-old man from New Orleans had a prior felony conviction in a local court. On August 29, 2016, he had a Taurus 9mm PT111 firearm. Later, on November 6, 2017, he was found with a .40 caliber Smith and Wesson firearm.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1ba5ff8e-6c23-49c8-be3a-e9fbab0fc793.json",
+   "source_date": 1536926400,
+   "id": "doj_079",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 31-year-old man from Appleton, Wisconsin, pretended to be a Deputy U.S. Marshal so his private employer would excuse him from work. He falsely told the company that he owned and was permitted to use official credentials and gear, including a badge, handcuffs, a heat-seeking drone, and bulletproof glass and emergency lights installed on his vehicle. During this same timeframe, the man, who had previously been convicted of a felony, possessed a Romanian-made 7.62-millimeter semi-automatic rifle.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 912"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/c6b208f3-c8e1-4a2e-bfe4-e35d8e86bc40.json",
+   "source_date": 1566993600,
+   "id": "doj_080",
+   "split": "test"
+  },
+  {
+   "scenario": "A man made threatening phone calls, sent threatening text messages, and repeatedly drove past the house of an acquaintance and the acquaintance's girlfriend, whom the man had previously dated. In one of the forwarded text messages, the man sent a picture of himself holding an assault rifle. On December 29, 2010, law enforcement officers searched the man's home in College Park, Georgia. During the search, officers found two fully loaded rifle magazines holding 60 rounds of 7.62 mm ammunition and a box containing 24 rounds of 9 mm ammunition. The man had previously been found guilty of at least seventeen serious offenses, including battery, attempted armed robbery, obstruction, theft, and drug violations.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/189b107e-2935-4700-90ad-f818b7f46104.json",
+   "source_date": 1366632000,
+   "id": "doj_081",
+   "split": "dev"
+  },
+  {
+   "scenario": "From 2007 to 2009, a husband and wife ran a foundation intended to train injured military veterans for careers in the film industry. They made false statements and submitted false claims to a federal veterans agency to obtain funding for training and equipment that they never actually gave to the veterans. Over two years, the couple took over $400,000 from the foundation's accounts, commingled the organization's finances with their own, and kept over $100,000 for personal use instead of paying creditors. They spent these funds on personal expenses, such as family cell phone bills, a vacation in Bermuda, and a New Year's Day sailing trip in San Diego Bay. Additionally, the wife took a restricted grant of almost $100,000 from another charity by hiding the fact that the injured veteran meant to receive it had left their program, using the funds for other purposes instead.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 666",
+     "18 U.S.C. § 287",
+     "18 U.S.C. § 1341"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/193e9a37-a518-46dd-9424-26e79ef05169.json",
+   "source_date": 1436529600,
+   "id": "doj_082",
+   "split": "test"
+  },
+  {
+   "scenario": "A man who claimed to own an online book-selling business solicited about $1,616,000 from more than 20 investors across California, Oregon, and Massachusetts by October 2013. He told prospective investors that his company generated over one million dollars in annual revenue selling books on an online retail platform and other websites, and he promised them intellectual property rights, high rates of return, or a guaranteed refund with 10 percent interest. He periodically sent money to investors, falsely telling them the funds were royalties earned from online book sales. In reality, his business produced very little revenue, and he funded the payments to earlier investors using money collected from new investors or additional funds from existing investors.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1341",
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/87eaf9ed-aa32-4183-a553-9c6f569cf7a6.json",
+   "source_date": 1386158400,
+   "id": "doj_083",
+   "split": "dev"
+  },
+  {
+   "scenario": "On November 7, 2015, two men who had prior felony convictions entered a gun shop and indoor shooting range in Jensen Beach, Florida. Video cameras recorded them shooting at targets using several handguns, including a .45-caliber pistol, a .40-caliber pistol, and a 9mm pistol. They left two of the pistols at the shop for cleaning, which officers later examined and found to be stolen. On December 1, 2015, law enforcement officers searched homes connected to the men. At one man's residences, officers found the 9mm pistol, an additional firearm, a magazine, and matching ammunition, while at the other man's home, officers found illegal drugs.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/698d0598-8a1e-489e-af94-32eb94ee1d80.json",
+   "source_date": 1450267200,
+   "id": "doj_084",
+   "split": "test"
+  },
+  {
+   "scenario": "From 2006 through 2008, a man served as the president of a commercial construction company in Syracuse, New York. During this period, the company paid approximately $657,640.57 toward his personal expenses, including the purchase and maintenance of a jet airplane. The man signed and filed personal federal income tax returns for 2006, 2007, and 2008 that failed to report these payments as income. He left off $255,645.99 from his 2006 return, $241,892.78 from his 2007 return, and $160,101.80 from his 2008 return. Knowing the figures were false, he substantially underreported his earnings and tax liabilities, leaving $184,655.00 in unpaid taxes owed to the tax agency.",
+   "expected_statutes": {
+    "primary": [
+     "26 U.S.C. § 7206"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/615e1553-c748-42cd-b774-14affea62930.json",
+   "source_date": 1370347200,
+   "id": "doj_085",
+   "split": "dev"
+  },
+  {
+   "scenario": "In September 2015, a 20-year-old man visited a 9-year-old boy at the boy's family home on the Umatilla Indian Reservation during a local rodeo event. While others in the house were asleep, the man convinced the boy to participate in challenges that started with running around naked and urinating outside in the dark. The man then had the boy look at adult pornographic photos on his cellphone. The two engaged in mutual masturbation and touched each other's genitals. The boy reported the sexual contact to his parents, who contacted tribal police.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2244"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/75a4ef7f-2dd5-43a1-abc3-61b827cfaf61.json",
+   "source_date": 1533211200,
+   "id": "doj_086",
+   "split": "test"
+  },
+  {
+   "scenario": "Between approximately May 31, 2025, and June 25, 2025, a 35-year-old man used force, threats of force, and fraud against an adult victim. Through these actions, he caused the victim to engage in commercial sex acts. These events took place across areas in eastern Wisconsin and northern Illinois, involving the transportation of the victim across state lines for prostitution.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1591",
+     "18 U.S.C. § 2421"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b280ea68-cc77-42a2-9d9b-23f34f7744e2.json",
+   "source_date": 1767960000,
+   "id": "doj_087",
+   "split": "dev"
+  },
+  {
+   "scenario": "A company executive persuaded people to invest in short-term contracts by falsely claiming their money would fund pre-purchased wholesale orders for smartphone screens and electronics. To support his claims, the man created counterfeit purchase invoices, forged checks, altered bank statements, and provided fake accounting records showing his business earned $12.5 million in 2015 and $15.4 million in 2016. He also falsely assured clients that an escrow company guaranteed the safety of their funds and later lied about an outstanding $300,000 purchase order to keep them invested. Instead of buying electronics, the man spent the investors' money on a home, luxury cars, and gambling. Through this scheme, the man took in $65 million and caused investors to lose more than $20 million.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1341"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/463bd643-c696-4dce-ac19-d083995ae41a.json",
+   "source_date": 1605873600,
+   "id": "doj_088",
+   "split": "test"
+  },
+  {
+   "scenario": "From December 2008 through approximately December 2011, a business owner and his employee gathered, bought, and transported marine life and reptiles from Florida to Michigan to sell through their retail shop. During multiple trips to the Florida Keys, the men harvested ornamental tropical fish, sharks, marine invertebrates, and protected sea fans without acquiring the required state licenses. They held the captured specimens at a facility on Grassy Key until they were ready to ship or drive them to Michigan. While traveling to and from the Keys, the men also captured juvenile alligators in the Big Cypress National Preserve to sell at their business. On one occasion, the men sold protected sea fans and a baby alligator taken from Florida to an undercover federal investigator.",
+   "expected_statutes": {
+    "primary": [
+     "16 U.S.C. § 3372",
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6e58d537-fea9-4f57-9873-68bdee24c7d6.json",
+   "source_date": 1395835200,
+   "id": "doj_089",
+   "split": "dev"
+  },
+  {
+   "scenario": "On the night of October 23, 2025, military personnel were standing guard on a bridge connecting an island base to Oakland while demonstrators protested nearby. Around 10:00 p.m., a person drove a 10-foot rental truck onto the bridge, turned it around, and began backing it up toward a line of the guards. The truck stopped and started multiple times before rapidly accelerating in reverse toward the personnel, ignoring their verbal commands to stop. When the truck backed to within an estimated 15 to 20 feet of the guards, the guards shot their firearms at the vehicle. The driver drove away from the scene and later received medical treatment for a non-life-threatening gunshot wound.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 111"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/2bb8d76c-2ee1-4a13-8e90-84db9ad9c896.json",
+   "source_date": 1762257600,
+   "id": "doj_090",
+   "split": "test"
+  },
+  {
+   "scenario": "On June 29, 2021, law enforcement officers conducted a parole check at a man's home in San Jose. Inside the residence, officers found a privately made, unregistered rifle with a barrel shorter than nine inches, along with ammunition that the man had kept despite having a prior felony record. Officers also located a loaded, privately made .22 caliber pistol without a serial number, an unnumbered privately made AR-15 style rifle, and four unmarked firearm silencers. Additionally, the man kept two conversion devices designed to turn semi-automatic pistols into fully automatic weapons. He also held at least one ounce of methamphetamine divided into several individual baggies.",
+   "expected_statutes": {
+    "primary": [
+     "26 U.S.C. § 5861",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3511f453-64e3-4209-951d-3929e6ee38c7.json",
+   "source_date": 1670241600,
+   "id": "doj_091",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between February 2019 and May 2019, a post office clerk in San Diego took money orders from customers who had purchased them and handed them over in envelopes to be mailed. Instead of mailing the envelopes, the clerk set them aside, cashed the money orders after the customers departed, and kept the cash. In total, he took and cashed at least 31 money orders from 21 customers, taking $20,153.23 that customers had intended for rent and other essentials. After two customers reported in April and May 2019 that their mailings never arrived, investigators reviewed records and video surveillance footage showing some of the incidents. The postal service has since repaid all of the customers for their lost money.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1709"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/a988934c-04f6-4ed5-99dd-3f7e07917fe3.json",
+   "source_date": 1616500800,
+   "id": "doj_092",
+   "split": "test"
+  },
+  {
+   "scenario": "Between June 2 and July 26, 2022, a man arranged to have another person killed. He offered fifty thousand dollars to have the person murdered. On June 22, 2022, the man handed over a gold coin as a down payment for the killing.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1958"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/387e05ce-3888-4a47-b6c4-71ee75e82e6f.json",
+   "source_date": 1659096000,
+   "id": "doj_093",
+   "split": "dev"
+  },
+  {
+   "scenario": "From February 1, 2017, through about March 27, 2019, a bank branch manager in Alexandria, Virginia, took over $500,000 from the accounts of about six elderly customers. He converted the stolen funds into cashier's checks and deposited them into his personal accounts at a different financial institution. He then moved the money from Virginia into Washington, D.C., and used it for himself. The bank later reimbursed the affected account holders for their total financial losses.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2314",
+     "18 U.S.C. § 1957"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/d4a7f05f-4c30-4340-b17f-cf934c748f11.json",
+   "source_date": 1578484800,
+   "id": "doj_094",
+   "split": "test"
+  },
+  {
+   "scenario": "Between May 2010 and June 2011, a licensed pharmacist and his pharmacy purchased $752,688 worth of unapproved foreign cancer drugs from a distributor in Canada and had them shipped to San Diego. The packaging, discounted prices, invoices, and foreign-language labels without standard domestic markings indicated that these drugs were not intended for sale in the United States. The pharmacy pre-mixed these unapproved foreign drugs into infusion bags and supplied them to doctors without disclosing where the medicine came from or that it lacked domestic approval. The pharmacy knew doctors would administer these drugs to patients in a federal healthcare program and bill the program using billing codes meant for approved domestic drugs. Through this scheme, the pharmacy caused healthcare providers to submit claims that resulted in the federal program paying out $1,004,284.04 for the unapproved medications.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1347",
+     "18 U.S.C. § 545"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/17859d5f-0953-4599-9ca3-45baabcda684.json",
+   "source_date": 1386158400,
+   "id": "doj_095",
+   "split": "dev"
+  },
+  {
+   "scenario": "From 2009 through 2024, the president of a real estate corporation solicited millions of dollars from hundreds of investors, many of whom were retirees using their retirement savings, promising them legitimate ownership stakes in partnerships that owned commercial and residential properties. The president never recorded these investors in the partnerships' official books, hid their existence from his company, and never actually gave them ownership interests. Instead of paying promised returns from property rental income, he paid earlier investors using loans, commingled assets, and money raised from new investors, taking in at least $28 million between 2019 and 2024 for two specific property ventures alone. In 2021, he sold an apartment complex for more than $8 million in net proceeds, concealed the sale from investors who were promised a share of the profits, and continued soliciting new money for the already-sold property without disclosing the sale. After being subpoenaed by federal regulators in April 2024 and ordered to preserve records, the man deleted thousands of files relevant to their inquiry.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1957",
+     "18 U.S.C. § 1519"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/60c6755a-5b87-45c5-acae-33b258abcb84.json",
+   "source_date": 1747915200,
+   "id": "doj_096",
+   "split": "test"
+  },
+  {
+   "scenario": "On or about June 7, 2017, a man ordered anabolic steroids from a source in Thailand to be imported into the United States. To avoid detection, the man arranged for the shipment to be delivered to an acquaintance's address in Porum, Oklahoma. He then had the controlled substances brought into the country through this location.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 952"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/63f65f69-f6c4-480a-b748-c7acdd96bff0.json",
+   "source_date": 1537272000,
+   "id": "doj_097",
+   "split": "dev"
+  },
+  {
+   "scenario": "From around June 2012 through October 2012, a company's employees used telephone calls to arrange for an individual to catch juvenile nurse sharks and oversized angelfish in the Florida Keys. Neither the company nor the harvester had the required permits to commercially harvest nurse shark pups. A man told the harvester that he would disguise where the sharks came from by creating false paperwork showing they were imported from Nicaragua. The man, a woman, and the company then marketed the sharks and angelfish over the telephone and through mailed inventory lists to a retailer in Michigan. They subsequently sold the marine life and transported the sharks and angelfish from Florida to the Michigan buyer via commercial air cargo.",
+   "expected_statutes": {
+    "primary": [
+     "16 U.S.C. § 3372",
+     "18 U.S.C. § 371"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/efa9d5d6-873a-4a7c-83ec-62d18d0bc79a.json",
+   "source_date": 1371211200,
+   "id": "doj_098",
+   "split": "test"
+  },
+  {
+   "scenario": "On or about August 14, 2019, a 20-year-old man filled out an employment eligibility verification form to get a job and for other purposes. On the form, he wrote down a Social Security number that did not belong to him and claimed it was assigned to him. He did this knowing the number was not his and intending to deceive.",
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 408"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/bfada572-ddd4-4ac3-824c-bf17e77386f5.json",
+   "source_date": 1566993600,
+   "id": "doj_099",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between September and November 2011, sixteen members of a religious community planned and carried out five separate physical assaults across four Ohio counties against other members of their faith following religious disputes. Hired drivers transported the attackers, who restrained and held down their victims in their homes. During the attacks, the assailants used scissors and battery-powered clippers to forcibly cut and shave beard hair from male victims and head hair from female victims, which are sacred symbols of their faith. The attackers also physically injured bystanders who attempted to intervene and protect the victims. Afterward, some of the participants hid or attempted to hide physical evidence of the attacks, including a camera and photographs documenting the assaults.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 249",
+     "18 U.S.C. § 1512"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6f5c3119-7123-4602-968d-52282c5c0215.json",
+   "source_date": 1360324800,
+   "id": "doj_100",
+   "split": "test"
+  },
+  {
+   "scenario": "Beginning in October 2014, a woman created fake prescriptions and passed them at local pharmacies across upstate South Carolina. She generally attempted to fill three prescriptions every day. Almost all of these orders were for 120 tablets of 10mg hydrocodone. The pills were then sold for $4 each.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/18dd2521-e75a-437a-aa8d-0b3e3b65108a.json",
+   "source_date": 1496750400,
+   "id": "doj_101",
+   "split": "dev"
+  },
+  {
+   "scenario": "A former executive director of a county development association took checks mailed to the association and put them into his own bank account around September 2014. These checks were meant for the association where he had worked from roughly November 2010 to November 2013, totaling over $51,000. Additionally, on four separate occasions in October 2015, the same man knowingly received materials depicting children engaged in sexually explicit acts.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252A",
+     "18 U.S.C. § 1341"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/03a4387d-952f-4ee8-ba0d-99f491bbf498.json",
+   "source_date": 1504872000,
+   "id": "doj_102",
+   "split": "test"
+  },
+  {
+   "scenario": "A man founded a technology company in San Francisco and served as its chief executive officer until he was fired in December 2013. He falsely told several individuals that a well-known multinational corporation was going to acquire his company and that investing with him would yield massive profits. He made these statements knowing he had no authority to sell a stake in the business and that no acquisition was planned. When the deal did not happen, he lied again, claiming delays were caused by banks and a government shutdown. He then spent a substantial amount of the investors' money on personal luxuries, including vacations, a penthouse suite, and a private jet.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/51a86bae-2800-4be3-bf87-556a99ed7401.json",
+   "source_date": 1427889600,
+   "id": "doj_103",
+   "split": "dev"
+  },
+  {
+   "scenario": "A woman worked as a patient access representative at a medical center in New Orleans. While working there, she took personal information belonging to patients and sent it to an outside individual. That individual and others used the stolen patient details to cash checks at retail stores, primarily located in Texas.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1028",
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1d55d8f4-4200-42f3-b039-776c8e2ba4a1.json",
+   "source_date": 1692273600,
+   "id": "doj_104",
+   "split": "test"
+  },
+  {
+   "scenario": "From at least June 2019 through August 2021, a group of people operated an international scheme that took millions of dollars from investors around the world. One man ran an operation in Thailand that falsely told investors it was a Manhattan-based investment firm, using fake identities, webpages, email addresses, and phone numbers to sell fake securities in American companies and steal over $1 million. Four other individuals ran a network of shell companies and bank accounts in New York to receive the stolen investment money. In total, these four individuals used their shell companies to take in more than $8.4 million stolen from victims. They then moved over $4.6 million of those stolen funds through their accounts to send the money back overseas and distribute it among the participants.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1956",
+     "18 U.S.C. § 1960"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/56b9ffa3-6683-40e9-a0ef-25dd886115fb.json",
+   "source_date": 1644408000,
+   "id": "doj_105",
+   "split": "dev"
+  },
+  {
+   "scenario": "In late 2017, a man falsely claimed to an elderly homeowner in Hawaii that he was a legal expert who could help prevent the foreclosure of her home. He persuaded her to file a lawsuit to challenge the foreclosure and repeatedly demanded cash payments of $1,000 to $3,000 each time they met. Although the lawsuit had been dismissed and the woman had already lost her home, the man told her that a judge had granted her ownership of the property. He created a fake two-page court order dated June 26, 2019, bearing a court seal and the forged signature of a federal judge. He then refused to hand over the document until the woman paid him thousands of additional dollars, falsely assuring her that the paper was genuine and restored her legal rights to the house.",
+   "expected_statutes": {
+    "primary": [
+     "43 U.S.C. § 1068",
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 505",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/af68576a-87a0-4e31-8280-d007100f36c5.json",
+   "source_date": 1670241600,
+   "id": "doj_106",
+   "split": "test"
+  },
+  {
+   "scenario": "A business owner billed state and federal healthcare programs for staffing at adult family homes that was never actually provided. Through her company, she improperly collected approximately $1.4 million from these programs. She then converted a substantial portion of that money for her own personal use.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1347",
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/baf3f37d-86df-4cfc-a05b-85b3a57e8237.json",
+   "source_date": 1719489600,
+   "id": "doj_107",
+   "split": "dev"
+  },
+  {
+   "scenario": "A nineteen-year-old man from Kewaunee, Wisconsin, kept and shared sexually explicit images of children and toddlers. He had these images in his possession and distributed them to others.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3b06a61f-796c-419d-94fe-f79b1734b188.json",
+   "source_date": 1554206400,
+   "id": "doj_108",
+   "split": "test"
+  },
+  {
+   "scenario": "On November 6, 2015, a man entered a bank in Vero Beach, Florida, and handed over a demand note. The note instructed the recipient not to use dye packs, demanded all the $50 and $100 bills, and threatened death to the recipient and himself if there was any resistance. The man left the bank with approximately $973 in cash, and the note was later found in a nearby parking lot. The next day, police found the man hiding in his mother's closet in Myrtle Beach, South Carolina, and arrested him. He admitted to the acts and stated that he had cut his facial hair to conceal his identity.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2113"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f288da6b-29d1-4be9-9c58-87626c04bf49.json",
+   "source_date": 1457697600,
+   "id": "doj_109",
+   "split": "dev"
+  },
+  {
+   "scenario": "A bank president helped a real estate investor handle numerous loans that had become delinquent in late 2007. To prevent defaults, the bank president assisted the investor in using money from construction loans to pay down unrelated, delinquent unsecured loans. The bank president also altered the bank's books and records so that bank funds paid delinquent loans without being credited to a customer's account. The investor eventually defaulted on more than $2.4 million in loans from the bank. Because of these actions, the bank was forced into receivership, was taken over by federal regulators, and was ultimately sold.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 656"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/0f31f336-328e-4160-b94a-a181fb315761.json",
+   "source_date": 1358424000,
+   "id": "doj_110",
+   "split": "test"
+  },
+  {
+   "scenario": "In January 2024, a woman bought cocaine base that was mixed with fentanyl from a supplier in the Knoxville, Tennessee area. She intended to resell the drugs and did sell them to multiple people in Morristown over several days. At least three people died in their homes after using the drugs she sold. Two other people overdosed, survived after resuscitation, and identified the woman as the person who sold them the mixture.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9535d860-d49d-4db2-8d79-a7a66c4090ff.json",
+   "source_date": 1767960000,
+   "id": "doj_111",
+   "split": "dev"
+  },
+  {
+   "scenario": "A tax preparer and business owner in San Diego recruited his clients and others to apply for over 40 government-backed pandemic relief loans totaling more than $5 million. He created fake tax documents and records to support these applications. His associates then submitted the loan paperwork using the falsified materials he provided. The applications contained lies about the businesses' employee counts, monthly payroll amounts, and gross receipts to convince banks and a federal small business agency to approve the funding. Individual applications generated payouts such as $85,000, $100,000, and $117,233 for various entities.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/33c83838-c905-4248-aa8e-81b6147ef0e0.json",
+   "source_date": 1724932800,
+   "id": "doj_112",
+   "split": "test"
+  },
+  {
+   "scenario": "In November 2016, a man sold crack cocaine to an informant on two separate occasions near an apartment complex in West Columbia. On December 1, 2016, police officers arrested the man and searched his residence. Inside the home, officers found baggies of cocaine and crack cocaine, scales, and $3,305 in cash. Officers also seized a 9mm handgun and 9mm ammunition, which the man possessed despite having multiple prior state convictions for robbery and indecent exposure. The man admitted that he bought and sold both cocaine and crack cocaine.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922",
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/122e614f-8c60-4817-8a0f-077e208da142.json",
+   "source_date": 1533124800,
+   "id": "doj_113",
+   "split": "dev"
+  },
+  {
+   "scenario": "A woman was incarcerated at a parish prison for ten days and died in custody on April 1, 2014, after failing to receive medical treatment for serious needs. During that time, the woman and other incarcerated people repeatedly told a correctional officer that she was sick, needed medical care, and might die without it. A corporal at the facility also failed to take reasonable measures to address her medical conditions despite knowing the substantial risk of serious harm to her health. When federal agents questioned the correctional officer about the woman's death, the officer falsely told them that neither the woman nor the other inmates had ever spoken to her about any medical needs.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1001",
+     "18 U.S.C. § 242"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/10616d0a-b0ea-4f84-96e7-2b7dcb51d270.json",
+   "source_date": 1578484800,
+   "id": "doj_114",
+   "split": "test"
+  },
+  {
+   "scenario": "On July 17, 2025, a man entered a gas station convenience store in New Orleans carrying a rifle, threatened to kill an employee, and fired a shot into the ceiling. He demanded that the employee open the cash register, took money that was placed into a clear garbage bag, and went behind the counter to take cigarettes, cigars, and two revolvers stored near the register. Three days later, the man returned to the same store, but the employee locked the door before he could get inside. Police later surrounded the man's residence, and after about two hours he surrendered. Inside the home, police found the clothing worn during the incident, a backpack, cash, cigars, cigarettes, the rifle, and the two stolen revolvers, which the man possessed despite having a prior felony conviction.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1951",
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/e922ac71-e4b9-454f-ba5a-2db28d89891d.json",
+   "source_date": 1779278400,
+   "id": "doj_115",
+   "split": "dev"
+  },
+  {
+   "scenario": "On December 4, 2017, a man fell asleep behind the wheel of a running truck that was in drive on a roadway at Old Hopkins Road and Garners Ferry Road with a sleeping passenger beside him. Responding sheriff's deputies smelled alcohol on the man and discovered that his driver's license was suspended. Upon searching the truck, the deputies found a loaded handgun, a loaded 12-gauge shotgun, methamphetamine, and heroin. Investigators later found the man's DNA on the handgun, and the man admitted to possessing both the handgun and the drugs.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6b09172d-e0f4-4408-8d0f-286e68e7ea60.json",
+   "source_date": 1533124800,
+   "id": "doj_116",
+   "split": "test"
+  },
+  {
+   "scenario": "Between March 2014 and May 2015, hundreds of tax returns claiming over $868,000 in refunds were transmitted to the government from an IP address assigned to a woman's apartment in Plantation, Florida. Federal agents searched the woman's apartment and found four notebooks, a bag, a suitcase, and scattered papers containing thousands of pieces of personal identifying information, including Social Security numbers and labor department applications. They also found two computers inside the apartment, one displaying Social Security numbers, along with multiple prepaid cards and gift cards. Outside the apartment near a bathroom window, agents found a laptop containing a video of the woman counting money.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/592a6b22-1d01-43ce-bed8-e7ea58a403c3.json",
+   "source_date": 1431432000,
+   "id": "doj_117",
+   "split": "dev"
+  },
+  {
+   "scenario": "On or about May 2, 2013, a 27-year-old man used gasoline to set fire to a rental home at 438 Hulett Street in Schenectady, New York. The fire destroyed the building and everything inside it. The blaze killed a 32-year-old man and three young children, ages 3, 2, and 11 months old. A 5-year-old child was also severely injured and hospitalized as a result of the fire.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 844"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f17247c0-7235-45dd-bd8c-17b5b0536c5d.json",
+   "source_date": 1370347200,
+   "id": "doj_118",
+   "split": "test"
+  },
+  {
+   "scenario": "On or about May 6, 2017, a 26-year-old man from Marietta, Oklahoma, obtained and used personal identification belonging to another person. He used and transferred this identification information in the Eastern District of Oklahoma without the owner's permission. He did so while knowing that the identity belonged to an actual person and in connection with a scheme to deceive others by wire communications.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1028A",
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/00918f93-6c23-4a9c-962d-878c35fdc21a.json",
+   "source_date": 1533211200,
+   "id": "doj_119",
+   "split": "dev"
+  },
+  {
+   "scenario": "A government building manager responsible for border ports of entry demanded $10,000 in cash and free home renovations, including painting, a new roof, and replacement windows, from a contractor in exchange for favorable treatment on government contracts. He also instructed the contractor to pay $120,000 to a second company to secure a construction project, after which he took six checks totaling $42,000 from that second company and deposited them into his own bank account. He did not report any of this money on his federal income tax returns. Additionally, he ordered workers to take government-owned building materials from federal facilities for his personal use or sale. Between 2011 and 2013, he had workers load 25 stainless steel panels, 2,000 pounds of brass letters, aluminum panels, and thousands of feet of underground copper cable into his personal truck or have it delivered to his home.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "26 U.S.C. § 7206"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/09297787-78b1-47fb-bcf4-b238eda1af48.json",
+   "source_date": 1445601600,
+   "id": "doj_120",
+   "split": "test"
+  },
+  {
+   "scenario": "Until October 17, 2023, a 48-year-old man from Youngsville, Louisiana, kept images and videos of pre-pubescent child pornography. Federal special agents went to his home on January 3, 2024, and arrested him.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/413e7a80-ee29-44cb-aa26-0a2b5fa6fd06.json",
+   "source_date": 1704456000,
+   "id": "doj_121",
+   "split": "dev"
+  },
+  {
+   "scenario": "Callers contacted people and falsely claimed the recipients owed taxes, directing them to wire money through services like MoneyGram. Three men used fake identification cards to retrieve the wired money, with a fourth man assisting at least one of them. Between January 25, 2016, and August 8, 2017, the three men collected $666,537 sent by 784 individuals. The false identities used to retrieve these funds were also tied to another 6,530 money pickups totaling $2,836,745.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/d8c1c853-3af0-4d16-a0e5-7e4bc51e105e.json",
+   "source_date": 1512043200,
+   "id": "doj_122",
+   "split": "test"
+  },
+  {
+   "scenario": "A man sold fentanyl to another person, who passed it through two additional intermediaries before the final seller delivered the drugs to a woman self-medicating for chronic pain. On December 3, 2020, the woman was found dead in her Kingsport, Tennessee home from a fentanyl overdose. Investigators subsequently conducted three undercover buys of fentanyl from the first man. On July 20, 2021, officers searched the man's apartment and record business in Kingsport, seizing over 100 grams of fentanyl, $1,400 in cash, drug paraphernalia, a 9mm pistol, and an assault rifle.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846",
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/68976ffe-2649-4715-9bcb-cc9f8d952d17.json",
+   "source_date": 1714392000,
+   "id": "doj_123",
+   "split": "dev"
+  },
+  {
+   "scenario": "A city police officer took three payments between April 26 and June 12, 2013, totaling $1,800 in cash and a cellular telephone. In exchange for the money and phone, the officer used his official position to provide access to and information about traffic accidents in the city. The officer then appeared in a federal court on September 21, 2015, regarding these actions.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1951"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/8191d144-1a24-4dd4-af65-032525e8170e.json",
+   "source_date": 1442836800,
+   "id": "doj_124",
+   "split": "test"
+  },
+  {
+   "scenario": "Starting in 2012, a man and two women sold oxycodone from a residential property on Jody Street in East Flat Rock, North Carolina. Authorities searched the residence and recovered large amounts of cash, digital scales, marijuana, alprazolam, and methamphetamine. Two of the residents who owned the home later agreed to be evicted from the property and give up ownership of it to the federal government so it could be sold.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 881"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/73741eb2-340d-4bae-bc1c-6cceb6a113cb.json",
+   "source_date": 1493380800,
+   "id": "doj_125",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 50-year-old man had previously been convicted of a crime that carried a prison term of over one year. On December 29, 2017, while in eastern Oklahoma, he had a Chinese Model 54-1 7.62 x 25mm caliber pistol with serial number 3700126799. This handgun had previously been shipped and transported across state lines.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6b1d4362-62a3-40dd-9a11-15517715bea0.json",
+   "source_date": 1537272000,
+   "id": "doj_126",
+   "split": "test"
+  },
+  {
+   "scenario": "On August 18, 2012, a man drove southbound on Interstate 75 at speeds over 100 miles per hour to evade law enforcement officers. After exiting the highway, he damaged two vehicles during the pursuit. Officers apprehended him after he tried to flee the site of the second crash. During a search of his vehicle, officers found and seized 525.7 grams of cocaine.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6d9a1697-58dd-401a-8b7d-5e48780f0af5.json",
+   "source_date": 1370347200,
+   "id": "doj_127",
+   "split": "dev"
+  },
+  {
+   "scenario": "In 2009, a doctor in Michigan referred patients insured by a government health program to outside home health agencies. In exchange for these patient referrals, the doctor received a credit card payment, free office space, and the free services of a medical assistant. Two individuals filed a lawsuit in 2009 reporting these actions, which led to a government investigation and court proceedings involving over 30 parties. To resolve the dispute, the doctor agreed to pay $50,000 to the federal government, with $11,000 of that money going to the two people who originally reported the conduct.",
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 1320a-7b"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4b158963-8e45-43fa-9285-bf54dd536958.json",
+   "source_date": 1670241600,
+   "id": "doj_128",
+   "split": "test"
+  },
+  {
+   "scenario": "On April 24, 2015, a man met with a courier in a parking lot on an avenue in San Francisco. The man and the courier then drove to another nearby parking lot on the same avenue, where the man had a gray sedan waiting. The courier handed over approximately one pound of high-purity methamphetamine to the man. The man carried the drugs over to the gray sedan, put them inside the car, and walked away. Officers watching the car later pulled it over after another person drove it out of the lot, searched the vehicle, and discovered the drugs under the driver's seat.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846",
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9b9873fd-c6e7-4f28-8a25-286b5c05d270.json",
+   "source_date": 1491998400,
+   "id": "doj_129",
+   "split": "dev"
+  },
+  {
+   "scenario": "From 1984 through 2019, a woman used another person's Social Security number to conceal her jobs and income. In 1997, she applied for and began receiving disability payments from a government agency. She lied to the agency by claiming that she qualified for these disability benefits while hiding her ongoing work. Through this conduct, she took approximately $164,270.90 in government benefit payments.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 641"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/732c2215-eea6-458f-ba8a-192cf18ed204.json",
+   "source_date": 1667476800,
+   "id": "doj_130",
+   "split": "test"
+  },
+  {
+   "scenario": "A man owned two tax preparation companies in New Orleans, Louisiana. He filed income tax returns for the years 2012, 2013, and 2014 that contained false statements. In these filings, he failed to report a total of $696,060 in income. This failure resulted in the federal government losing $249,074 in taxes.",
+   "expected_statutes": {
+    "primary": [
+     "26 U.S.C. § 7206"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f76037cb-960c-403c-81b0-1be45a4060be.json",
+   "source_date": 1636027200,
+   "id": "doj_131",
+   "split": "dev"
+  },
+  {
+   "scenario": "A president and co-managing partner of an internet sales company had check-signing authority over the business's bank account. From January 2009 through October 2012, he wrote unauthorized checks to himself totaling over $300,000 to cover his personal debts and expenses. To conceal these withdrawals, he recorded false entries in the company check register claiming the checks were transfers to another company bank account. In March 2011, after his partner and primary investor discovered the missing money, the man promised to repay the company and received $3,000 monthly personal loans from the partner for that purpose, but he resumed writing unauthorized checks to himself two months later. Over the three-year period, he paid back $95,500 while receiving $108,000 in personal loans from his partner, and he left the taken funds off his personal tax returns, underreporting his tax obligations by approximately $64,000.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343",
+     "26 U.S.C. § 7206"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3a3a042b-fb7e-4aaa-8ba3-ce7f41367623.json",
+   "source_date": 1505217600,
+   "id": "doj_132",
+   "split": "test"
+  },
+  {
+   "scenario": "A man served as the Chief Financial Officer for a home health care company in the San Francisco Bay Area. For each pay period between July 1, 2004, and February 27, 2008, he received payroll summaries showing employee wages and the employment taxes due. He then transferred amounts matching or close to those owed taxes from the company's bank account into accounts under his own control instead of paying them over. He spent these funds on personal expenses and his other business interests. Additionally, he told a payroll service that the company paid fewer wages than it actually did, causing the service to prepare and file false quarterly federal tax forms.",
+   "expected_statutes": {
+    "primary": [
+     "26 U.S.C. § 7206",
+     "26 U.S.C. § 7202",
+     "31 U.S.C. § 5324"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/006fa80c-d7fa-4bc0-b97f-595f81e58384.json",
+   "source_date": 1496750400,
+   "id": "doj_133",
+   "split": "dev"
+  },
+  {
+   "scenario": "On February 27, 2022, a man piloted an airplane at an airport in Wasilla, Alaska, despite not having a pilot certificate. The aircraft displayed false or misleading marks regarding its official registration. During the attempted takeoff, the plane crashed.",
+   "expected_statutes": {
+    "primary": [
+     "49 U.S.C. § 46306"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/93ffa95e-3a18-4ea8-82ea-c241771d2dac.json",
+   "source_date": 1683633600,
+   "id": "doj_134",
+   "split": "test"
+  },
+  {
+   "scenario": "On November 22, 2021, deputies stopped a man driving near Colfax, Washington, with a suspended driver's license. When he exited the vehicle, deputies saw a bag of heroin on the floor and found methamphetamine and over $800 from drug sales in his pocket. A search of the vehicle uncovered over 100 fentanyl-laced pills, about two ounces of methamphetamine, two ounces of heroin, two digital scales with drug residue, and a loaded semi-automatic handgun that had been stolen about a week earlier. After later being released to attend a drug treatment program, the man left after about one week and hid from authorities for nearly seven months before being arrested again.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9fe19ad5-e233-4ab2-a933-5ef9fecd2be5.json",
+   "source_date": 1685966400,
+   "id": "doj_135",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 33-year-old man from New Orleans previously possessed cocaine and firearms. Because of these past incidents, he was not permitted to have any firearms. Despite this restriction, he had a Glock Model 34 nine-millimeter semi-automatic handgun on January 16, 2022. He also possessed the same semi-automatic handgun two days later on January 18, 2022.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1381d59b-e9cb-4598-a5d6-799b532e7fde.json",
+   "source_date": 1648468800,
+   "id": "doj_136",
+   "split": "test"
+  },
+  {
+   "scenario": "A 40-year-old man kept approximately 940 kilograms of marijuana across his residence and multiple storage units in the New Orleans area. He and a 67-year-old woman communicated with each other about distributing, packaging, and moving drugs around the region. Both individuals also maintained properties that were used for these drug activities.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "21 U.S.C. § 856"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/97ae5ecf-ef53-4a5b-912a-7dced04757e4.json",
+   "source_date": 1724932800,
+   "id": "doj_137",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man got into a physical fight with two people at a hotel in Jefferson Parish. He then drove away in a stolen vehicle. When sheriff's deputies caught up with him, he tried to run away on foot before they apprehended him. Inside the vehicle, deputies found a .40-caliber semi-automatic pistol and a stolen semi-automatic rifle. Deputies also searched the man's hotel room, where they found ammunition, methamphetamine, and cocaine.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/0960da62-1208-4f6f-b177-645aa72a3818.json",
+   "source_date": 1738756800,
+   "id": "doj_138",
+   "split": "test"
+  },
+  {
+   "scenario": "In 2011, an attorney was appointed as the trustee of a trust that owned a commercial property in San Francisco. Between April 2011 and June 2018, the trustee took out at least $680,000 in loans against the property, falsely claiming the money would be used for building improvements. Instead of improving the property, he used the loan funds for personal expenses, his own mortgage and credit card bills, and unrelated legal settlement payments. He secured these loans without the knowledge or approval of the trust's beneficiaries and lied to them about the trust's finances. When the property was sold in early 2019, over $600,000 from the sale was used to pay off these loans instead of going to the beneficiaries.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/44ec3ebe-b6b0-41e2-9757-6b81a8956405.json",
+   "source_date": 1592308800,
+   "id": "doj_139",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 33-year-old man from Porter, Oklahoma, had previously been convicted of an offense punishable by more than one year in prison. On or about May 24, 2015, he had a gun in the Eastern District of Oklahoma. This firearm had previously been shipped and transported across state lines.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b1c55efe-ca56-4a95-9547-6d36f52283ed.json",
+   "source_date": 1456315200,
+   "id": "doj_141",
+   "split": "dev"
+  },
+  {
+   "scenario": "From about 2007 until January 2012, two men from Brooklyn transported large quantities of crack cocaine to Plattsburgh, New York. Once the drugs arrived in Plattsburgh, the men distributed more than 280 grams of the substance in the area. To carry out the sales, they recruited local dealers and drug users to sell the crack on their behalf.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/d388715a-368a-4e80-8875-2ca8f8c484b0.json",
+   "source_date": 1357300800,
+   "id": "doj_142",
+   "split": "test"
+  },
+  {
+   "scenario": "Between January 2009 and the fall of 2016, a supply chain manager at a technology company directed employees and contractors to alter the labels on network security devices. The altered labels removed the country of origin or added phrases stating that the devices were designed in the United States and Canada or assembled in the United States. The company sold these mislabeled items to distributors, who passed them on to resellers that ultimately sold a portion of the goods to federal government agencies. A private citizen filed a lawsuit regarding these sales, and the company later fired the manager. To resolve the dispute, the company agreed to pay $400,000 and provide $145,000 worth of equipment to a branch of the military.",
+   "expected_statutes": {
+    "primary": [
+     "19 U.S.C. § 2501"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/ae8c0f8e-9b97-47ba-8c98-76ac56615c4b.json",
+   "source_date": 1555070400,
+   "id": "doj_143",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between January 2009 and April 2010, a former soldier and her co-conspirators submitted false and inflated travel reimbursement claims through a military travel system. These actions resulted in improper payments from the government totaling over $480,000. Her former husband and six other former soldiers also participated in submitting the fraudulent claims, causing hundreds of thousands of dollars in additional losses.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 286"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/93fe04f2-81e5-4177-989d-a737a4c25e53.json",
+   "source_date": 1360324800,
+   "id": "doj_145",
+   "split": "dev"
+  },
+  {
+   "scenario": "On January 30, 2024, law enforcement officers arrested a 39-year-old man in New Orleans. Officers searched the man's apartment and discovered a detectable amount of fentanyl. During the search, they also found ammunition and a nine-millimeter caliber pistol. The man possessed the gun and ammunition despite knowing he had previously been convicted of a serious crime that barred him from having them.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 924",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4a7b6dbf-532b-4f8e-a542-65050586b690.json",
+   "source_date": 1748520000,
+   "id": "doj_146",
+   "split": "test"
+  },
+  {
+   "scenario": "A currency transportation company moved money between third parties both within the United States and across international borders without registering as a money transmitting business or keeping compliance controls in place. Across twelve transactions, the company moved over $15 million from a financial business in San Diego to another financial business in Florida, delivering the funds to an unidentified third party without checking who the final recipient was. On eight other occasions, the company worked with two other transporters to bring more than $35 million in cash into the United States from Mexico on behalf of a Mexican business. The company then transported that cash within the United States to deliver it to several domestic financial businesses. Following these actions, the company agreed to give up $50,391,143.22.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1960"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/839b9b69-aab2-4a35-9f68-121a9fd9e009.json",
+   "source_date": 1738843200,
+   "id": "doj_147",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man and a woman stole money from multiple people using fraudulent emails and false promises. They sent deceptive links to capture login details, accessed people's email accounts, and directed the victims' financial advisors, bookkeepers, and bank officers to wire funds while setting up email filters to hide the messages. Through this method, they obtained over $500,000 from four victims and attempted to take another $330,000 that was ultimately reversed. Additionally, they posed as foreign diplomats and told a father and son that paying certain fees and taxes would release a $19 million consignment box held in customs, taking over $200,000 from them. When the father and son ran out of money, the pair had them receive and transfer illicit funds through their own bank accounts.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1956"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f8eea66b-d112-4152-87f1-9da0a021c110.json",
+   "source_date": 1413460800,
+   "id": "doj_148",
+   "split": "test"
+  },
+  {
+   "scenario": "From 2003 to 2008, several individuals used shell companies to take control of a residential property development in Cashiers, North Carolina, and obtained $49.6 million in loans from multiple banks. Participants recruited individuals to act as fake buyers for building lots, paid them to take out purchase and construction loans, and submitted loan applications containing false information to the lenders. They falsely claimed that the buyers provided their own deposit money and cash at closing, when in reality the organizers funded the transactions using loan proceeds and forged the buyers' signatures on closing letters. Two recruiters falsely listed their own private companies as the buyers' employers and confirmed fake employment information when contacted by lenders. An accomplice provided fake accountant letters, while a bank loan officer helped sponsor the false applications, including applications for $33 million in construction loans.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1344"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/fa173a5f-49cd-4d6d-86d0-c2f4dde612c2.json",
+   "source_date": 1404734400,
+   "id": "doj_149",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 32-year-old man used a Social Security number belonging to someone else to apply for a job with an employer in Houma, Louisiana. He also used the same Social Security number when applying for a passport at a post office in Bourg, Louisiana. Government officials reviewing the passport application determined that the number belonged to another person. The man was held in custody beginning in November 2018.",
+   "expected_statutes": {
+    "primary": [
+     "42 U.S.C. § 408",
+     "18 U.S.C. § 1542"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/716d3749-7109-4e76-b691-5e7d63596679.json",
+   "source_date": 1565352000,
+   "id": "doj_150",
+   "split": "test"
+  },
+  {
+   "scenario": "A company operated an offshore oil and gas platform in the Gulf of Mexico where it was required to submit monthly water discharge samples to a testing laboratory. Throughout 2009, contractor employees working on the platform poured water samples through coffee filters before sending them to the laboratory on at least six occasions to ensure the samples passed tests. On November 22, 2009, an equipment upset on the platform released oil from a flare boom, coating platform equipment and open grating. A cleaning crew spent three days cleaning the platform, but visible oil staining remained. On November 27, 2009, government inspectors discovered a visible sheen on the water surrounding the platform caused by the ongoing cleaning, which the company had failed to report.",
+   "expected_statutes": {
+    "primary": [
+     "33 U.S.C. § 1319"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b1552d37-f0dc-481f-9e94-cb5dd2bd902c.json",
+   "source_date": 1357214400,
+   "id": "doj_151",
+   "split": "dev"
+  },
+  {
+   "scenario": "On June 29, 2008, a correctional officer at a detention center in Upper Marlboro, Maryland, was the first person to discover a detained man unresponsive in his cell. The officer did not call a medical emergency signal as required, and the detained man died. When a police detective investigated the death, the officer submitted a written witness statement that contained false statements and omitted truthful information. In the statement, the officer falsely claimed that another guard found the man first, summoned him, that he never moved the man, and that he did not know what was happening.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1519"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/629b78bb-4bd9-4ead-8ef9-87062cb0815d.json",
+   "source_date": 1357300800,
+   "id": "doj_152",
+   "split": "test"
+  },
+  {
+   "scenario": "Two college track and field teammates operated part of a scheme out of Hattiesburg, Mississippi, that involved athletes from multiple higher learning institutions across the country. Together, the two men transferred tens of thousands of dollars in illicitly obtained proceeds to individuals in Nigeria. The money was sent as part of a broader operation that used mail and wire services to defraud victims and move the funds.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1957"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3b6290a2-ade8-441e-91a2-a9489543c137.json",
+   "source_date": 1668081600,
+   "id": "doj_153",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 25-year-old man from Kenner, Louisiana, previously had a firearm in his possession in April 2019 after having already been convicted of a felony. Later, in August 2020, the same man possessed an assault rifle.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4c4f1509-f39d-4737-91f6-6ca1a2eff85e.json",
+   "source_date": 1606219200,
+   "id": "doj_154",
+   "split": "test"
+  },
+  {
+   "scenario": "On January 10, 2018, in eastern Oklahoma, a 25-year-old man had a fake one-hundred-dollar bill in his possession. He kept the counterfeit bill intending to sell it or otherwise use it. Local businesses and residents in the Tahlequah area had been dealing with counterfeit cash circulating in the community.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 474"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6a2ef242-4a6d-4803-9c5c-8efe3469fd25.json",
+   "source_date": 1537272000,
+   "id": "doj_155",
+   "split": "dev"
+  },
+  {
+   "scenario": "In June 2025, a sixty-one-year-old man mailed letters to two government officials who lead national immigration enforcement. In these letters, the man threatened to kill both officials. He also threatened to kill the family members of one of the officials. Additionally, he threatened to blow up and burn down the other official's house. Federal marshals subsequently arrested the man.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 115",
+     "18 U.S.C. § 876"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/faa8bc23-592f-4747-94f6-cfab5e0bba20.json",
+   "source_date": 1778241600,
+   "id": "doj_156",
+   "split": "test"
+  },
+  {
+   "scenario": "Between a date prior to June 3, 2021, and February 4, 2022, a 40-year-old resident of Terrytown, Louisiana, knew about a scheme to distribute controlled substances. The resident hid this activity by permitting an associate to keep controlled substances inside their shared apartment. Additionally, the resident did not disclose the associate's name or participation in the illegal acts to law enforcement officers.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b4f63ecd-b488-4551-868b-66df895dd7d2.json",
+   "source_date": 1719489600,
+   "id": "doj_157",
+   "split": "dev"
+  },
+  {
+   "scenario": "In November 2011, police officers bought crack cocaine and powder cocaine from a man during two controlled purchases. Following the second purchase, officers arrested the man and searched his residence and a separate stash house. Inside the residence, officers discovered a firearm and a small quantity of marijuana. Inside the stash house, officers found 157 grams of crack cocaine, 45.2 grams of powder cocaine, 370.8 grams of marijuana, and four hydrocodone pills.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/ef8d464d-c21f-4377-a0f6-7b9af0e9d807.json",
+   "source_date": 1360238400,
+   "id": "doj_158",
+   "split": "test"
+  },
+  {
+   "scenario": "A group of people ran an extensive network of hydroponic marijuana grow houses throughout South Florida involving more than 1,000 marijuana plants. In 2009, a large quantity of marijuana was stolen from the group's operation. Believing a particular person was responsible for the theft, several members of the group tracked the person down. On June 28, 2009, four men and a woman abducted this individual. During the abduction, the captured individual was shot and killed.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "21 U.S.C. § 846",
+     "18 U.S.C. § 1956",
+     "18 U.S.C. § 1201"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/b1a9a7f8-ec98-4b42-8fb8-7c96a7d99a70.json",
+   "source_date": 1360929600,
+   "id": "doj_159",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man conspired with associates to steal mail, manufacture fake identification cards, forge checks, and create fake prescriptions. On January 21, 2014, he used a fake identification card to buy a gun from a licensed dealer in Anderson, South Carolina, even though previous felony convictions prohibited him from owning one. Four days later, law enforcement searched a vehicle driven by the man and his associates and found the fake prescriptions, several fake identification cards, and real identification materials.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/868d3454-902c-4b9e-b989-31cc4ca664c8.json",
+   "source_date": 1442836800,
+   "id": "doj_160",
+   "split": "test"
+  },
+  {
+   "scenario": "A woman working as a bookkeeper at an accounting firm handled daily bill paying and accounting for a restaurant client. In August 2018, she formed her own company and opened a credit union account in its name. She used the restaurant's accounting software to issue unauthorized checks totaling approximately $32,000 to her company, stamped them with the restaurant owner's electronic signature, and then deleted about 31 check entries from the software. She deposited the money into her company's account and spent it on personal purchases at retail stores and nail spas. When the restaurant owner questioned a suspicious check on December 30, 2018, she sent an email containing false statements to hide what she had done.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6041b6de-e656-4ee0-a3eb-68a343f03241.json",
+   "source_date": 1578484800,
+   "id": "doj_161",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 30-year-old cruise line employee was at the Erato Street Cruise Terminal in New Orleans in July 2024. While there, federal agents searched him and discovered that he had sexually explicit images and videos of children in his possession. The agents subsequently took him into custody at the terminal.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2252"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/157b6de6-805c-4ef5-8c35-c194c412b2e9.json",
+   "source_date": 1748520000,
+   "id": "doj_162",
+   "split": "test"
+  },
+  {
+   "scenario": "On or about March 23, 2014, a woman left Indian country in eastern Oklahoma to find another person. She intended to injure, harass, intimidate, and place this person under surveillance. During and as a result of her travel, she engaged in conduct that caused the victim serious physical injury and substantial emotional distress. Her actions also placed the victim in reasonable fear of serious physical injury.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2261A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/e0c33dcc-ce8f-48eb-bed2-f5614786ddc7.json",
+   "source_date": 1412856000,
+   "id": "doj_163",
+   "split": "dev"
+  },
+  {
+   "scenario": "From September 2008 until August 2011, a North Carolina man was involved with more than 47 kilograms of cocaine, over 12 kilograms of crystal methamphetamine, and 140 grams of methamphetamine. He agreed with others to make, distribute, and possess these substances with the intent to sell them. Additionally, he held firearms to assist in his drug-selling activities.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 846",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/738ecd39-44df-41f1-8f8b-bccb1980b408.json",
+   "source_date": 1370433600,
+   "id": "doj_164",
+   "split": "test"
+  },
+  {
+   "scenario": "In May 2021, a man stored large quantities of drugs at his house in Chula Vista. He shipped these substances to distributors across the country using a commercial package delivery service. Law enforcement officers seized about 108.2 pounds of fentanyl, seven kilograms of cocaine, four kilograms of fentanyl analogue, and 1.8 kilograms of methamphetamine from him. The officers also recovered packaging materials and GPS tracking devices from his possession.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f2012e14-24a6-4aa0-9464-eacf81c8e978.json",
+   "source_date": 1638360000,
+   "id": "doj_165",
+   "split": "dev"
+  },
+  {
+   "scenario": "On March 15, 2021, a man drove his vehicle to an army reserve station in Pewaukee, Wisconsin. He exited the vehicle and pointed what looked like a rifle at two uniformed servicemen in the parking lot while shouting, \"This is for America.\" The man then fired the weapon, which was actually a paintball gun, directly at the two men. When the paintball gun jammed, the servicemen tackled him to the ground. Both servicemen initially believed the weapon was a real firearm and feared the man was trying to kill them.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1389"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6a7b2baa-40b7-43a8-a155-f0051f66ed60.json",
+   "source_date": 1629288000,
+   "id": "doj_166",
+   "split": "test"
+  },
+  {
+   "scenario": "On August 14, 2017, postal inspectors intercepted a package containing 23 grams of 95% pure methamphetamine. Law enforcement replaced the drugs with a fake product and carried out a controlled delivery. A 64-year-old man attempted to accept the package. After he was taken into custody, the man admitted that a friend in California had mailed him the drugs and that he planned to sell them in Guam.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/8e6524b8-0c62-4597-b8c3-e510a7dd0dea.json",
+   "source_date": 1721044800,
+   "id": "doj_167",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man organized boat trips to secretly move people from Saipan to Guam by water to bypass airport border inspections. On June 22, 2023, he and an accomplice each captained a vessel on an overnight, 120-mile trip carrying 21 Chinese citizens, each of whom paid about $4,500. Two other men served as crew members on the boats, and one of them also stored the vessels at his home. The group dropped the passengers off in Guam and was stopped by authorities on their return trip. The leader of the operation made at least $80,000 from this single voyage.",
+   "expected_statutes": {
+    "primary": [
+     "8 U.S.C. § 1324"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/0267bc95-3a87-4a31-8a28-3ed99abb538c.json",
+   "source_date": 1763726400,
+   "id": "doj_168",
+   "split": "test"
+  },
+  {
+   "scenario": "A woman living in New Orleans collected government benefits that were issued to her deceased relative. She took these payments starting in December 2010 and continued doing so through 2020. In total, she received approximately $61,324 in funds that she was not entitled to receive.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 641"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4249412b-81cf-4968-b325-93cd29944c0f.json",
+   "source_date": 1636977600,
+   "id": "doj_169",
+   "split": "dev"
+  },
+  {
+   "scenario": "A woman filed documents seeking to erase $308,249 in debts. In her filings, she stated that nobody owed her money, even though she held a 50% interest in a $150,000 promissory note. She also claimed she had no other income or property transfers in the previous two years, despite having received over $500,000 from selling properties in San Francisco and New York. Additionally, she denied giving money to relatives in the year before filing, even though she had sent $200,000 to her daughter just months earlier. Finally, she denied owning unlisted real estate, but she had bought a home in New York for $385,000 shortly after submitting her petition in San Francisco.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 152"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/29504096-bbd8-4294-8758-999eccdfeb5d.json",
+   "source_date": 1377086400,
+   "id": "doj_170",
+   "split": "test"
+  },
+  {
+   "scenario": "A 31-year-old man left Washington to avoid arrest and traveled to Alaska to engage in commercial fishing. While trying to avoid authorities, he sent emails to people held in custody in Washington, explaining that he went to Alaska because he believed he would not be brought back. Federal marshals checked state fishing licenses and found he was living in Craig, Alaska. Officers arrested the man, who possessed a firearm and had not registered as a sex offender.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2250",
+     "18 U.S.C. § 924"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/db80a9fb-93f5-406b-8ec1-fdf87bc80438.json",
+   "source_date": 1684929600,
+   "id": "doj_171",
+   "split": "dev"
+  },
+  {
+   "scenario": "From at least 2013 through 2016, a husband and wife ran a tax preparation business in Florida where they filed tax returns containing false tax credit forms and business profit and loss forms for companies their clients did not operate. After showing clients copies of their prepared returns, the tax preparers altered the documents without the clients' knowledge to further inflate the refund amounts before submitting them to the government. The government disbursed the refunds into bank accounts controlled by the couple, who kept the inflated amounts and their fees, and occasionally kept the entire refund, including one client's full refund of approximately $12,000. When clients complained about their missing refunds, the couple ignored them or lied about the status of the money.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 286",
+     "18 U.S.C. § 287"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/7ef303f0-5a57-4a69-a234-a1d3022a8218.json",
+   "source_date": 1523361600,
+   "id": "doj_172",
+   "split": "test"
+  },
+  {
+   "scenario": "Between 2012 and 2017, a business chief financial officer and his partner collected about $2.8 million from over 20 investors by promising returns between 12% and 36% with little to no risk. They issued promissory notes and gave some investors unrecorded property mortgages, falsely claiming the funds were backed by a profitable real estate company when it actually had unpaid taxes and heavy debt. Instead of buying and rehabilitating real estate as promised, they commingled the money and used it to pay older investors, cover payroll for related businesses, reduce debts, pay legal fees and back taxes, and take personal withdrawals. When payments became due, the partners requested extensions, asked current investors for more money, and looked for new investors, ultimately returning less than $400,000 to the investors and wiping out retirement funds.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1cef3e87-ab27-4d27-9c48-b5a1259b26d1.json",
+   "source_date": 1653048000,
+   "id": "doj_173",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 27-year-old man helped another person ship methamphetamine to Guam for a third man. A 33-year-old man received two Express Mail packages connected to the distribution of methamphetamine. A 49-year-old woman used and sold methamphetamine on Guam. She also received a shipment of methamphetamine on behalf of the same man who received the first shipment.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/3aaae943-6467-4715-8221-7e6110e8a878.json",
+   "source_date": 1404388800,
+   "id": "doj_174",
+   "split": "test"
+  },
+  {
+   "scenario": "On February 29, 2024, sheriff's deputies conducted a traffic stop on a vehicle driven by a 44-year-old man who was the sole occupant. After officers smelled marijuana coming from inside the vehicle, they detained the man and conducted a search. Inside the vehicle, officers found four firearms, ammunition, a scale, drug-related paraphernalia, and quantities of methamphetamine, marijuana, heroin, and cocaine. At the time of this stop, the man had a prior 2006 federal drug conviction.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 924",
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1cc030b7-e569-4ae3-b40c-3d7a6fbf8610.json",
+   "source_date": 1748520000,
+   "id": "doj_175",
+   "split": "dev"
+  },
+  {
+   "scenario": "On June 15, 2022, police officers surveilled a hotel on Gause Boulevard in Slidell, Louisiana, and approached a room registered to a man previously convicted of a felony. When a woman opened the door, officers smelled marijuana, saw the man standing in the doorway reaching into his pocket, and conducted a sweep of the room. During a search of the room, officers found and seized a digital scale, marijuana, about 122 grams of methamphetamine, and a firearm. The man later gave both written and verbal statements admitting that the drugs, scale, and gun belonged to him.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841",
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/fa777d45-dd9b-4822-a78c-35b94ff41689.json",
+   "source_date": 1721044800,
+   "id": "doj_176",
+   "split": "test"
+  },
+  {
+   "scenario": "A 31-year-old man had previously been convicted of a crime that carried a punishment of over a year in prison. On October 25, 2016, in South Carolina, this man had 9mm ammunition in his possession. This ammunition had previously been shipped and transported across state or foreign lines. In early December 2016, authorities arrested him, and he has been held in custody without bond since that time.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5359efe8-5a17-4ead-be1a-470da9c1ca2e.json",
+   "source_date": 1481803200,
+   "id": "doj_177",
+   "split": "dev"
+  },
+  {
+   "scenario": "A border inspector accepted money to allow vehicles carrying unauthorized immigrants and over 30,000 kilograms of marijuana across the Mexican border into the United States. Working at the San Ysidro and Otay Mesa inspection crossings, the man volunteered for overtime and used a beeper code system to inform smugglers which lane he was operating. Over several years, he waved cars, vans, and tractor-trailers through his inspection lanes without conducting checks. In 2002, one of the vehicles carrying nearly three tons of marijuana was caught in his assigned lane, and he sat in his booth without attempting to stop the occupants as they fled. An accomplice, who was a financial adviser, discussed methods to hide the received money and used the inspector's assistance to bring his girlfriend across the border on two occasions.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/76754633-8f33-4955-89d1-df5796badd7e.json",
+   "source_date": 1395662400,
+   "id": "doj_178",
+   "split": "test"
+  },
+  {
+   "scenario": "In April 2021, a 34-year-old New Orleans man worked with three other men and additional individuals to run an operation distributing heroin. On June 22, 2021, one of the associates mailed a package containing 485 grams of heroin from California to New Orleans, intending for the 34-year-old man to receive it. Law enforcement officers intercepted and seized the package before it reached him.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f844e21c-61cd-4dd6-a369-9552079368dc.json",
+   "source_date": 1729771200,
+   "id": "doj_179",
+   "split": "dev"
+  },
+  {
+   "scenario": "In 2008, a general contractor won an approximately $192 million contract from a state transit authority to perform repair and replacement work on a bridge connecting the Bronx and Queens. To meet required participation goals for minority-owned businesses, a regional manager at the contractor arranged to buy structural steel from non-qualifying suppliers but route the orders through a certified minority-owned business. The contractor took purchase order information from an actual supplier, placed it onto the letterhead of the minority-owned business, and submitted the orders to the steel manufacturer. The contractor then submitted utilization and compliance reports falsely claiming the minority-owned business supplied the steel and received the funds, when the business performed no meaningful work and received only a small fraction of the money. In November 2009, the regional manager and others at the contractor also sought to replicate this pass-through method on a federally funded ferry terminal project in Staten Island.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5f93c39c-a085-426a-a133-22a00d74b8cf.json",
+   "source_date": 1411732800,
+   "id": "doj_180",
+   "split": "test"
+  },
+  {
+   "scenario": "A man used several aliases and claimed he had contacts at major technology companies who could get him good deals on merchandise. He made agreements with businesses and individuals to buy or sell telecommunications and computer equipment, despite having no intention or ability to provide the items. In one instance, he convinced a company to wire him nearly $100,000 for computer equipment that he never intended to deliver. After receiving payments from buyers or merchandise from sellers, he kept the money and goods, refused to return them, and gave various excuses. In total, his actions resulted in approximately $468,910 in losses to his victims.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/96cdaa9f-d082-48c9-9f31-d5e9a698cb6f.json",
+   "source_date": 1458216000,
+   "id": "doj_181",
+   "split": "dev"
+  },
+  {
+   "scenario": "In January 2023, sheriff's deputies pulled over a man during a traffic stop. The man abandoned his vehicle and tried to run away. After a brief physical struggle, the deputies caught and detained him. Officers then searched the vehicle and discovered a firearm inside the driver's side door compartment. The man had prior convictions on his record.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/cf504c41-a315-4122-920a-4ee0433ee6f7.json",
+   "source_date": 1748520000,
+   "id": "doj_182",
+   "split": "test"
+  },
+  {
+   "scenario": "A university board chairman tried to steer a 2011 homecoming concert promotion contract to his friend and former roommate in exchange for a kickback. The chairman and three associates also took and kept government grant money that was supposed to fund a diaper plant to create jobs in Marion County. In addition, the chairman took government money from a 10 million dollar grant intended for a housing development project. Finally, the chairman used his position to push university officials to buy a parcel of land from his business partner, who agreed to give him a ninety-thousand-dollar sport utility vehicle as a kickback.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1962"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/09c112b3-d32c-4c56-b037-19bc13c0b4ba.json",
+   "source_date": 1404388800,
+   "id": "doj_183",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 33-year-old man communicated with someone he believed to be a 12-year-old girl. He then attempted to meet this person in Anchorage. Law enforcement arrested him near a park on July 25. He also possessed sexually explicit images of children.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2251",
+     "18 U.S.C. § 2422",
+     "18 U.S.C. § 2251A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/f8582738-7b24-427a-a9d8-a985e40ffbb8.json",
+   "source_date": 1692273600,
+   "id": "doj_185",
+   "split": "dev"
+  },
+  {
+   "scenario": "On June 19, 2014, a man displayed a firearm in Hialeah, threatened to kill the occupants of a car, and stole the vehicle. Days later, police caught the same man running through private property with a gun in Miami-Dade County. On July 14, 2014, that man and an accomplice pulled guns on a couple in Hialeah, ordered them out of their car, and stole it. Hours later, the two men used that stolen car to drive to a residential neighborhood in Hollywood, Florida, where the accomplice pointed a gun at a mother, took her purse and keys, and stole her car just as she pulled her child out. Police later saw the first man driving the mother's stolen vehicle in Miami-Dade County.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 922"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/dc9e801f-a4c2-4765-a384-ef7919d8f78f.json",
+   "source_date": 1436443200,
+   "id": "doj_186",
+   "split": "test"
+  },
+  {
+   "scenario": "A 26-year-old man and a 25-year-old woman from Miami used stolen identities to file fake claims for retirement income benefits with the government. Through this scheme, they obtained $81,124.90 in benefit payments.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/03fc3a6f-195a-406b-845c-265edc4a466b.json",
+   "source_date": 1445515200,
+   "id": "doj_187",
+   "split": "dev"
+  },
+  {
+   "scenario": "A 28-year-old woman spoke with federal agents about where she was during the evening of March 29, 2024. During that conversation, she provided false and fictitious statements regarding her whereabouts. She subsequently appeared before a federal judge in Puerto Rico.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/80cd5ded-8b55-4521-b057-16930143b29d.json",
+   "source_date": 1778241600,
+   "id": "doj_188",
+   "split": "test"
+  },
+  {
+   "scenario": "In July 2005, a man sexually molested a 13-year-old girl in Indiana. After being released from an Indiana prison, he went to Florida in 2008 without registering his address with authorities in either state, resulting in his return to an Indiana jail. Following his release in June 2011, he ran away from Indiana and moved to Palm Beach County, Florida, without providing his address to police in either location. Local sheriff's deputies arrested him in Florida on September 6, 2012. After his arrest, the man admitted that he fled Indiana without registering because of active warrants and failed to register in Florida despite knowing he was required to do so.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 2250"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/1b3fa7a6-9b5c-4f8a-b204-28a625a1a556.json",
+   "source_date": 1360929600,
+   "id": "doj_189",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man and a woman met with an informant in Florida to arrange a plan to provide stolen personal information to be used for filing false federal tax returns. Under their agreement, the informant was supposed to file the returns and receive refund checks, while the man and woman would cash the checks, keep 70 percent of the money, and give 30 percent to the informant. After the informant paid them $5,000 up front, the pair provided lists containing the names, birth dates, and Social Security numbers of over 500 individuals. Another man obtained this personal information from an employee who had access to client files and allowed him to copy information from those files. Officers stopped the second man when he met with the first man to collect proceeds from the scheme.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1029",
+     "18 U.S.C. § 1028A"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/9e8a9818-65db-4aee-ba5e-163227d18c9b.json",
+   "source_date": 1434110400,
+   "id": "doj_190",
+   "split": "test"
+  },
+  {
+   "scenario": "A 26-year-old police officer was working on duty at a municipal police department. While at the department, he forced an arrestee who was in custody inside a holding cell to lick urine off the floor.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 242"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/5e6eb533-92d0-428c-baee-9dad83c9be5e.json",
+   "source_date": 1710417600,
+   "id": "doj_191",
+   "split": "dev"
+  },
+  {
+   "scenario": "Two tax preparation business owners and their associates recruited knowing participants and unknowing victims to put businesses, bank accounts, and electronic filing identification numbers in their names. Using personal identifying information belonging to other people, including deceased individuals, the group prepared and submitted approximately $35 million in false income tax returns to the government. The government paid out approximately $14 million based on these filings. The group intercepted these funds through government checks and refund loan checks sent to addresses and bank accounts they controlled. The two business owners then cashed and processed these refund checks through their respective businesses and other locations.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 371",
+     "18 U.S.C. § 1343",
+     "18 U.S.C. § 1028A",
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/55b1381b-9637-45ef-a338-d21051abe41b.json",
+   "source_date": 1404734400,
+   "id": "doj_192",
+   "split": "test"
+  },
+  {
+   "scenario": "Starting in 2001, a military officer accepted at least $50,000 worth of luxury goods, fine dining, nightclub parties, and prostitutes from a foreign defense contractor who provided ship supplies and services. In exchange, the officer carried out official acts for the contractor, including providing classified schedules of military ship port visits. To hide these activities, the officer used a fake name, a sham email address, and coded language when communicating with the contractor. The officer also concealed this relationship by lying on his security clearance application forms.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1001"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/10102256-f5e1-4f7e-bef1-298b6260ea34.json",
+   "source_date": 1505217600,
+   "id": "doj_193",
+   "split": "dev"
+  },
+  {
+   "scenario": "From 2011 to 2013, a man operated a video poker business that placed gambling machines in gas stations, liquor stores, and party shops across South Carolina. Customers paid fees to play games of chance like poker, blackjack, and keno on the machines, and store owners paid out cash for their winnings. Over a two-year period, the business brought in well over one million dollars. During this time, the man did not pay any taxes while members of his family received government healthcare benefits.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1955",
+     "26 U.S.C. § 7201",
+     "26 U.S.C. § 7203"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/dd378cca-05d4-480a-94ae-5397568094a8.json",
+   "source_date": 1456315200,
+   "id": "doj_194",
+   "split": "test"
+  },
+  {
+   "scenario": "A defense contractor and its president submitted claims to the Department of Defense for labor expenses that were never incurred. During a 2006 government audit, the president fabricated two time cards stating that his daughter had performed work on a government contract when she had not. The company also claimed and submitted false, inflated salary expenses for other family members who had not performed the work claimed. The government relied on these false labor figures to calculate payments to the contractor across approximately 44 defense contracts. The contractor and the president's estate paid $300,000 to resolve the matter.",
+   "expected_statutes": {
+    "primary": [
+     "31 U.S.C. § 3730"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/4e5d5300-8068-49a1-b4de-9ab1888e29d0.json",
+   "source_date": 1370347200,
+   "id": "doj_195",
+   "split": "dev"
+  },
+  {
+   "scenario": "A man belonged to a local street group operating primarily in Oceanside, promoting the group by wearing its colors, making its hand signs, and posting on social media. Between October 2014 and May 2015, he sold gram quantities of methamphetamine at a hotel in Oceanside as well as other locations in Vista and San Diego. Through his participation with eleven other individuals, the group distributed between 150 and 500 grams of methamphetamine across the county. The overall group also engaged in sex trafficking, drug trafficking, and violent acts.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1962",
+     "18 U.S.C. § 1963"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/26f5557b-63a8-46b6-b1b5-e3b0c8a6fb25.json",
+   "source_date": 1549368000,
+   "id": "doj_196",
+   "split": "test"
+  },
+  {
+   "scenario": "A 39-year-old man had tramadol mailed to his home in LaPlace, Louisiana, from Singapore on multiple occasions. Law enforcement officers executed a search warrant at his residence and seized 800 dosage units of the drug. The man worked with others to distribute the tramadol and distributed the pills himself.",
+   "expected_statutes": {
+    "primary": [
+     "21 U.S.C. § 841"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/6c902eda-81ac-4f32-9857-35c90fdf0a65.json",
+   "source_date": 1678104000,
+   "id": "doj_198",
+   "split": "test"
+  },
+  {
+   "scenario": "A 37-year-old man bought 91 postal money orders totaling $33,072.68. He paid for these money orders using checks drawn on closed checking accounts. The postal service was left with the loss from these bad checks.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 641"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/c78e45e8-3b49-4c7a-8d65-a7fcae4a4ce5.json",
+   "source_date": 1370347200,
+   "id": "doj_199",
+   "split": "dev"
+  },
+  {
+   "scenario": "Between June 2005 and May 2008, a woman recruited several individuals to submit falsified mortgage loan and home equity applications for properties in San Diego and Orange Counties. She provided fake income and employment documents, and an associate allowed these applicants to claim ownership of his bank account so they could inflate their assets on the paperwork. A former notary public also notarized the applicants' signatures on the false forms, and the associate transferred proceeds from the transactions back to the woman. Although the woman promised to resell the properties for a quick profit, she instead took the equity from the homes for her own benefit. Through these methods, lenders funded over 80 loans totaling more than $24 million, which eventually went into default and caused about 28 properties to be foreclosed, resulting in over $6 million in losses to financial institutions and individuals.",
+   "expected_statutes": {
+    "primary": [
+     "18 U.S.C. § 1349",
+     "18 U.S.C. § 1343"
+    ],
+    "secondary": []
+   },
+   "source_url": "https://www.justice.gov/api/v1/press_releases/60a76bbe-ea94-4880-8f50-ac5f0b991d48.json",
+   "source_date": 1411732800,
+   "id": "doj_200",
+   "split": "test"
+  }
+ ]
+}

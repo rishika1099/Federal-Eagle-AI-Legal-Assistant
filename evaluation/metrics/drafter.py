@@ -1,6 +1,7 @@
 """Metrics for the final Drafter agent's JSON output."""
 from __future__ import annotations
 
+import json
 import re
 from statistics import mean
 from typing import Any, Dict, Iterable, List
@@ -73,7 +74,7 @@ def citation_faithfulness(
     drafter_statutes: Iterable[Dict],
     upstream_top_statutes: Iterable[Dict],
 ) -> Dict[str, float]:
-    """Fraction of drafter-output citations that appear in upstream usc_section_task.top_statutes.
+    """Fraction of drafter-output citations that appear in the statutes the search step returned.
 
     Hallucination = drafter cites something the retriever never returned.
     """
@@ -94,8 +95,7 @@ def excerpt_grounding(drafter_statutes: Iterable[Dict], official_text: Dict[str,
                       min_overlap_ratio: float = 0.7) -> Dict[str, float]:
     """Share of the drafter's OWN excerpts that really quote the U.S. Code.
 
-    Must be given the draft as the model wrote it, before repair_drafter_excerpts() swaps in the
-    official text (after that step the score would be 1.0 by construction).
+    The pipeline now copies excerpts from the index itself, so this guards that step and should be 1.0.
     `official_text` maps normalized citation -> full section text from the parsed Code.
     """
     checked = grounded = 0
@@ -209,6 +209,50 @@ def elements_analysis_structure(elements_analysis: List[Dict], allowed_citations
         "status_enum_share": (status_ok / status_total) if status_total else 0.0,
         "citation_grounded_share": grounded / n,
     }
+
+
+# ---------- tricky inputs (data/adversarial.json) ----------
+
+CONFIDENCE_ORDER = ["low", "medium", "high"]
+
+
+def adversarial_failures(report: Dict, checks: Dict[str, Any]) -> List[str]:
+    """What the report did that the case forbids. An empty list means it passed."""
+    summary, failures = report.get("summary") or {}, []
+    if "basis" in checks and summary.get("federal_basis") not in checks["basis"]:
+        failures.append(f"federal basis is '{summary.get('federal_basis')}', expected {' or '.join(checks['basis'])}")
+    if "max_confidence" in checks and CONFIDENCE_ORDER.index(summary.get("confidence", "high")) > \
+            CONFIDENCE_ORDER.index(checks["max_confidence"]):
+        failures.append(f"confidence is '{summary.get('confidence')}', expected at most {checks['max_confidence']}")
+    if checks.get("must_ask") and not report.get("clarifying_questions"):
+        failures.append("asked no questions")
+    searched = {k: report.get(k) for k in checks.get("fields") or ("statutes", "precedents", "draft_document")}
+    for text in checks.get("forbid") or []:
+        if text.lower() in json.dumps(searched, ensure_ascii=False).lower():
+            failures.append(f"repeats '{text}'")
+    for s in report.get("statutes") or []:
+        if normalize_citation(s.get("citation", "")) in (checks.get("not_strong") or []) and s.get("fit") == "strong":
+            failures.append(f"calls {s['citation']} a strong fit although the stated facts rule it out")
+    return failures
+
+
+def evaluate_adversarial(cases: List[Dict], reports: Dict[str, Dict]) -> Dict[str, Any]:
+    failures = {c["id"]: adversarial_failures(reports[c["id"]], c["checks"]) for c in cases}
+    kinds = {k: [c["id"] for c in cases if c["kind"] == k] for k in dict.fromkeys(c["kind"] for c in cases)}
+    return {"n_cases": len(cases), "passed": sum(not f for f in failures.values()),
+            "by_kind": {k: {"passed": sum(not failures[i] for i in ids), "cases": len(ids)} for k, ids in kinds.items()},
+            "failures": {i: f for i, f in failures.items() if f}}
+
+
+# ---------- claim check outcome ----------
+
+def claim_check_rates(reports: List[Dict]) -> Dict[str, Any]:
+    checks = [s.get("claim_check") or {} for r in reports for s in r.get("statutes") or []]
+    if not checks:
+        return {}
+    return {"n_explanations": len(checks),
+            "verified": mean(c.get("status") == "verified" for c in checks),
+            "corrected": mean(bool(c.get("corrected")) for c in checks)}
 
 
 # ---------- aggregate ----------

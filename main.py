@@ -1,35 +1,25 @@
 # main.py
-from dotenv import load_dotenv
-from crew import legal_assistant_crew
+import json
 import sys
+
+from dotenv import load_dotenv
 
 load_dotenv()
 
+from crew import analyze
 
-def run(user_input: str, case_name: str = "Legal Case"):
-    """Run legal analysis on the given input."""
-    print("\n")
-    print(f"ANALYZING: {case_name.upper()}")
-    print("\n")
-    print(f"Scenario: {user_input}")
-    print("\n")
-    
+
+def run(user_input: str, case_name: str = "Legal Case", precedents: bool = True):
+    """Run one analysis in the terminal and print the report."""
+    print(f"\nANALYZING: {case_name.upper()}\n\nScenario: {user_input}\n")
     try:
-        result = legal_assistant_crew.kickoff(inputs={"user_input": user_input})
-        
-        print("\n")
-        print("ANALYSIS COMPLETE")
-        print("\n")
-        print(result.raw)
-        print("\n")
-        
-        return result
-        
+        report = analyze(user_input, precedents, on_stage=lambda name, output: print(f"  finished: {name}", flush=True))
     except Exception as e:
-        print(f"\nError during analysis: {str(e)}\n")
-        import traceback
-        traceback.print_exc()
+        print(f"\nError during analysis: {e}\n")
         return None
+    print("\nANALYSIS COMPLETE\n")
+    print(json.dumps(report["drafter"], indent=2, ensure_ascii=False))
+    return report["drafter"]
 
 
 # Test cases
@@ -113,20 +103,22 @@ TEST_CASES = {
 
 
 def main():
-    """Main entry point with test case selection."""
-    
+    """Main entry point with test case selection. Add --no-precedents to skip the case law search."""
+    precedents = "--no-precedents" not in sys.argv
+    sys.argv = [a for a in sys.argv if a != "--no-precedents"]
+
     if len(sys.argv) > 1:
         # Run specific test case from command line
         case_key = sys.argv[1].lower()
         if case_key in TEST_CASES:
             test_case = TEST_CASES[case_key]
-            run(test_case["scenario"], test_case["name"])
+            run(test_case["scenario"], test_case["name"], precedents)
         elif sys.argv[1] == "all":
             # Run all test cases
             print("\nRunning all test cases...\n")
             for case_key, test_case in TEST_CASES.items():
                 print(f"\n\nTest Case: {case_key}")
-                run(test_case["scenario"], test_case["name"])
+                run(test_case["scenario"], test_case["name"], precedents)
                 print("\n" + "Next case..." + "\n")
         else:
             print(f"Unknown test case: {case_key}")
@@ -141,7 +133,7 @@ def main():
         print("Or use 'python main.py all' to run all test cases")
         print("\n")
         
-        run(default_case["scenario"], default_case["name"])
+        run(default_case["scenario"], default_case["name"], precedents)
 
 
 if __name__ == "__main__":

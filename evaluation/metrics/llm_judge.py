@@ -1,7 +1,7 @@
 """LLM-judged quality of the final draft (RAGAS-style questions, asked to a model).
 
-Runs on the same model as the pipeline (FEDERAL_EAGLE_MODEL), so treat it as a consistency check:
-a model grading its own family's output tends to be lenient. It is not a legal review.
+Runs on FEDERAL_EAGLE_JUDGE_MODEL, by default an OpenAI model grading a Gemini pipeline, because a model
+grading its own family's output tends to be lenient. It is not a legal review.
 """
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from typing import Dict, List, Sequence
 
 
 def _ask_json(system: str, user: str) -> dict:
-    from tools.reliability import generate_json
-    return generate_json(f"{system}\n\n{user}", stage="llm_judge")
+    from tools.reliability import generate_json, judge_model
+    return generate_json(f"{system}\n\n{user}", stage="llm_judge", model=judge_model(), backup_after_s=60)
 
 
 # ---------------------------------------------------------------------------

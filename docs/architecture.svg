@@ -1,83 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" role="img" aria-labelledby="federal-eagle-ai-legal-assistant-title federal-eagle-ai-legal-assistant-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-labelledby="federal-eagle-ai-legal-assistant-title federal-eagle-ai-legal-assistant-desc">
 <title id="federal-eagle-ai-legal-assistant-title">Federal Eagle architecture</title>
-<desc id="federal-eagle-ai-legal-assistant-desc">Four agents run in order. Intake turns the story into facts and four to six search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Precedent search uses Tavily on trusted legal sites. The drafter writes the analysis. Plain code then looks up every citation and replaces each quote with the official text before the Streamlit app shows it.</desc>
+<desc id="federal-eagle-ai-legal-assistant-desc">Intake turns the story into facts and five to ten search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Three jobs then run at the same time: a legal analysis, a draft document, and an optional precedent search on trusted legal sites. A claim check requires an exact quote for every statement in the analysis, and plain code confirms each quote. The Streamlit app shows the finished report. A background worker saves every step, so an interrupted run continues where it stopped.</desc>
 <defs>
 <marker id="federal-eagle-ai-legal-assistant-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6f6a62"/></marker>
 <marker id="federal-eagle-ai-legal-assistant-link" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3f6c8c"/></marker>
 <marker id="federal-eagle-ai-legal-assistant-accent" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b5543a"/></marker>
 </defs>
-<rect width="960" height="364" rx="10" fill="#f4f0e8"/>
-<rect x="200" y="32" width="752" height="100" rx="8" fill="rgba(30,28,25,0.025)" stroke="rgba(30,28,25,0.16)" stroke-width="0.8" stroke-dasharray="4,3"/>
-<rect x="212" y="26" width="162" height="12" rx="2" fill="#f4f0e8"/>
-<text x="216" y="35" fill="#8c857b" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">CREWAI · FOUR AGENTS IN ORDER</text>
-<path d="M168,84 L216,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M360,84 L408,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M552,84 L600,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M744,84 L792,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M480,116 L480,202" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M672,116 L672,202" fill="none" stroke="#3f6c8c" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-link)"/>
-<path d="M864,116 L864,202" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<path d="M864,266 L864,294 L96,294 L96,266" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
-<rect x="488" y="153" width="41" height="12" rx="2" fill="#f4f0e8"/>
-<text x="508.32" y="162" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SEARCH</text>
-<rect x="680" y="153" width="41" height="12" rx="2" fill="#f4f0e8"/>
-<text x="700.32" y="162" fill="#3f6c8c" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SEARCH</text>
-<rect x="438" y="276" width="84" height="12" rx="2" fill="#f4f0e8"/>
-<text x="480" y="285" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">CHECKED REPORT</text>
-<rect x="24" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
-<rect x="36" y="62" width="29" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
-<text x="40" y="71" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">USER</text>
-<text x="36" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Describe the case</text>
-<text x="36" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">free text</text>
-<rect x="216" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<rect x="228" y="62" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
-<text x="232" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 1</text>
-<text x="228" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Intake</text>
-<text x="228" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">facts + queries</text>
-<rect x="408" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<rect x="420" y="62" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
-<text x="424" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 2</text>
-<text x="420" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find statutes</text>
-<text x="420" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">search, then rerank</text>
-<rect x="600" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<rect x="612" y="62" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
-<text x="616" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 3</text>
-<text x="612" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find precedents</text>
-<text x="612" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">up to 3 cases</text>
-<rect x="792" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<rect x="804" y="62" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
-<text x="808" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 4</text>
-<text x="804" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Draft the analysis</text>
-<text x="804" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">elements + document</text>
-<rect x="408" y="202" width="144" height="64" rx="6" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
-<rect x="420" y="212" width="98" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
-<text x="424" y="221" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">CHROMADB + SQLITE</text>
-<text x="420" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">U.S. Code sections</text>
-<text x="420" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">53 titles + keywords</text>
-<rect x="600" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#3f6c8c" stroke-width="1"/>
-<rect x="612" y="212" width="40" height="12" rx="2" fill="none" stroke="#3f6c8c" stroke-width="0.8"/>
-<text x="616" y="221" fill="#3f6c8c" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">TAVILY</text>
-<text x="612" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Legal websites</text>
-<text x="612" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">trusted sites only</text>
-<rect x="792" y="202" width="144" height="64" rx="6" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
-<rect x="804" y="212" width="61" height="12" rx="2" fill="none" stroke="#b5543a" stroke-width="0.8"/>
-<text x="808" y="221" fill="#b5543a" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">PLAIN CODE</text>
-<text x="804" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Check citations</text>
-<text x="804" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">official text only</text>
-<rect x="24" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
-<rect x="36" y="212" width="56" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
-<text x="40" y="221" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">STREAMLIT</text>
-<text x="36" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Report + draft</text>
-<text x="36" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Word or text export</text>
-<line x1="24" y1="324" x2="936" y2="324" stroke="rgba(30,28,25,0.12)" stroke-width="0.8"/>
-<rect x="24" y="340" width="16" height="10" rx="2" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
-<text x="48" y="348" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">FOCAL: THE CITATION CHECK</text>
-<rect x="212" y="340" width="16" height="10" rx="2" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<text x="236" y="348" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">STEP</text>
-<rect x="282" y="340" width="16" height="10" rx="2" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
-<text x="306" y="348" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">INPUT / OUTPUT</text>
-<rect x="408" y="340" width="16" height="10" rx="2" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
-<text x="432" y="348" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">DATA STORE</text>
-<rect x="512" y="340" width="16" height="10" rx="2" fill="#fffdf9" stroke="#3f6c8c" stroke-width="1"/>
-<text x="536" y="348" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">OUTSIDE SERVICE</text>
+<rect width="960" height="456" rx="10" fill="#f4f0e8"/>
+<rect x="588" y="28" width="168" height="268" rx="8" fill="rgba(30,28,25,0.025)" stroke="rgba(30,28,25,0.16)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<rect x="600" y="22" width="93" height="12" rx="2" fill="#f4f0e8"/>
+<text x="604" y="31" fill="#8c857b" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AT THE SAME TIME</text>
+<path d="M168,160 L216,160" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M360,160 L408,160" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M552,160 L600,160" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M576,160 L576,76 L600,76" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M576,160 L576,248 L600,248" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M744,76 L792,76" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M864,108 L864,128" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M744,160 L792,160" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M744,248 L864,248 L864,192" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M480,192 L480,320" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-arrow)"/>
+<path d="M672,280 L672,320" fill="none" stroke="#3f6c8c" stroke-width="1.2" marker-end="url(#federal-eagle-ai-legal-assistant-link)"/>
+<rect x="488" y="253" width="40" height="12" rx="2" fill="#f4f0e8"/>
+<text x="507.9" y="262" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SEARCH</text>
+<rect x="680" y="300" width="40" height="12" rx="2" fill="#f4f0e8"/>
+<text x="699.9" y="309" fill="#3f6c8c" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SEARCH</text>
+<rect x="24" y="128" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<rect x="36" y="138" width="30" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="40" y="147" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">USER</text>
+<text x="36" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Describe the case</text>
+<text x="36" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">free text</text>
+<rect x="216" y="128" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="138" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="147" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 1</text>
+<text x="228" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Intake</text>
+<text x="228" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">facts + queries</text>
+<rect x="408" y="128" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="420" y="138" width="40" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="424" y="147" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SEARCH</text>
+<text x="420" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find statutes</text>
+<text x="420" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">search, then rerank</text>
+<rect x="600" y="44" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="612" y="54" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="63" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 2</text>
+<text x="612" y="82" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Analyze each law</text>
+<text x="612" y="96" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">elements + fit</text>
+<rect x="600" y="128" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="612" y="138" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="147" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 3</text>
+<text x="612" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Draft document</text>
+<text x="612" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">memo or letter</text>
+<rect x="600" y="216" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="612" y="226" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="235" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 4</text>
+<text x="612" y="254" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find precedents</text>
+<text x="612" y="268" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">optional, up to 3</text>
+<rect x="792" y="44" width="144" height="64" rx="6" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<rect x="804" y="54" width="92" height="12" rx="2" fill="none" stroke="#b5543a" stroke-width="0.8"/>
+<text x="808" y="63" fill="#b5543a" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">LLM + PLAIN CODE</text>
+<text x="804" y="82" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Check every claim</text>
+<text x="804" y="96" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">exact quotes only</text>
+<rect x="792" y="128" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<rect x="804" y="138" width="55" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="808" y="147" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">STREAMLIT</text>
+<text x="804" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Report + draft</text>
+<text x="804" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Word or text export</text>
+<rect x="408" y="320" width="144" height="64" rx="6" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
+<rect x="420" y="330" width="97" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="424" y="339" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">CHROMADB + SQLITE</text>
+<text x="420" y="358" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">U.S. Code sections</text>
+<text x="420" y="372" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">53 titles + keywords</text>
+<rect x="600" y="320" width="144" height="64" rx="6" fill="#fffdf9" stroke="#3f6c8c" stroke-width="1"/>
+<rect x="612" y="330" width="40" height="12" rx="2" fill="none" stroke="#3f6c8c" stroke-width="0.8"/>
+<text x="616" y="339" fill="#3f6c8c" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">TAVILY</text>
+<text x="612" y="358" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Legal websites</text>
+<text x="612" y="372" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">trusted sites only</text>
+<line x1="24" y1="414" x2="936" y2="414" stroke="rgba(30,28,25,0.12)" stroke-width="0.8"/>
+<rect x="24" y="430" width="16" height="10" rx="2" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<text x="48" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">FOCAL: THE CLAIM CHECK</text>
+<rect x="193" y="430" width="16" height="10" rx="2" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<text x="217" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">STEP</text>
+<rect x="263" y="430" width="16" height="10" rx="2" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<text x="287" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">INPUT / OUTPUT</text>
+<rect x="388" y="430" width="16" height="10" rx="2" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
+<text x="412" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">DATA STORE</text>
+<rect x="491" y="430" width="16" height="10" rx="2" fill="#fffdf9" stroke="#3f6c8c" stroke-width="1"/>
+<text x="515" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">OUTSIDE SERVICE</text>
 </svg>

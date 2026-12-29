@@ -12,17 +12,21 @@ whole sections leaves the rest of the text invisible to semantic search.
 
 No statute gets special treatment here: there are no hand-written aliases.
 """
+import argparse
 import hashlib
 import json
 import os
 import shutil
 import sqlite3
+import time
 from pathlib import Path
 
 import chromadb
 import numpy as np
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
+
+from usc_parser import local_release, parse_all_usc_files, update
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 CHUNK_WORDS = 150
@@ -75,26 +79,51 @@ def build_text_store(path: Path, sections: list[dict]) -> list[tuple[int, int, s
     return chunks
 
 
-def embed_batches(chunks, cache_dir: Path, device: str | None = None, reverse: bool = False) -> None:
+def embed_batches(chunks, cache_dir: Path, known: dict[str, np.ndarray] | None = None) -> None:
     """Embed chunks batch by batch into cache_dir, skipping batches already there.
 
     An interrupted build resumes where it stopped. The cache folder is keyed by the text and the
-    model, so a changed corpus never reuses stale vectors.
+    model, so a changed corpus never reuses stale vectors. `known` holds vectors of unchanged text
+    from the previous index.
     """
-    model = SentenceTransformer(EMBED_MODEL, device=device)
+    known, model = known or {}, SentenceTransformer(EMBED_MODEL)
     if model.device.type != "cpu":
         model.half()  # about 2x faster on GPU; vectors match full precision to >0.999 cosine
     starts = range(0, len(chunks), BATCH)
-    for start in reversed(starts) if reverse else starts:
+    for start in starts:
         path = cache_dir / f"{start}.npy"
         if path.exists():
             continue
         texts = [f"{h}. {b}" for _, _, h, b in chunks[start:start + BATCH]]
-        vectors = model.encode(texts, batch_size=256, normalize_embeddings=True, show_progress_bar=False)
+        new = [t for t in texts if t not in known]
+        encoded = iter(model.encode(new, batch_size=256, normalize_embeddings=True, show_progress_bar=False)) if new else iter(())
+        vectors = np.stack([known[t] if t in known else next(encoded) for t in texts])
         partial = path.with_name(f"{start}.{os.getpid()}.partial.npy")
         np.save(partial, vectors.astype("float32"))
         partial.rename(path)
         print(f"  {model.device.type}: {len(list(cache_dir.glob('[0-9]*.npy')))}/{len(starts)} batches", flush=True)
+
+
+def previous_vectors(index_dir: Path, collection_name: str, wanted: set[str]) -> dict[str, np.ndarray]:
+    """Vectors already in the live index for text that has not changed, so an update only embeds new text."""
+    if not (index_dir / "usc_text.sqlite3").exists():
+        return {}
+    db = sqlite3.connect(f"file:{index_dir / 'usc_text.sqlite3'}?mode=ro", uri=True)
+    try:
+        model = db.execute("SELECT value FROM meta WHERE key='embed_model'").fetchone()[0]
+    except (sqlite3.OperationalError, TypeError):
+        model = EMBED_MODEL  # indexes built before the meta table existed used this same model
+    if model != EMBED_MODEL:
+        return {}
+    text_of = {str(i): f"{h}. {b}" for i, h, b in db.execute("SELECT id, heading, body FROM chunks")}
+    ids = [i for i, t in text_of.items() if t in wanted]
+    db.close()
+    collection = chromadb.PersistentClient(path=str(index_dir)).get_collection(collection_name, embedding_function=None)
+    vectors = {}
+    for start in range(0, len(ids), 5000):
+        got = collection.get(ids=ids[start:start + 5000], include=["embeddings"])
+        vectors.update({text_of[i]: np.asarray(v, dtype="float32") for i, v in zip(got["ids"], got["embeddings"])})
+    return vectors
 
 
 def cache_dir_for(chunks, out_dir: Path) -> Path:
@@ -125,10 +154,17 @@ def build_usc_vectordb():
     tmp_dir.mkdir(parents=True)
 
     chunks = build_text_store(tmp_dir / "usc_text.sqlite3", sections)
+    with sqlite3.connect(tmp_dir / "usc_text.sqlite3") as db:
+        db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
+        db.executemany("INSERT INTO meta VALUES (?,?)", [
+            ("release", local_release()), ("built", time.strftime("%Y-%m-%d")), ("embed_model", EMBED_MODEL)])
     print(f"{len(chunks)} chunks written to the BM25 index")
 
+    wanted = {f"{h}. {b}" for _, _, h, b in chunks}
+    known = previous_vectors(out_dir, collection_name, wanted)
+    print(f"{len(wanted & known.keys())} of {len(wanted)} distinct chunks are unchanged and keep their vectors")
     cache_dir = cache_dir_for(chunks, out_dir)
-    embed_batches(chunks, cache_dir)
+    embed_batches(chunks, cache_dir, known)
 
     client = chromadb.PersistentClient(path=str(tmp_dir))
     collection = client.create_collection(
@@ -141,12 +177,37 @@ def build_usc_vectordb():
     assert collection.count() == len(chunks)
     del collection, client
 
+    previous = out_dir.with_name(out_dir.name + ".previous")
     if out_dir.exists():
-        shutil.rmtree(out_dir)
+        shutil.rmtree(previous, ignore_errors=True)
+        out_dir.rename(previous)
     tmp_dir.rename(out_dir)
     shutil.rmtree(cache_dir.parent)
     print(f"Index ready in {out_dir}")
 
 
+def rollback() -> None:
+    """Swap the live index with the one it replaced."""
+    live = Path(os.getenv("PERSIST_DIRECTORY_PATH", "./chroma_db"))
+    previous, spare = live.with_name(live.name + ".previous"), live.with_name(live.name + ".swap")
+    if not previous.exists():
+        raise SystemExit("There is no previous index to go back to.")
+    live.rename(spare)
+    previous.rename(live)
+    spare.rename(previous)
+    print("The previous index is live again. Restart the app to use it.")
+
+
 if __name__ == "__main__":
-    build_usc_vectordb()
+    ap = argparse.ArgumentParser(description="Build the search index from usc_complete.json")
+    ap.add_argument("--update", action="store_true",
+                    help="first download the newest U.S. Code release, and stop if there is nothing new")
+    ap.add_argument("--rollback", action="store_true", help="go back to the previous index")
+    args = ap.parse_args()
+    load_dotenv()
+    if args.rollback:
+        rollback()
+    elif not args.update or update():
+        if args.update:
+            parse_all_usc_files(output_file=os.getenv("USC_JSON_PATH", "usc_complete.json"))
+        build_usc_vectordb()

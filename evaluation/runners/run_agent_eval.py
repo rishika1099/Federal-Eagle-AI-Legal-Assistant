@@ -17,7 +17,7 @@ from typing import Dict, List
 
 from dotenv import load_dotenv
 
-from ..metrics.intake import evaluate_intake_run, parse_loose_json
+from ..metrics.intake import evaluate_intake_run
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "evaluation" / "data"
@@ -26,24 +26,30 @@ DATASETS = {
     "original": DATA / "ground_truth.json",   # 8 cases, used while the system was tuned
     "synthetic": DATA / "synthetic.json",     # 29 LLM-written cases, used for development
     "heldout": DATA / "heldout.json",         # 50 cases, never used for tuning
+    # Real cases, labeled with the statutes prosecutors cited. Tune on doj_dev only.
+    "doj_dev": DATA / "doj.json",
+    "doj_test": DATA / "doj.json",
+    # Tricky inputs for run_e2e_eval only: local disputes, vague stories, made-up laws, prompt injection.
+    "adversarial": DATA / "adversarial.json",
 }
+SEARCH_SETS = [name for name in DATASETS if name != "adversarial"]  # the sets that have statute labels
 
 
 def load_cases(name: str) -> List[Dict]:
-    return json.loads(DATASETS[name].read_text())["cases"]
+    cases = json.loads(DATASETS[name].read_text())["cases"]
+    if name.startswith("doj_"):
+        cases = [c for c in cases if c["split"] == name.removeprefix("doj_")]
+    return cases
 
 
 def real_intake(case: Dict) -> Dict:
-    from crewai import Crew
-    from agents.case_intake_agent import case_intake_agent
+    from crew import run_task
     from tasks.case_intake_task import case_intake_task
 
-    # Copies keep parallel runs from sharing task state.
-    agent = case_intake_agent.copy()
-    task = case_intake_task.model_copy(update={"agent": agent})
-    result = Crew(agents=[agent], tasks=[task], verbose=False).kickoff(inputs={"user_input": case["scenario"]})
-    ok, parsed = parse_loose_json(result.raw)
-    return parsed if ok else {"_raw": result.raw}
+    try:
+        return run_task(case_intake_task, {"user_input": case["scenario"]}, 12)
+    except ValueError as e:  # unusable output scores zero; service errors stop the run
+        return {"_raw": str(e)}
 
 
 def main():
@@ -51,7 +57,7 @@ def main():
     from tools.reliability import llm_model
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--datasets", default=",".join(DATASETS))
+    ap.add_argument("--datasets", default=",".join(SEARCH_SETS))
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
 

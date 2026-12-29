@@ -72,9 +72,9 @@ def _guess_case_name(title: str) -> str:
 def _is_pdf(url: str) -> bool:
     return (url or "").lower().split("?")[0].endswith(".pdf")
 
-def _looks_bad(title: str, url: str, snippet: str) -> bool:
-    blob = f"{title} {url} {snippet}"
-    return bool(_BAD_HINT_RE.search(blob))
+def _looks_bad(title: str, url: str) -> bool:
+    # Not the snippet: real opinions are full of words like "motion", "petition" and "certiorari".
+    return bool(_BAD_HINT_RE.search(f"{title} {url}"))
 
 def _is_opinionish_url(url: str) -> bool:
     return bool(_OPINION_PATH_RE.search(url or ""))
@@ -144,7 +144,7 @@ def _pdf_allowed(url: str, title: str, snippet: str) -> bool:
     if _SCOTUS_DOCKETPDF_RE.search(url or ""):
         return False
 
-    if _looks_bad(title, url, snippet):
+    if _looks_bad(title, url):
         return False
 
     u = (url or "").lower()
@@ -203,7 +203,7 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
                 continue
 
             # Reject obvious commentary/non-opinion pages early
-            if _looks_bad(title, url, snippet):
+            if _looks_bad(title, url):
                 continue
 
             if not _pdf_allowed(url, title, snippet):
@@ -280,6 +280,7 @@ def _cached_or_fresh(query: str) -> list[dict]:
     params = {
         "max": int(os.getenv("TAVILY_MAX_RESULTS", "10")),
         "depth": os.getenv("TAVILY_SEARCH_DEPTH", "advanced"),
+        "filter": 2,  # raise when the filtering above changes, so old cached lists are not reused
     }
     hit = cache.get(query, params)
     if hit is not None:

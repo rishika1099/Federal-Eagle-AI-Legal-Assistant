@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import json
 import os
+import queue
+import random
+import re
 import sqlite3
 import threading
 import time
@@ -48,6 +51,60 @@ def llm_model() -> str:
     return os.getenv("FEDERAL_EAGLE_MODEL", "gpt-4o-mini")
 
 
+def judge_model() -> str:
+    """The model that grades drafts in the evaluation. Set it to a different family from the pipeline's."""
+    return os.getenv("FEDERAL_EAGLE_JUDGE_MODEL", "gpt-5.4-2026-03-05")
+
+
+REQUEST_TIMEOUT_S = 90  # no request may hang forever; hedged() normally gets an answer long before this
+
+
+def hedged(work: Callable[[int], Any], backup_after_s: float, copies: int = 4) -> Any:
+    """Run `work(0)`; if it has not answered after `backup_after_s`, start `work(1)` and use the first answer.
+
+    Gemini sometimes stalls for a minute or more on one exact prompt, every time it is sent, yet answers in
+    seconds when one harmless line is added. So copies must differ: see backup_note(). A copy that fails is
+    replaced too, so this is also the retry. `work` must have no side effects.
+    """
+    answers: "queue.Queue[Tuple[bool, Any]]" = queue.Queue()
+
+    def attempt(copy: int) -> None:
+        try:
+            answers.put((True, work(copy)))
+        except Exception as e:
+            answers.put((False, e))
+
+    started = failed = 0
+    next_start = time.monotonic()
+    while True:
+        if started < copies and time.monotonic() >= next_start:
+            threading.Thread(target=attempt, args=(started,), daemon=True).start()
+            started += 1
+            next_start = time.monotonic() + backup_after_s
+        try:
+            ok, value = answers.get(timeout=max(0.0, next_start - time.monotonic()) if started < copies else None)
+        except queue.Empty:
+            continue
+        if ok:
+            return value
+        failed += 1
+        if failed == copies:
+            raise value
+        next_start = time.monotonic() + retry_delay(value, failed)
+
+
+def retry_delay(error: Exception, failures: int) -> float:
+    """Seconds to wait after an error. Rate limits (HTTP 429) need much longer than other errors."""
+    if "429" in repr(error):
+        return 5 * 3 ** (failures - 1) * random.uniform(0.8, 1.2)  # about 5, 15 and 45 seconds
+    return 2.0 ** failures
+
+
+def backup_note(copy: int) -> str:
+    """The first request is sent as written. Backups get one extra line so they are not the same prompt."""
+    return f"Request {copy + 1}.\n" if copy else ""
+
+
 def make_llm(max_tokens: int = 8192):
     """CrewAI LLM for the configured model, at temperature 0."""
     from crewai import LLM
@@ -64,50 +121,65 @@ def make_llm(max_tokens: int = 8192):
         project=os.environ["GOOGLE_CLOUD_PROJECT"],
         location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
         thinking_config=types.ThinkingConfig(thinking_level="low"),
+        client_params={"http_options": types.HttpOptions(timeout=REQUEST_TIMEOUT_S * 1000)},  # CrewAI sets none
     )
+
+
+def parse_json(raw: str) -> Any:
+    """Parse a model reply. Valid JSON is never touched: statute text contains curly quotes, and
+    'repairing' those would corrupt it. Raises json.JSONDecodeError if nothing works."""
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", str(raw or "").strip(), flags=re.IGNORECASE)
+    block = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    for candidate in (text, block.group(0) if block else ""):
+        for attempt in (candidate, re.sub(r",(\s*[}\]])", r"\1", candidate)):
+            try:
+                return json.loads(attempt)
+            except json.JSONDecodeError:
+                continue
+    raise json.JSONDecodeError("Could not parse JSON", text, 0)
 
 
 _GENAI_CLIENT = None
 
 
-def generate_json(prompt: str, stage: str = "usc_rerank", attempts: int = 3) -> Dict[str, Any]:
-    """One JSON-mode call outside CrewAI. Retries, records token usage, raises if all attempts fail."""
-    global _GENAI_CLIENT
+def generate_json(prompt: str, stage: str = "usc_rerank", model: Optional[str] = None,
+                  backup_after_s: float = 8) -> Dict[str, Any]:
+    """One JSON-mode call outside CrewAI, with backup requests. Records token usage of every answered copy."""
     from tools.observability import record_llm_call
 
-    model = llm_model()
-    for attempt in range(attempts):
-        try:
-            t0 = time.perf_counter()
-            if model.startswith("gemini"):
-                from google import genai
-                from google.genai import types
-                if _GENAI_CLIENT is None:
-                    _GENAI_CLIENT = genai.Client(
-                        vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"],
-                        location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
-                        http_options=types.HttpOptions(timeout=60_000))  # ms; without it a stalled call hangs forever
-                r = _GENAI_CLIENT.models.generate_content(
-                    model=model, contents=prompt,
-                    config=types.GenerateContentConfig(
-                        temperature=0, response_mime_type="application/json",
-                        thinking_config=types.ThinkingConfig(thinking_level="low")))
-                text, u = r.text, r.usage_metadata
-                used = (u.prompt_token_count or 0,
-                        (u.candidates_token_count or 0) + (u.thoughts_token_count or 0))
-            else:
-                from openai import OpenAI
-                r = OpenAI(timeout=60).chat.completions.create(
-                    model=model, temperature=0, response_format={"type": "json_object"},
-                    messages=[{"role": "user", "content": prompt}])
-                text, used = r.choices[0].message.content, (r.usage.prompt_tokens, r.usage.completion_tokens)
-            record_llm_call(stage, model, *used, time.perf_counter() - t0)
-            return json.loads(text)
-        except Exception:
-            if attempt == attempts - 1:
-                raise
-            time.sleep(2 ** (attempt + 1))
-    raise RuntimeError("unreachable")
+    model = model or llm_model()
+
+    def call(copy: int) -> Dict[str, Any]:
+        global _GENAI_CLIENT
+        t0 = time.perf_counter()
+        text_in = backup_note(copy) + prompt
+        if model.startswith("gemini"):
+            from google import genai
+            from google.genai import types
+            if _GENAI_CLIENT is None:
+                _GENAI_CLIENT = genai.Client(
+                    vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"],
+                    location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
+                    http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_S * 1000))
+            r = _GENAI_CLIENT.models.generate_content(
+                model=model, contents=text_in,
+                config=types.GenerateContentConfig(
+                    temperature=0, response_mime_type="application/json",
+                    thinking_config=types.ThinkingConfig(thinking_level="low")))
+            text, u = r.text, r.usage_metadata
+            used = (u.prompt_token_count or 0, (u.candidates_token_count or 0) + (u.thoughts_token_count or 0))
+        else:
+            from openai import OpenAI
+            # Reasoning models only accept the default temperature.
+            extra = {} if model.startswith(("gpt-5", "gpt-6", "o")) else {"temperature": 0}
+            r = OpenAI(timeout=2 * REQUEST_TIMEOUT_S).chat.completions.create(
+                model=model, response_format={"type": "json_object"}, **extra,
+                messages=[{"role": "user", "content": text_in}])
+            text, used = r.choices[0].message.content, (r.usage.prompt_tokens, r.usage.completion_tokens)
+        record_llm_call(stage, model, *used, time.perf_counter() - t0)
+        return parse_json(text)
+
+    return hedged(call, backup_after_s)
 
 
 # ---------------------------------------------------------------------------
@@ -200,6 +272,12 @@ class TavilyCache:
                 "ON CONFLICT(key) DO UPDATE SET ts=excluded.ts, value=excluded.value",
                 (k, time.time(), v),
             )
+
+    def contains(self, text: str) -> bool:
+        """Did any stored search result include this exact text (a link, for example)?"""
+        with self._lock, self._conn() as conn:
+            return conn.execute("SELECT 1 FROM cache WHERE instr(value, ?) LIMIT 1",
+                                (json.dumps(text)[1:-1],)).fetchone() is not None
 
     def memoize(self, fn: Callable[..., Any]) -> Callable[..., Any]:
         """Decorator that caches `fn(query, **params)`."""

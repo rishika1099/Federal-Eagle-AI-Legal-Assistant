@@ -93,7 +93,10 @@ def _global_log_path() -> Path:
 
 
 def log_event(event: str, payload: Optional[Dict[str, Any]] = None, level: str = "info") -> None:
-    """One-shot logger that allocates a global run if needed."""
+    """Log to the current run, or to a shared file when no run is being tracked."""
+    if _usage_log:
+        _usage_log(event, payload, level)
+        return
     rec = {
         "ts": datetime.now(timezone.utc).isoformat(),
         "run_id": _global_run or "_pre_run",
@@ -139,14 +142,13 @@ class StageTimer:
 # ---------------------------------------------------------------------------
 
 _ROLE_TO_STAGE = {
-    "Case Intake": "case_intake",
-    "USC Statute Retriever": "usc_retrieval",
-    "Precedent Finder": "precedent_search",
-    "Legal Draft Synthesizer": "drafter",
+    "Case Intake": "intake",
+    "Precedent Finder": "precedent",
+    "Legal Analyst": "analysis_draft",
+    "Document Drafter": "document",
 }
 _usage: list = []
 _task_times: Dict[str, float] = {}
-_task_started: Dict[str, float] = {}
 _usage_log: Optional[Callable[..., None]] = None
 _listening = False
 
@@ -159,18 +161,24 @@ def record_llm_call(stage: str, model: str, prompt: int, completion: int, durati
         _usage_log("llm.call", payload=rec)
 
 
+def record_stage(stage: str, duration_s: float, output: Any = None) -> None:
+    """One pipeline stage finished. Goes to the run's log and to usage_snapshot()."""
+    _task_times[stage] = duration_s
+    if _usage_log:
+        _usage_log(f"{stage}.done", payload={"duration_s": round(duration_s, 3),
+                                             "output": json.dumps(output, ensure_ascii=False, default=str)[:20000]})
+
+
 def start_usage_tracking(log: Optional[Callable[..., None]] = None) -> None:
     """Reset counters and listen to CrewAI's event bus. Tracks one crew run at a time."""
     global _listening, _usage_log
     _usage.clear()
     _task_times.clear()
-    _task_started.clear()
     _usage_log = log
     if _listening:
         return
     from crewai.events import crewai_event_bus
     from crewai.events.types.llm_events import LLMCallCompletedEvent
-    from crewai.events.types.task_events import TaskCompletedEvent, TaskStartedEvent
     from crewai.events.types.tool_usage_events import ToolUsageFinishedEvent
 
     def stage_of(role) -> str:
@@ -183,19 +191,6 @@ def start_usage_tracking(log: Optional[Callable[..., None]] = None) -> None:
                         u.get("prompt_tokens") or u.get("prompt_token_count") or 0,
                         u.get("completion_tokens") or 0)
 
-    @crewai_event_bus.on(TaskStartedEvent)
-    def _on_task_start(source, event):
-        _task_started[stage_of(source.agent.role)] = event.timestamp.timestamp()
-
-    @crewai_event_bus.on(TaskCompletedEvent)
-    def _on_task_done(source, event):
-        stage = stage_of(source.agent.role)
-        if stage in _task_started:
-            _task_times[stage] = event.timestamp.timestamp() - _task_started[stage]
-        if _usage_log:
-            _usage_log(f"{stage}.done", payload={"duration_s": _task_times.get(stage),
-                                                 "output": str(event.output.raw)[:20000]})
-
     @crewai_event_bus.on(ToolUsageFinishedEvent)
     def _on_tool(source, event):
         if _usage_log:
@@ -203,6 +198,56 @@ def start_usage_tracking(log: Optional[Callable[..., None]] = None) -> None:
                                              "output_chars": len(str(event.output))})
 
     _listening = True
+
+
+def monitor(days: float = 7.0) -> Dict[str, Any]:
+    """Health summary of recent app runs, read from the log files."""
+    from evaluation.metrics.cost_latency import call_cost
+
+    cutoff = time.time() - days * 86400
+    runs, stages, problems = [], {}, {}
+    for path in _LOG_DIR.glob("*.jsonl"):
+        if path.stat().st_mtime < cutoff:
+            continue
+        run = {"cost": 0.0, "seconds": None, "app": False, "checks": []}
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            event, p = e.get("event", ""), e.get("payload") or {}
+            if event == "run.start":
+                run["app"] = str(e.get("label") or "").startswith("app_")
+            elif event == "llm.call":
+                try:
+                    run["cost"] += call_cost(p["model"], p["prompt_tokens"], p["completion_tokens"])
+                except KeyError:
+                    problems["model without a price"] = problems.get("model without a price", 0) + 1
+            elif event == "request.done":
+                run["seconds"], run["checks"] = p.get("duration_s"), p.get("claim_checks") or []
+            elif event.endswith(".done") and p.get("duration_s") is not None:
+                run.setdefault("stages", []).append((event[:-5], p["duration_s"]))
+            if run["app"] and e.get("level") in ("warn", "error"):
+                problems[event] = problems.get(event, 0) + 1
+        if run["app"]:
+            runs.append(run)
+            for name, seconds in run.get("stages", []):
+                stages.setdefault(name, []).append(seconds)
+    finished = sorted(r["seconds"] for r in runs if r["seconds"] is not None)
+    checks = [c for r in runs for c in r["checks"]]
+
+    def at(values, share):
+        return round(sorted(values)[min(len(values) - 1, int(share * len(values)))], 1) if values else None
+
+    return {
+        "days": days, "runs": len(runs), "finished": len(finished), "unfinished_or_failed": len(runs) - len(finished),
+        "seconds": {"median": at(finished, 0.5), "p95": at(finished, 0.95)},
+        "cost_usd": {"total": round(sum(r["cost"] for r in runs), 3),
+                     "per_run": round(sum(r["cost"] for r in runs) / len(runs), 4) if runs else None},
+        "stage_seconds_median": {k: at(v, 0.5) for k, v in stages.items()},
+        "explanations_verified": round(checks.count("verified") / len(checks), 3) if checks else None,
+        "warnings_and_errors": problems,
+    }
 
 
 def usage_snapshot() -> Dict[str, Any]:
@@ -213,3 +258,8 @@ def usage_snapshot() -> Dict[str, Any]:
     except Exception:
         time.sleep(0.5)
     return {"calls": list(_usage), "task_seconds": dict(_task_times)}
+
+
+if __name__ == "__main__":
+    # python -m tools.observability [days]
+    print(json.dumps(monitor(float(sys.argv[1]) if len(sys.argv) > 1 else 7.0), indent=1))

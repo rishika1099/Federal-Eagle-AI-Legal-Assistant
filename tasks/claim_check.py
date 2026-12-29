@@ -32,6 +32,10 @@ Look for these mistakes:
 - It leaves out a condition that the statute puts on the very rule being described (required intent, required use of the
   mail, a listed predicate offense), or merges separate paragraphs into one rule.
 - It states a fact the user did not state, or a rule that is not in the statute text.
+- It has a needless "The facts do not say whether ..." sentence. Delete that sentence if the situation already shows the
+  point (selling drugs or running a scheme shows knowledge and intent), or if the point is only an exception or permit
+  nobody mentioned, a definition, a penalty tier, or a step taken by an agency. Keep it only when it names a main
+  requirement that really is open, such as a dollar threshold or whether a secret was protected.
 
 Read the situation the way a sensible person would. These are NOT mistakes, and you must not raise doubts about them:
 - Plain inferences: a database is on a computer, an email crosses a wire, someone who sells stolen data meant to.

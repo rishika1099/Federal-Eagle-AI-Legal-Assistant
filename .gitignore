@@ -13,6 +13,9 @@ usc/
 usc_minimal/
 usc_complete.json
 
+# Court opinions and their index
+caselaw/
+
 # Runtime logs
 logs/
 

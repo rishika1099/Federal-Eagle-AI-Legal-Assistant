@@ -143,7 +143,6 @@ class StageTimer:
 
 _ROLE_TO_STAGE = {
     "Case Intake": "intake",
-    "Precedent Finder": "precedent",
     "Legal Analyst": "analysis_draft",
     "Document Drafter": "document",
 }

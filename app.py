@@ -233,7 +233,7 @@ with st.form("legal_form"):
         placeholder="What happened? Who was involved? Where/when? Any interstate or federal elements?",
     )
     want_precedents = st.checkbox(
-        "Include court precedents (searches trusted legal sites)", value=True,
+        "Include court precedents (searches saved court opinions and trusted legal sites)", value=True,
         help="Turn this off for a cheaper answer based on the statutes alone.",
     )
     submitted = st.form_submit_button("🔍 Analyze Case", use_container_width=True)
@@ -494,6 +494,7 @@ if data:
                 name = p.get("name", "Case")
                 court_year = p.get("court_year", "")
                 header = f"{name} ({court_year})" if court_year else name
+                header += {"direct": " | same legal question", "similar": " | similar conduct"}.get(p.get("fit"), "")
 
                 with st.expander(header):
                     holding = (p.get("holding") or "").strip()
@@ -502,10 +503,15 @@ if data:
 
                     if holding:
                         st.markdown(f"**Holding:** {holding}")
+                    if p.get("quote"):
+                        st.caption("In the court's words (found word for word in the opinion):")
+                        st.text(p["quote"])
                     if relevance:
                         st.markdown(f"**Relevance:** {relevance}")
+                    if p.get("citation"):
+                        st.caption(f"Citation: {p['citation']}")
                     if url:
-                        st.link_button("Open source", url, use_container_width=True)
+                        st.link_button("Read the opinion", url, use_container_width=True)
 
     # Draft 
     with tabs[4]:

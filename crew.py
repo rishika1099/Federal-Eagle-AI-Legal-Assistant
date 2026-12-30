@@ -19,9 +19,9 @@ from crewai import Crew, Task
 from tasks.case_intake_task import case_intake_task
 from tasks.claim_check import check_explanations
 from tasks.legal_drafter_task import document_task, legal_analysis_task
-from tasks.legal_precedent_task import legal_precedent_task
+from tasks.legal_precedent_task import find_precedents
 from tools.observability import log_event, record_stage
-from tools.reliability import backup_note, get_tavily_cache, hedged, parse_json
+from tools.reliability import backup_note, hedged, parse_json
 from tools.usc_sections_search_tool import get_section, search
 
 MAX_STATUTES = 5
@@ -48,17 +48,6 @@ def find_statutes(intake: Dict) -> Dict[str, Any]:
     queries = [q for q in intake.get("search_queries") or [] if isinstance(q, str)]
     facts = intake.get("summary") or ""
     return {"query_used": queries, "top_statutes": search(queries or [facts], facts)[:MAX_STATUTES]}
-
-
-def find_precedents(inputs: Dict[str, str]) -> Dict[str, Any]:
-    """Keep only precedents whose link really came back from the search."""
-    found = run_task(legal_precedent_task, inputs)
-    real = [p for p in found.get("precedents") or [] if isinstance(p, dict) and p.get("url")
-            and get_tavily_cache().contains(p["url"])]
-    dropped = len(found.get("precedents") or []) - len(real)
-    if dropped:
-        log_event("precedent.unsourced_dropped", {"count": dropped}, "warn")
-    return {**found, "precedents": real}
 
 
 def assemble(intake: Dict, usc: Dict, precedent: Dict, analysis: Dict, document: Dict) -> Dict[str, Any]:
@@ -132,8 +121,7 @@ def analyze(user_input: str, precedents: bool = True, done: Optional[Dict[str, A
         return stage("analysis", lambda: check_explanations(user_input, official, draft), fallback=draft)
 
     with ThreadPoolExecutor(3) as pool:
-        found = pool.submit(stage, "precedent", lambda: find_precedents(
-            {**shared, "citations": ", ".join(citations)}),
+        found = pool.submit(stage, "precedent", lambda: find_precedents(user_input, intake, citations),
             {"precedents": [], "notes": ["The precedent search failed. Try again later."]}) if precedents else None
         checked = pool.submit(analysis)
         document = pool.submit(stage, "document", lambda: run_task(document_task, {

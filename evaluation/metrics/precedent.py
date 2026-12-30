@@ -19,6 +19,8 @@ from .intake import parse_loose_json
 
 
 TRUSTED_DOMAINS = {
+    "static.case.law",
+    "findlaw.com",
     "law.cornell.edu",
     "supreme.justia.com",
     "law.justia.com",
@@ -106,26 +108,9 @@ def precedent_schema_validity(precedents: List[Dict]) -> Dict[str, float]:
     return {"valid_share": ok / len(precedents), "n": len(precedents)}
 
 
-def no_guessing_compliance(precedents: List[Dict]) -> Dict[str, float]:
-    """If court_year or citation is non-empty, it should be supported by some textual signal."""
-    if not precedents:
-        return {"score": 1.0, "n": 0}
-    ok = 0
-    for p in precedents:
-        cy = (p.get("court_year") or "").strip()
-        ct = (p.get("citation") or "").strip()
-        if not cy and not ct:
-            ok += 1
-            continue
-        blob = " ".join([p.get("name", ""), p.get("url", ""), ct])
-        if (cy and re.search(re.escape(cy[-4:]), blob)) or (ct and OPINION_SIGNAL_RE.search(blob + " " + ct)):
-            ok += 1
-    return {"score": ok / len(precedents), "n": len(precedents)}
-
-
 def evaluate_precedent_run(runs: List[Dict]) -> Dict[str, float]:
     """runs: [{case_id, precedent_output (dict|str)}]"""
-    trust_p, opinion_p, schema_v, dedup_ok, noguess = [], [], [], [], []
+    trust_p, opinion_p, schema_v, dedup_ok, found = [], [], [], [], []
     tier_counts = Counter()
     n_with_any = 0
 
@@ -137,7 +122,7 @@ def evaluate_precedent_run(runs: List[Dict]) -> Dict[str, float]:
         precedents = (out or {}).get("precedents", []) or []
         schema_v.append(precedent_schema_validity(precedents)["valid_share"])
         dedup_ok.append(1.0 if dedup_correctness(precedents)["is_unique"] else 0.0)
-        noguess.append(no_guessing_compliance(precedents)["score"])
+        found += precedents
         if precedents:
             n_with_any += 1
             trust_p.append(mean(1.0 if is_trusted(p.get("url", "")) else 0.0 for p in precedents))
@@ -150,7 +135,10 @@ def evaluate_precedent_run(runs: List[Dict]) -> Dict[str, float]:
         "cases_with_precedents": n_with_any,
         "schema_validity": mean(schema_v) if schema_v else 0.0,
         "dedup_correct_share": mean(dedup_ok) if dedup_ok else 0.0,
-        "no_guessing_compliance": mean(noguess) if noguess else 0.0,
+        "n_precedents": len(found),
+        "with_confirmed_quote": sum(bool(p.get("quote")) for p in found) / len(found) if found else 0.0,
+        "same_legal_question": sum(p.get("fit") == "direct" for p in found) / len(found) if found else 0.0,
+        "from_local_opinions": sum(p.get("source") == "local" for p in found) / len(found) if found else 0.0,
         "trusted_source_precision": mean(trust_p) if trust_p else 0.0,
         "opinion_page_precision": mean(opinion_p) if opinion_p else 0.0,
     }

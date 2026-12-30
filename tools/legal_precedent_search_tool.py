@@ -3,8 +3,9 @@ import os
 import re
 from typing import Optional
 from dotenv import load_dotenv
-from crewai.tools import tool
 from tavily import TavilyClient
+
+from tools.observability import log_event
 
 load_dotenv()
 
@@ -24,6 +25,10 @@ _CASE_SIGNAL_RE = re.compile(
     r"\bv\.\b|S\. Ct\.|F\.\d+d|F\. Supp\.|U\.S\.\s*\d+|WL\s*\d+|Fed\.\s*Appx\.",
     re.IGNORECASE,
 )
+
+_CASE_TITLE_RE = re.compile(r"\bvs?\.?\s|\bin re\b|\bex parte\b|\bmatter of\b", re.IGNORECASE)
+_COURT_OPINION_FILE_RE = re.compile(r"uscourts\.gov/.*(?:opinions?|opinarch|opn)\b", re.IGNORECASE)
+MAX_TEXT_CHARS = 250_000
 
 # Usually NOT opinions (often commentary, journals, filings, etc.)
 _BAD_HINT_RE = re.compile(
@@ -189,6 +194,7 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
             max_results=max_results,
             include_domains=LEGAL_SOURCES,
             search_depth=search_depth,
+            include_raw_content="text",  # the full opinion, so rulings can be checked against it
         )
 
         raw_results = response.get("results", []) or []
@@ -207,6 +213,10 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
                 continue
 
             if not _pdf_allowed(url, title, snippet):
+                continue
+
+            # Jury instructions and court manuals are not decisions. Courts often post opinions without the case name.
+            if not _CASE_TITLE_RE.search(title) and not _COURT_OPINION_FILE_RE.search(url):
                 continue
 
             case_marker_hit = bool(_CASE_SIGNAL_RE.search(f"{title} {snippet}"))
@@ -244,10 +254,11 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
                 "name_guess": _guess_case_name(title),
                 "title": title,
                 "snippet": snippet,
+                "text": (item.get("raw_content") or "")[:MAX_TEXT_CHARS],
                 "url": url,
                 "source": _extract_source_type(url),
 
-                # extra signals (harmless; the agent can ignore, but they help)
+                # extra signals (harmless; callers can ignore them)
                 "is_pdf": _is_pdf(url),
                 "case_marker_hit": case_marker_hit,
                 "opinion_url_hint": opinion_url_hint,
@@ -257,18 +268,19 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
         # Sort best first
         out.sort(key=lambda x: x.get("score", 0), reverse=True)
 
-        # Strip internal score before returning to the agent (optional)
+        # Strip internal score before returning
         for x in out:
             x.pop("score", None)
 
         return out
 
-    except Exception:
+    except Exception as e:
+        log_event("precedent.web_search_failed", {"error": repr(e)[:300]}, "warn")
         return []
 
-def _cached_or_fresh(query: str) -> list[dict]:
+def search_precedents_cached(query: str) -> list[dict]:
     """Wrap raw search with the SQLite Tavily cache so identical queries return
-    identical results across runs. Stabilizes the precedent agent against
+    identical results across runs. Stabilizes the precedent step against
     Tavily's run-to-run variance.
     """
     try:
@@ -280,7 +292,7 @@ def _cached_or_fresh(query: str) -> list[dict]:
     params = {
         "max": int(os.getenv("TAVILY_MAX_RESULTS", "10")),
         "depth": os.getenv("TAVILY_SEARCH_DEPTH", "advanced"),
-        "filter": 2,  # raise when the filtering above changes, so old cached lists are not reused
+        "filter": 4,  # raise when the filtering above changes, so old cached lists are not reused
     }
     hit = cache.get(query, params)
     if hit is not None:
@@ -289,11 +301,3 @@ def _cached_or_fresh(query: str) -> list[dict]:
     if fresh:
         cache.set(query, fresh, params)
     return fresh
-
-
-@tool("Legal Precedent Search Tool")
-def search_legal_precedents(query: str) -> list[dict]:
-    """
-    CrewAI tool wrapper for precedent search. Cached by query for stability.
-    """
-    return _cached_or_fresh(query)

@@ -8,7 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+import caselaw_builder
 import crew
+import tasks.legal_precedent_task as precedents
 import tools.jobs as jobs
 import tools.observability as observability
 import tools.reliability as reliability
@@ -27,12 +29,12 @@ def pipeline(monkeypatch, tmp_path):
         return {
             "Case Intake": {"case_type": "criminal", "primary_issue": inputs["user_input"], "summary": "s",
                             "search_queries": ["q"], "federal_hooks": []},
-            "Precedent Finder": {"precedents": [], "notes": []},
             "Legal Analyst": {"federal_basis": "clear", "confidence": "low", "statutes": []},
             "Document Drafter": {"next_steps": ["x"], "draft_document": {"document_type": "m", "content": "c"}},
         }[task.agent.role]
 
     monkeypatch.setattr(crew, "run_task", fake_agent)
+    monkeypatch.setattr(crew, "find_precedents", lambda *_: called.append("Precedents") or {"precedents": [], "notes": []})
     monkeypatch.setattr(crew, "find_statutes", lambda intake: {"query_used": [], "top_statutes": []})
     monkeypatch.setattr(jobs, "DB", tmp_path / "jobs.sqlite")
     monkeypatch.setattr(jobs, "ensure_workers", lambda: None)
@@ -136,27 +138,42 @@ def test_simultaneous_users_never_see_each_other(pipeline):
 
 def test_precedents_can_be_skipped_and_can_fail(pipeline, monkeypatch):
     crew.analyze("case", precedents=False)
-    assert "Precedent Finder" not in pipeline
-    working = crew.run_task
+    assert "Precedents" not in pipeline
 
-    def broken(task, inputs, *_):
-        if task.agent.role == "Precedent Finder":
-            raise RuntimeError("search is down")
-        return working(task, inputs)
+    def broken(*_):
+        raise RuntimeError("search is down")
 
-    monkeypatch.setattr(crew, "run_task", broken)
+    monkeypatch.setattr(crew, "find_precedents", broken)
     assert "failed" in crew.analyze("case")["drafter"]["precedent_notes"][0]
 
 
-def test_precedent_without_a_real_source_is_dropped(pipeline, monkeypatch, tmp_path):
-    cache = reliability.TavilyCache(path=str(tmp_path / "cache.sqlite"))
-    cache.set("q", [{"url": "https://www.courtlistener.com/opinion/1/real/"}])
-    monkeypatch.setattr(crew, "get_tavily_cache", lambda: cache)
-    monkeypatch.setattr(crew, "run_task", lambda task, inputs: {"notes": [], "precedents": [
-        {"name": "Real", "url": "https://www.courtlistener.com/opinion/1/real/"},
-        {"name": "Invented", "url": "https://www.courtlistener.com/opinion/2/invented/"},
-        {"name": "No link", "url": ""}]})
-    assert [p["name"] for p in crew.find_precedents({})["precedents"]] == ["Real"]
+def test_precedent_needs_a_quote_that_is_in_the_source(monkeypatch):
+    hit = {"origin": "web", "citation": "", "court": "", "year": "", "cites": [], "url": "https://x/opinion/1/", "passage": "",
+           "text": "We hold that the buyer lied on the federal form about who would own the gun."}
+    monkeypatch.setattr(precedents, "_candidates", lambda *_: [{**hit, "name": n} for n in ("U.S. v. Real", "Misquoted", "Off topic", "U.S. v. Ann Real, 844 F.3d 1024")])
+
+    def model(prompt, stage):
+        if "COURT DECISIONS FOUND" in prompt:
+            return {"picks": [1, 2, 3, 4, 4, 99]}
+        quote = "we hold that no crime took place" if "Misquoted" in prompt else "the buyer lied on the federal form"
+        return {"fit": "none" if "Off topic" in prompt else "direct", "holding": "h", "relevance": "r", "quote": quote}
+
+    monkeypatch.setattr(reliability, "generate_json", model)
+    assert [p["name"] for p in precedents.find_precedents("story", {"primary_issue": "guns"}, [])["precedents"]] == ["U.S. v. Real"]
+
+
+def test_opinion_index_reads_citation_lists_and_leaves_out_dissents(tmp_path):
+    cites = caselaw_builder.cited_statutes(
+        "18 U.S.C. §§ 371, 1343 and 1956(h); see § 1343. 42 U. S. C. § 2000e-2(a). 5 U.S.C. § 552, 480 F.2d 1")
+    assert set(cites) == {"18 U.S.C. § 371", "18 U.S.C. § 1343", "18 U.S.C. § 1956", "42 U.S.C. § 2000e-2", "5 U.S.C. § 552"}
+    case = {"name_abbreviation": "A v. B", "citations": [{"type": "official", "cite": "1 F.3d 1"}], "file_name": "0001-01",
+            "court": {"name_abbreviation": "1st Cir."}, "decision_date": "2015-01-01", "casebody": {"opinions": [
+                {"type": "majority", "text": "We affirm under 18 U.S.C. § 1343. " * 60},
+                {"type": "dissent", "text": "I would reverse."}]}}
+    with zipfile.ZipFile(tmp_path / "f3d_1.zip", "w") as z:
+        z.writestr("json/0001-01.json", json.dumps(case))
+    [kept] = caselaw_builder.read_volume(tmp_path / "f3d_1.zip")
+    assert "reverse" not in kept["text"] and kept["url"].endswith("/f3d/1/html/0001-01.html")
 
 
 def release(names):

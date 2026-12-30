@@ -150,7 +150,8 @@ def test_precedents_can_be_skipped_and_can_fail(pipeline, monkeypatch):
 def test_precedent_needs_a_quote_that_is_in_the_source(monkeypatch):
     hit = {"origin": "web", "citation": "", "court": "", "year": "", "cites": [], "url": "https://x/opinion/1/", "passage": "",
            "text": "We hold that the buyer lied on the federal form about who would own the gun."}
-    monkeypatch.setattr(precedents, "_candidates", lambda *_: [{**hit, "name": n} for n in ("U.S. v. Real", "Misquoted", "Off topic", "U.S. v. Ann Real, 844 F.3d 1024")])
+    monkeypatch.setattr(precedents, "_candidates", lambda *_: ([
+        {**hit, "name": n} for n in ("U.S. v. Real", "Misquoted", "Off topic", "U.S. v. Ann Real, 844 F.3d 1024")], True))
 
     def model(prompt, stage):
         if "COURT DECISIONS FOUND" in prompt:
@@ -160,6 +161,15 @@ def test_precedent_needs_a_quote_that_is_in_the_source(monkeypatch):
 
     monkeypatch.setattr(reliability, "generate_json", model)
     assert [p["name"] for p in precedents.find_precedents("story", {"primary_issue": "guns"}, [])["precedents"]] == ["U.S. v. Real"]
+
+
+def test_report_says_when_the_web_search_was_down(monkeypatch):
+    def down(query):
+        raise RuntimeError("usage limit")
+
+    monkeypatch.setattr(precedents, "search_precedents_cached", down)
+    monkeypatch.setattr(precedents.local, "search_opinions", lambda *_: [])
+    assert "web search was not available" in precedents.find_precedents("s", {}, ["18 U.S.C. § 1"])["notes"][-1]
 
 
 def test_opinion_index_reads_citation_lists_and_leaves_out_dissents(tmp_path):

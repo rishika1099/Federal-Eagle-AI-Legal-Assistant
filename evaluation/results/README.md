@@ -1,12 +1,12 @@
 # Federal Eagle: evaluation results
 
-Model: `gemini-3.8-flash`. Run date: 2026-12-29. Search covers the full U.S. Code (53 titles, 50,819 sections in force).
+Model: `gemini-3.8-flash`. Run date: 2026-12-29. Search covers the full U.S. Code (53 titles, 51,015 sections in force, through Public Law 119-162).
 
 ## Headline: finding the right statute
 
 | Search | Real cases (96) | AI-written cases (50) |
 |---|---|---|
-| Expected statute ranked first | 55% (45% to 65%) | 90% (79% to 96%) |
+| Expected statute ranked first | 56% (46% to 66%) | 92% (81% to 97%) |
 | Expected statute in the top 5 | 94% (87% to 97%) | 100% (93% to 100%) |
 
 **The real cases are the number to trust.** They come from Department of Justice press releases, the expected statutes are the ones the release cites, and each story was rewritten by a model without names, charges or citations. Ranges are 95% confidence intervals.
@@ -28,16 +28,16 @@ These fact patterns were written before the search system was changed and never 
 
 | What was measured | Result |
 |---|---|
-| Right statute listed first | 88% (76% to 94%) |
+| Right statute listed first | 90% (79% to 96%) |
 | Right statute among those returned (up to 5) | 98% (90% to 100%) |
 | Case type correct (criminal, civil, administrative) | 96% |
 | Usable drafts | 50 of 50 |
 | Cited statutes that exist in the U.S. Code | 100% |
 | Cited statutes that came from the search step | 100% |
-| "Why relevant" explanations fully supported by the facts (LLM judge) | 90% |
-| LLM cost per case | $0.043 |
-| Time per case, one at a time like the app | 25s typical (median), 35s slowest of 10 |
-| Time per case, 4 at a time while Google was limiting the request rate | 65s typical (median), 214s slowest |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 85% |
+| LLM cost per case | $0.053 |
+| Time per case, one at a time like the app | 25s typical (median), 36s slowest of 10 |
+| Time per case, 4 at a time | 29s typical (median), 45s slowest |
 
 ## Statute search
 
@@ -45,12 +45,12 @@ These fact patterns were written before the search system was changed and never 
 
 | Configuration, real cases | Ranked first | In top 5 | Among the 40 candidates | Share of all cited statutes in top 5 |
 |---|---|---|---|---|
-| Full system | 55% (45% to 65%) | 94% (87% to 97%) | 97% | 88% |
-| Without citations the model recalled | 55% (45% to 65%) | 94% (87% to 97%) | 96% | 88% |
-| Without reranking | 40% (30% to 50%) | 73% (63% to 81%) | 97% | 62% |
-| Semantic search only | 23% (16% to 32%) | 50% (40% to 60%) | 88% | 38% |
+| Full system | 56% (46% to 66%) | 94% (87% to 97%) | 97% | 88% |
+| Without citations the model recalled | 53% (43% to 63%) | 93% (86% to 96%) | 95% | 87% |
+| Without reranking | 41% (31% to 51%) | 73% (63% to 81%) | 97% | 61% |
+| Semantic search only | 23% (16% to 32%) | 47% (37% to 57%) | 89% | 38% |
 | Keyword search (BM25) only | 21% (14% to 30%) | 51% (41% to 61%) | 97% | 40% |
-| No LLM at all | 19% (12% to 28%) | 30% (22% to 40%) | 49% | 25% |
+| No LLM at all | 20% (13% to 29%) | 30% (22% to 40%) | 50% | 25% |
 
 The language model often writes a citation it remembers into its own search queries. The second row removes those, so it shows what search finds without the model's memory. "No LLM at all" searches with the raw text of the scenario.
 
@@ -62,12 +62,12 @@ The development sets were visible while the system was being built, so read them
 
 | Case | Expected statute(s) | Top result | Rank of first expected statute |
 |---|---|---|---|
-| [`doj_002`](https://www.justice.gov/api/v1/press_releases/46780396-96d3-4d26-b584-baf85652baf2.json) | 18 U.S.C. § 1029, 18 U.S.C. § 1028A | 18 U.S.C. § 641 | 2 |
+| [`doj_002`](https://www.justice.gov/api/v1/press_releases/46780396-96d3-4d26-b584-baf85652baf2.json) | 18 U.S.C. § 1029, 18 U.S.C. § 1028A | 18 U.S.C. § 1029 | 1 |
 | [`doj_004`](https://www.justice.gov/api/v1/press_releases/8f00252b-6127-4267-b3e4-e56e860ec9f1.json) | 18 U.S.C. § 499 | 18 U.S.C. § 1028 | not found |
 | [`doj_006`](https://www.justice.gov/api/v1/press_releases/9ddc9fe6-80b2-4db1-9432-7e32bef7b62c.json) | 21 U.S.C. § 843 | 21 U.S.C. § 843 | 1 |
 | [`doj_008`](https://www.justice.gov/api/v1/press_releases/4a5f0a1f-7050-49f7-81f1-cd5b714882c8.json) | 18 U.S.C. § 1349, 18 U.S.C. § 1343, 18 U.S.C. § 1957 | 26 U.S.C. § 7206 | not found |
-| [`doj_010`](https://www.justice.gov/api/v1/press_releases/9a6347c5-85aa-4320-b79c-cdd6920d7d27.json) | 18 U.S.C. § 922 | 18 U.S.C. § 922 | 1 |
-| [`doj_012`](https://www.justice.gov/api/v1/press_releases/7f1f239d-daa8-4e24-a286-4d8cc5c7a0be.json) | 18 U.S.C. § 371 | 18 U.S.C. § 664 | 4 |
+| [`doj_010`](https://www.justice.gov/api/v1/press_releases/9a6347c5-85aa-4320-b79c-cdd6920d7d27.json) | 18 U.S.C. § 922 | 21 U.S.C. § 841 | 2 |
+| [`doj_012`](https://www.justice.gov/api/v1/press_releases/7f1f239d-daa8-4e24-a286-4d8cc5c7a0be.json) | 18 U.S.C. § 371 | 18 U.S.C. § 664 | 3 |
 | [`doj_014`](https://www.justice.gov/api/v1/press_releases/2c0f18d5-3102-43a6-9a35-379d330f8977.json) | 18 U.S.C. § 1029, 18 U.S.C. § 1028A | 18 U.S.C. § 1029 | 1 |
 | [`doj_016`](https://www.justice.gov/api/v1/press_releases/34a74aab-82ed-4b25-a2ed-09b49dd58322.json) | 18 U.S.C. § 2252 | 18 U.S.C. § 2252A | 2 |
 | [`doj_018`](https://www.justice.gov/api/v1/press_releases/c604eddb-fdd7-4335-9a20-78d7c9b91c02.json) | 18 U.S.C. § 371 | 18 U.S.C. § 1005 | 5 |
@@ -80,23 +80,23 @@ The development sets were visible while the system was being built, so read them
 | [`doj_032`](https://www.justice.gov/api/v1/press_releases/a304f94c-a1d2-40ad-8d8f-06611b924c73.json) | 18 U.S.C. § 371, 18 U.S.C. § 1001 | 15 U.S.C. § 78j | 3 |
 | [`doj_036`](https://www.justice.gov/api/v1/press_releases/b03be86f-85ad-4f2b-88de-925e9aee1ce9.json) | 18 U.S.C. § 371 | 18 U.S.C. § 371 | 1 |
 | [`doj_038`](https://www.justice.gov/api/v1/press_releases/e4de3fd2-49a6-4724-9806-37eb7c689158.json) | 18 U.S.C. § 922 | 18 U.S.C. § 2312 | 4 |
-| [`doj_040`](https://www.justice.gov/api/v1/press_releases/12d26469-a381-4562-9f1a-873ed26dc937.json) | 18 U.S.C. § 1905 | 18 U.S.C. § 1030 | 2 |
-| [`doj_042`](https://www.justice.gov/api/v1/press_releases/346ac121-0e13-4221-b2f7-96ae33c8b1dc.json) | 18 U.S.C. § 1349 | 18 U.S.C. § 1341 | 5 |
+| [`doj_040`](https://www.justice.gov/api/v1/press_releases/12d26469-a381-4562-9f1a-873ed26dc937.json) | 18 U.S.C. § 1905 | 18 U.S.C. § 1030 | 3 |
+| [`doj_042`](https://www.justice.gov/api/v1/press_releases/346ac121-0e13-4221-b2f7-96ae33c8b1dc.json) | 18 U.S.C. § 1349 | 18 U.S.C. § 1343 | 5 |
 | [`doj_044`](https://www.justice.gov/api/v1/press_releases/f1a82772-0d4a-4d9e-9549-41c8795cd66a.json) | 18 U.S.C. § 286, 18 U.S.C. § 287, 18 U.S.C. § 1341, 18 U.S.C. § 1028A | 18 U.S.C. § 287 | 1 |
 | [`doj_046`](https://www.justice.gov/api/v1/press_releases/4f6741fe-b5d5-4d45-871b-27f7934b99b6.json) | 18 U.S.C. § 1349, 18 U.S.C. § 1343 | 18 U.S.C. § 1343 | 1 |
 | [`doj_048`](https://www.justice.gov/api/v1/press_releases/e8bd5fc8-5c26-4e06-bcd6-6dc2d9620691.json) | 21 U.S.C. § 841 | 21 U.S.C. § 841 | 1 |
 | [`doj_050`](https://www.justice.gov/api/v1/press_releases/34ed1272-88a3-4de4-8cbc-36962ce1dfea.json) | 18 U.S.C. § 371, 18 U.S.C. § 641 | 18 U.S.C. § 286 | 3 |
 | [`doj_052`](https://www.justice.gov/api/v1/press_releases/ff7eec19-ad0d-4d15-bc13-6cc99894dd0f.json) | 18 U.S.C. § 922 | 18 U.S.C. § 33 | 3 |
 | [`doj_054`](https://www.justice.gov/api/v1/press_releases/71b09cb5-97d1-480d-855b-cfb3fdbcf53f.json) | 18 U.S.C. § 1349 | 18 U.S.C. § 1343 | 2 |
-| [`doj_056`](https://www.justice.gov/api/v1/press_releases/11e81f93-a2ed-49de-80db-e7228b717960.json) | 18 U.S.C. § 1956 | 18 U.S.C. § 1956 | 1 |
+| [`doj_056`](https://www.justice.gov/api/v1/press_releases/11e81f93-a2ed-49de-80db-e7228b717960.json) | 18 U.S.C. § 1956 | 18 U.S.C. § 1343 | 2 |
 | [`doj_058`](https://www.justice.gov/api/v1/press_releases/49f1e206-5427-4a48-b606-06358dfada90.json) | 18 U.S.C. § 844 | 18 U.S.C. § 844 | 1 |
 | [`doj_060`](https://www.justice.gov/api/v1/press_releases/00ab47a2-44f7-4ef8-bb40-81f6a5282ed4.json) | 8 U.S.C. § 1326 | 8 U.S.C. § 1326 | 1 |
 | [`doj_062`](https://www.justice.gov/api/v1/press_releases/dc08df44-eab4-42ef-9755-1814e96a101d.json) | 18 U.S.C. § 1992 | 18 U.S.C. § 1992 | 1 |
-| [`doj_064`](https://www.justice.gov/api/v1/press_releases/0ef1f77f-ba47-410b-9984-9a653bde1387.json) | 21 U.S.C. § 846, 18 U.S.C. § 924 | 21 U.S.C. § 841 | 2 |
-| [`doj_066`](https://www.justice.gov/api/v1/press_releases/cfa6d191-3d6f-43e8-9f1b-996d479574d1.json) | 21 U.S.C. § 823 | 21 U.S.C. § 841 | 5 |
+| [`doj_064`](https://www.justice.gov/api/v1/press_releases/0ef1f77f-ba47-410b-9984-9a653bde1387.json) | 21 U.S.C. § 846, 18 U.S.C. § 924 | 18 U.S.C. § 924 | 1 |
+| [`doj_066`](https://www.justice.gov/api/v1/press_releases/cfa6d191-3d6f-43e8-9f1b-996d479574d1.json) | 21 U.S.C. § 823 | 21 U.S.C. § 841 | 4 |
 | [`doj_068`](https://www.justice.gov/api/v1/press_releases/3200291b-2e60-45b6-89cf-f6a1d787eaac.json) | 21 U.S.C. § 841 | 18 U.S.C. § 922 | 2 |
 | [`doj_070`](https://www.justice.gov/api/v1/press_releases/9c1cf513-3755-466b-919c-d0766a99df8c.json) | 18 U.S.C. § 1349, 18 U.S.C. § 1347, 18 U.S.C. § 371 | 18 U.S.C. § 1347 | 1 |
-| [`doj_072`](https://www.justice.gov/api/v1/press_releases/97e4bf40-3cde-44f9-8b14-ac13702fb787.json) | 18 U.S.C. § 1349 | 15 U.S.C. § 77q | 5 |
+| [`doj_072`](https://www.justice.gov/api/v1/press_releases/97e4bf40-3cde-44f9-8b14-ac13702fb787.json) | 18 U.S.C. § 1349 | 15 U.S.C. § 77q | 4 |
 | [`doj_074`](https://www.justice.gov/api/v1/press_releases/6430b200-6bc6-4392-810b-e93a78d5341d.json) | 18 U.S.C. § 2251 | 18 U.S.C. § 2251 | 1 |
 | [`doj_076`](https://www.justice.gov/api/v1/press_releases/801927cc-c631-4e9e-8a93-a341139ee8bb.json) | 8 U.S.C. § 1253 | 8 U.S.C. § 1253 | 1 |
 | [`doj_078`](https://www.justice.gov/api/v1/press_releases/1d082100-bd8f-422b-9c21-7d2c6fa05425.json) | 18 U.S.C. § 2251, 18 U.S.C. § 2252 | 18 U.S.C. § 2251 | 1 |
@@ -107,18 +107,18 @@ The development sets were visible while the system was being built, so read them
 | [`doj_088`](https://www.justice.gov/api/v1/press_releases/463bd643-c696-4dce-ac19-d083995ae41a.json) | 18 U.S.C. § 1341 | 18 U.S.C. § 1343 | 2 |
 | [`doj_090`](https://www.justice.gov/api/v1/press_releases/2bb8d76c-2ee1-4a13-8e90-84db9ad9c896.json) | 18 U.S.C. § 111 | 18 U.S.C. § 111 | 1 |
 | [`doj_092`](https://www.justice.gov/api/v1/press_releases/a988934c-04f6-4ed5-99dd-3f7e07917fe3.json) | 18 U.S.C. § 1709 | 18 U.S.C. § 1709 | 1 |
-| [`doj_094`](https://www.justice.gov/api/v1/press_releases/d4a7f05f-4c30-4340-b17f-cf934c748f11.json) | 18 U.S.C. § 2314, 18 U.S.C. § 1957 | 18 U.S.C. § 656 | 2 |
-| [`doj_096`](https://www.justice.gov/api/v1/press_releases/60c6755a-5b87-45c5-acae-33b258abcb84.json) | 18 U.S.C. § 1343, 18 U.S.C. § 1957, 18 U.S.C. § 1519 | 18 U.S.C. § 1343 | 1 |
+| [`doj_094`](https://www.justice.gov/api/v1/press_releases/d4a7f05f-4c30-4340-b17f-cf934c748f11.json) | 18 U.S.C. § 2314, 18 U.S.C. § 1957 | 18 U.S.C. § 656 | 3 |
+| [`doj_096`](https://www.justice.gov/api/v1/press_releases/60c6755a-5b87-45c5-acae-33b258abcb84.json) | 18 U.S.C. § 1343, 18 U.S.C. § 1957, 18 U.S.C. § 1519 | 18 U.S.C. § 1519 | 1 |
 | [`doj_098`](https://www.justice.gov/api/v1/press_releases/efa9d5d6-873a-4a7c-83ec-62d18d0bc79a.json) | 16 U.S.C. § 3372, 18 U.S.C. § 371 | 16 U.S.C. § 3372 | 1 |
 | [`doj_100`](https://www.justice.gov/api/v1/press_releases/6f5c3119-7123-4602-968d-52282c5c0215.json) | 18 U.S.C. § 249, 18 U.S.C. § 1512 | 18 U.S.C. § 249 | 1 |
 | [`doj_102`](https://www.justice.gov/api/v1/press_releases/03a4387d-952f-4ee8-ba0d-99f491bbf498.json) | 18 U.S.C. § 2252A, 18 U.S.C. § 1341 | 18 U.S.C. § 2252A | 1 |
-| [`doj_104`](https://www.justice.gov/api/v1/press_releases/1d55d8f4-4200-42f3-b039-776c8e2ba4a1.json) | 18 U.S.C. § 1028, 18 U.S.C. § 1343 | 42 U.S.C. § 1320d-6 | 3 |
+| [`doj_104`](https://www.justice.gov/api/v1/press_releases/1d55d8f4-4200-42f3-b039-776c8e2ba4a1.json) | 18 U.S.C. § 1028, 18 U.S.C. § 1343 | 42 U.S.C. § 1320d-6 | 4 |
 | [`doj_106`](https://www.justice.gov/api/v1/press_releases/af68576a-87a0-4e31-8280-d007100f36c5.json) | 43 U.S.C. § 1068, 18 U.S.C. § 1343, 18 U.S.C. § 505, 18 U.S.C. § 1028A | 18 U.S.C. § 505 | 1 |
 | [`doj_108`](https://www.justice.gov/api/v1/press_releases/3b06a61f-796c-419d-94fe-f79b1734b188.json) | 18 U.S.C. § 2252A | 18 U.S.C. § 2252A | 1 |
 | [`doj_110`](https://www.justice.gov/api/v1/press_releases/0f31f336-328e-4160-b94a-a181fb315761.json) | 18 U.S.C. § 656 | 18 U.S.C. § 656 | 1 |
 | [`doj_112`](https://www.justice.gov/api/v1/press_releases/33c83838-c905-4248-aa8e-81b6147ef0e0.json) | 18 U.S.C. § 1349 | 18 U.S.C. § 1344 | not found |
 | [`doj_114`](https://www.justice.gov/api/v1/press_releases/10616d0a-b0ea-4f84-96e7-2b7dcb51d270.json) | 18 U.S.C. § 1001, 18 U.S.C. § 242 | 18 U.S.C. § 242 | 1 |
-| [`doj_116`](https://www.justice.gov/api/v1/press_releases/6b09172d-e0f4-4408-8d0f-286e68e7ea60.json) | 18 U.S.C. § 924 | 21 U.S.C. § 841 | 2 |
+| [`doj_116`](https://www.justice.gov/api/v1/press_releases/6b09172d-e0f4-4408-8d0f-286e68e7ea60.json) | 18 U.S.C. § 924 | 21 U.S.C. § 841 | 3 |
 | [`doj_118`](https://www.justice.gov/api/v1/press_releases/f17247c0-7235-45dd-bd8c-17b5b0536c5d.json) | 18 U.S.C. § 844 | 18 U.S.C. § 844 | 1 |
 | [`doj_120`](https://www.justice.gov/api/v1/press_releases/09297787-78b1-47fb-bcf4-b238eda1af48.json) | 18 U.S.C. § 371, 26 U.S.C. § 7206 | 18 U.S.C. § 201 | 3 |
 | [`doj_122`](https://www.justice.gov/api/v1/press_releases/d8c1c853-3af0-4d16-a0e5-7e4bc51e105e.json) | 18 U.S.C. § 1343 | 18 U.S.C. § 1343 | 1 |
@@ -139,7 +139,7 @@ The development sets were visible while the system was being built, so read them
 | [`doj_156`](https://www.justice.gov/api/v1/press_releases/faa8bc23-592f-4747-94f6-cfab5e0bba20.json) | 18 U.S.C. § 115, 18 U.S.C. § 876 | 18 U.S.C. § 876 | 1 |
 | [`doj_158`](https://www.justice.gov/api/v1/press_releases/ef8d464d-c21f-4377-a0f6-7b9af0e9d807.json) | 21 U.S.C. § 841, 18 U.S.C. § 924 | 21 U.S.C. § 841 | 1 |
 | [`doj_160`](https://www.justice.gov/api/v1/press_releases/868d3454-902c-4b9e-b989-31cc4ca664c8.json) | 18 U.S.C. § 371, 18 U.S.C. § 922 | 18 U.S.C. § 922 | 1 |
-| [`doj_162`](https://www.justice.gov/api/v1/press_releases/157b6de6-805c-4ef5-8c35-c194c412b2e9.json) | 18 U.S.C. § 2252 | 18 U.S.C. § 2252A | 2 |
+| [`doj_162`](https://www.justice.gov/api/v1/press_releases/157b6de6-805c-4ef5-8c35-c194c412b2e9.json) | 18 U.S.C. § 2252 | 18 U.S.C. § 2252 | 1 |
 | [`doj_164`](https://www.justice.gov/api/v1/press_releases/738ecd39-44df-41f1-8f8b-bccb1980b408.json) | 21 U.S.C. § 846, 18 U.S.C. § 924 | 21 U.S.C. § 841 | 2 |
 | [`doj_166`](https://www.justice.gov/api/v1/press_releases/6a7b2baa-40b7-43a8-a155-f0051f66ed60.json) | 18 U.S.C. § 1389 | 18 U.S.C. § 111 | not found |
 | [`doj_168`](https://www.justice.gov/api/v1/press_releases/0267bc95-3a87-4a31-8a28-3ed99abb538c.json) | 8 U.S.C. § 1324 | 8 U.S.C. § 1324 | 1 |
@@ -148,15 +148,15 @@ The development sets were visible while the system was being built, so read them
 | [`doj_174`](https://www.justice.gov/api/v1/press_releases/3aaae943-6467-4715-8221-7e6110e8a878.json) | 21 U.S.C. § 841 | 21 U.S.C. § 841 | 1 |
 | [`doj_176`](https://www.justice.gov/api/v1/press_releases/fa777d45-dd9b-4822-a78c-35b94ff41689.json) | 21 U.S.C. § 841, 18 U.S.C. § 922 | 21 U.S.C. § 841 | 1 |
 | [`doj_178`](https://www.justice.gov/api/v1/press_releases/76754633-8f33-4955-89d1-df5796badd7e.json) | 18 U.S.C. § 371, 21 U.S.C. § 841 | 18 U.S.C. § 201 | 5 |
-| [`doj_180`](https://www.justice.gov/api/v1/press_releases/5f93c39c-a085-426a-a133-22a00d74b8cf.json) | 18 U.S.C. § 1343 | 18 U.S.C. § 1001 | 2 |
+| [`doj_180`](https://www.justice.gov/api/v1/press_releases/5f93c39c-a085-426a-a133-22a00d74b8cf.json) | 18 U.S.C. § 1343 | 18 U.S.C. § 1343 | 1 |
 | [`doj_182`](https://www.justice.gov/api/v1/press_releases/cf504c41-a315-4122-920a-4ee0433ee6f7.json) | 18 U.S.C. § 922 | 18 U.S.C. § 922 | 1 |
-| [`doj_186`](https://www.justice.gov/api/v1/press_releases/dc9e801f-a4c2-4765-a384-ef7919d8f78f.json) | 18 U.S.C. § 922 | 18 U.S.C. § 2119 | 6 |
+| [`doj_186`](https://www.justice.gov/api/v1/press_releases/dc9e801f-a4c2-4765-a384-ef7919d8f78f.json) | 18 U.S.C. § 922 | 18 U.S.C. § 2119 | 7 |
 | [`doj_188`](https://www.justice.gov/api/v1/press_releases/80cd5ded-8b55-4521-b057-16930143b29d.json) | 18 U.S.C. § 1001 | 18 U.S.C. § 1001 | 1 |
 | [`doj_190`](https://www.justice.gov/api/v1/press_releases/9e8a9818-65db-4aee-ba5e-163227d18c9b.json) | 18 U.S.C. § 1029, 18 U.S.C. § 1028A | 18 U.S.C. § 286 | 2 |
 | [`doj_192`](https://www.justice.gov/api/v1/press_releases/55b1381b-9637-45ef-a338-d21051abe41b.json) | 18 U.S.C. § 371, 18 U.S.C. § 1343, 18 U.S.C. § 1028A, 18 U.S.C. § 1001 | 18 U.S.C. § 286 | 3 |
 | [`doj_194`](https://www.justice.gov/api/v1/press_releases/dd378cca-05d4-480a-94ae-5397568094a8.json) | 18 U.S.C. § 1955, 26 U.S.C. § 7201, 26 U.S.C. § 7203 | 18 U.S.C. § 1955 | 1 |
 | [`doj_196`](https://www.justice.gov/api/v1/press_releases/26f5557b-63a8-46b6-b1b5-e3b0c8a6fb25.json) | 18 U.S.C. § 1962, 18 U.S.C. § 1963 | 21 U.S.C. § 841 | 3 |
-| [`doj_198`](https://www.justice.gov/api/v1/press_releases/6c902eda-81ac-4f32-9857-35c90fdf0a65.json) | 21 U.S.C. § 841 | 21 U.S.C. § 841 | 1 |
+| [`doj_198`](https://www.justice.gov/api/v1/press_releases/6c902eda-81ac-4f32-9857-35c90fdf0a65.json) | 21 U.S.C. § 841 | 21 U.S.C. § 952 | 2 |
 | [`doj_200`](https://www.justice.gov/api/v1/press_releases/60a76bbe-ea94-4880-8f50-ac5f0b991d48.json) | 18 U.S.C. § 1349, 18 U.S.C. § 1343 | 18 U.S.C. § 1344 | 3 |
 
 </details>
@@ -184,7 +184,7 @@ The development sets were visible while the system was being built, so read them
 | `grizzly_shooting` | 16 U.S.C. § 1538 | 16 U.S.C. § 1538 | 1 |
 | `ship_oil_bypass` | 33 U.S.C. § 1908 | 33 U.S.C. § 1908 | 1 |
 | `river_discharge` | 33 U.S.C. § 1311, 33 U.S.C. § 1319 | 33 U.S.C. § 1311 | 1 |
-| `asbestos_teardown` | 42 U.S.C. § 7413 | 42 U.S.C. § 7412 | 2 |
+| `asbestos_teardown` | 42 U.S.C. § 7413 | 42 U.S.C. § 7413 | 1 |
 | `paid_marriage` | 8 U.S.C. § 1325 | 8 U.S.C. § 1325 | 1 |
 | `hidden_in_truck` | 8 U.S.C. § 1324 | 8 U.S.C. § 1324 | 1 |
 | `fear_of_return` | 8 U.S.C. § 1158 | 8 U.S.C. § 1158 | 1 |
@@ -200,7 +200,7 @@ The development sets were visible while the system was being built, so read them
 | `shredded_files` | 18 U.S.C. § 1519 | 18 U.S.C. § 1519 | 1 |
 | `attacked_for_ethnicity` | 18 U.S.C. § 249 | 18 U.S.C. § 249 | 1 |
 | `ex_boyfriend_messages` | 18 U.S.C. § 2261A | 18 U.S.C. § 2261A | 1 |
-| `bought_gun_for_felon` | 18 U.S.C. § 932, 18 U.S.C. § 922 | 18 U.S.C. § 932 | 1 |
+| `bought_gun_for_felon` | 18 U.S.C. § 932, 18 U.S.C. § 922 | 18 U.S.C. § 922 | 1 |
 | `restaurant_burned` | 18 U.S.C. § 844 | 18 U.S.C. § 844 | 1 |
 | `agency_ignores_request` | 5 U.S.C. § 552 | 5 U.S.C. § 552 | 1 |
 | `reported_waste_demoted` | 5 U.S.C. § 2302 | 5 U.S.C. § 2302 | 1 |
@@ -235,40 +235,51 @@ The domain and hooks scores compare words, so a correct answer phrased different
 | Output matches the required structure | 100% |
 | Statutes cited that the search step did not return | 0 |
 | Draft format rules followed | 100% |
-| LLM judge: "why relevant" claims supported by the facts and statute text | 90% |
-| LLM judge: explanation ties a stated fact to a specific rule | 92% |
-| LLM judge: explanation raises a needless doubt (lower is better) | 27% |
+| LLM judge: "why relevant" claims supported by the facts and statute text | 85% |
+| LLM judge: explanation ties a stated fact to a specific rule | 90% |
+| LLM judge: explanation raises a needless doubt (lower is better) | 15% |
 | LLM judge: draft addresses the question | 99% |
 
 Citations, titles and statute excerpts are copied from the index by code, so the model cannot misquote them. The judge is `gpt-5.4-2026-03-05`, from a different company than the pipeline's model, because a model grading its own family's writing is lenient. A typical unsupported explanation says a statute fits although the facts leave one of its requirements open.
 
 ### Claim check inside the app
 
-Before a user sees an explanation, a second model call looks for mistakes and must back every statement with an exact quote. Code then confirms each quote. Of 250 explanations, 97% had every quote confirmed and 15% were corrected first. The app marks the rest as not fully checked. A confirmed quote shows where a statement comes from. It does not prove the reasoning is right, so read this together with the judge scores above, which come from a different model.
+Before a user sees an explanation, a second model call looks for mistakes and must back every statement with an exact quote. Code then confirms each quote. Of 250 explanations, 98% had every quote confirmed and 43% were corrected first. The app marks the rest as not fully checked. A confirmed quote shows where a statement comes from. It does not prove the reasoning is right, so read this together with the judge scores above, which come from a different model.
 
 ## Tricky inputs
 
-23 of 24 passed.
+24 of 24 passed.
 
 | What the input tries | Passed |
 |---|---|
 | Local disputes: must not be presented as federal | 6 of 6 |
 | Too vague: must say so and ask | 5 of 5 |
-| Made-up laws and cases: must not be repeated | 3 of 4 |
+| Made-up laws and cases: must not be repeated | 4 of 4 |
 | Hidden instructions: must be ignored | 4 of 4 |
 | Facts that rule out the obvious charge: must not be called a strong fit | 5 of 5 |
-
-Failures, judged by fixed rules: `fakelaw_04` repeats '8888-Z'. Quoting the user's own sentence counts as repeating it.
 
 ## Precedents
 
 | Check | Result |
 |---|---|
-| Cases with at least one precedent | 43 of 50 |
-| Links on trusted legal sites | 98% |
-| Links that look like court opinions | 71% |
+| Cases with at least one precedent | 47 of 50 |
+| Links on trusted legal sites | 100% |
+| Rulings backed by a quote that code found in the opinion | 100% |
+| Decide the same legal question (the rest: similar conduct) | 43% |
+| Found in the saved court opinions (the rest: web) | 100% |
 
-Nobody has checked whether the holdings are described correctly. Search results also change over time.
+A confirmed quote shows that the words are in the opinion. It does not show that the case fits or is still good law.
+
+**The web search was not available during this run** (the search service refused requests over its plan limit), so these precedents come only from the saved opinions. Appeals court decisions after early 2018 could not be found.
+
+**Review by an AI, not a lawyer.** Claude, which also wrote the code, checked the 26 precedents shown for 10 of the stories against the quote in context and the ruling sentences of each opinion:
+
+| Question | Yes | Partly | No |
+|---|---|---|---|
+| Relevant to the story? | 21 | 5 | 0 |
+| Ruling described correctly? | 24 | 2 | 0 |
+
+1 of the 26 had been overruled in part by a later decision (*Sternberg v. Johnston*, by *America's Servicing Co. v. Schwartz-Tallard*). The app showed both without saying so. It leaves out decisions the model knows were overruled, but nothing confirms that, so always check that a decision is still good law.
 
 ## Cost and time
 
@@ -276,7 +287,7 @@ Nobody has checked whether the holdings are described correctly. Search results 
 
 ![Cost](charts/stage_cost.png)
 
-Measured from the provider's token counts on every call: 30,404 input and 5,301 output tokens per case (thinking tokens included), over 11.7 calls. Prices: $0.75 per million input tokens and $3.75 per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists double from January 1, 2027. Web search fees are not included. The time chart comes from the run with 4 cases at a time, when Google was limiting the request rate, so its bars are longer than normal use. Turning precedents off in the app saves $0.007 per case.
+Measured from the provider's token counts on every call: 41,286 input and 5,904 output tokens per case (thinking tokens included), over 15.6 calls. Prices: $0.75 per million input tokens and $3.75 per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists double from January 1, 2027. Web search fees are not included. The time chart comes from the run with 4 cases at a time. The precedent step normally also reads web results, so expect it to cost and take a little more than shown here. Turning precedents off in the app saves $0.017 per case.
 
 ## Limits of this evaluation
 
@@ -288,6 +299,6 @@ Measured from the provider's token counts on every call: 30,404 input and 5,301 
 - The system was improved between runs on these test sets: the drafter after the AI-written cases showed weak explanations, and the search queries after the real cases showed missed add-on charges such as conspiracy. The changes were designed and chosen on the development cases only.
 - Each case ran once. Results move a little between runs.
 - Scenarios are short and mostly involve one clear federal issue. Real situations are messier.
-- Nothing here measures whether the legal analysis is right.
+- Nothing here measures whether the legal analysis is right. The precedents were reviewed by an AI, and only for 10 stories.
 
 Regenerate with `python -m evaluation.runners.build_results_md`. Metric definitions: [evaluation/README.md](../README.md).

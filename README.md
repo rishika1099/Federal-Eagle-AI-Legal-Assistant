@@ -172,6 +172,12 @@ python usc_parser.py              # about 15 seconds
 python usc_vectordb_builder.py    # 25 to 45 minutes on a laptop GPU
 ```
 
+The files in git are the December 2025 release (Public Law 119-59). The published results use Public Law 119-162, so run this next to get the current law:
+
+```bash
+python usc_vectordb_builder.py --update
+```
+
 The builder can be stopped and restarted: finished batches are kept. The index needs about 1.5 GB of disk.
 
 ### 4. Download the court opinions (optional, one time)
@@ -209,14 +215,14 @@ Results, charts and every individual case: **[evaluation/results](evaluation/res
 <!-- RESULTS -->
 | What was measured | Test cases | Result (95% interval) |
 |---|---|---|
-| Search ranks a prosecutor-cited statute first | 96 real cases | 55% (45% to 65%) |
+| Search ranks a prosecutor-cited statute first | 96 real cases | 56% (46% to 66%) |
 | Search puts a prosecutor-cited statute in the top 5 | 96 real cases | 94% (87% to 97%) |
-| Full pipeline lists the right statute first | 50 AI-written cases | 88% (76% to 94%) |
+| Full pipeline lists the right statute first | 50 AI-written cases | 90% (79% to 96%) |
 | Cited statutes that exist in the U.S. Code | 50 AI-written cases | 100% |
-| "Why relevant" explanations fully supported by the facts (LLM judge) | 50 AI-written cases | 90% |
-| LLM cost per case | 50 AI-written cases | $0.043 |
+| "Why relevant" explanations fully supported by the facts (LLM judge) | 50 AI-written cases | 85% |
+| LLM cost per case | 50 AI-written cases | $0.053 |
 | LegalBench tax-law reasoning (`sara_entailment`) | 272 published questions | 96.0% balanced accuracy |
-| Tricky inputs handled correctly | 24 written tests | 23 of 24 |
+| Tricky inputs handled correctly | 24 written tests | 24 of 24 |
 | Time per case, one at a time | 10 AI-written cases | 25s (median) |
 <!-- /RESULTS -->
 
@@ -306,7 +312,7 @@ python -m evaluation.runners.build_results_md                          # results
 
 * Federal Eagle does NOT replace a lawyer.
 * The precedent search returns an empty list rather than a weak match.
-* Precedents may no longer be good law. The model leaves out decisions it knows were overruled, but nothing checks this against a citator.
+* Precedents may no longer be good law. The model leaves out decisions it knows were overruled, but nothing checks this against a citator, and the review found one that had been overruled in part.
 * Quotes and statute citations are confirmed to be real. That does not prove a statute applies, or that an explanation is right.
 * The job queue is a local SQLite file, so it serves one machine. Several servers would need a shared queue.
 * The legal content has not been reviewed by a lawyer.

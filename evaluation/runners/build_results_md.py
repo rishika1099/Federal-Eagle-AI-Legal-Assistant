@@ -2,7 +2,7 @@
 
     python -m evaluation.runners.build_results_md
 
-Every number on the page is read from retrieval.json, intake.json or e2e.json. The prose
+Every number on the page is read from the JSON files in evaluation/results. The precedent review in e2e.json was entered by hand. The prose
 describes how things were measured and never states a result that is not computed here.
 """
 from __future__ import annotations
@@ -160,7 +160,7 @@ def main() -> None:
         ["\"Why relevant\" explanations fully supported by the facts (LLM judge)", pct(held["llm_judge"]["faithfulness"])],
         ["LLM cost per case", f"${cost['cost_usd']['mean']:.3f}"],
         ["Time per case, one at a time like the app", f"{alone['median']:.0f}s typical (median), {alone['max']:.0f}s slowest of {alone['n_cases']}"],
-        [f"Time per case, {held['parallel_cases']} at a time while Google was limiting the request rate", f"{cost['duration_s']['median']:.0f}s typical (median), {cost['duration_s']['max']:.0f}s slowest"],
+        [f"Time per case, {held['parallel_cases']} at a time", f"{cost['duration_s']['median']:.0f}s typical (median), {cost['duration_s']['max']:.0f}s slowest"],
     ]), ""]
 
     P += ["## Statute search", "", "![Ablation](charts/retrieval_ablation.png)", ""]
@@ -231,7 +231,19 @@ def main() -> None:
         ["Rulings backed by a quote that code found in the opinion", pct(prec["with_confirmed_quote"])],
         ["Decide the same legal question (the rest: similar conduct)", pct(prec["same_legal_question"])],
         ["Found in the saved court opinions (the rest: web)", pct(prec["from_local_opinions"])]]), "",
-        "PRECEDENT_REVIEW", ""]
+        "A confirmed quote shows that the words are in the opinion. It does not show that the case fits or is still good law.", ""]
+    rev = e2e["precedent_review"]
+    if rev["web_search_down"]:
+        P += ["**The web search was not available during this run** (the search service refused requests over its plan limit), so these "
+              "precedents come only from the saved opinions. Appeals court decisions after early 2018 could not be found.", ""]
+    P += [f"**Review by an AI, not a lawyer.** Claude, which also wrote the code, checked the {rev['n']} precedents shown for {rev['stories']} of the "
+          "stories against the quote in context and the ruling sentences of each opinion:", "",
+          table(["Question", "Yes", "Partly", "No"], [
+              ["Relevant to the story?", *(rev["relevant"][k] for k in ("yes", "partly", "no"))],
+              ["Ruling described correctly?", *(rev["ruling_correct"][k] for k in ("yes", "partly", "no"))]]), "",
+          f"{rev['since_overruled']} of the {rev['n']} had been overruled in part by a later decision (*Sternberg v. Johnston*, by "
+          "*America's Servicing Co. v. Schwartz-Tallard*). The app showed both without saying so. It leaves out decisions the model knows "
+          "were overruled, but nothing confirms that, so always check that a decision is still good law.", ""]
 
     P += ["## Cost and time", "", "![Time](charts/stage_time.png)", "", "![Cost](charts/stage_cost.png)", "",
           f"Measured from the provider's token counts on every call: {cost['tokens_per_case']['prompt']:,.0f} input and "
@@ -239,7 +251,7 @@ def main() -> None:
           f"{cost['llm_calls_per_case']:.1f} calls. Prices: ${price['prompt']:.2f} per million input tokens and "
           f"${price['completion']:.2f} per million output tokens. For Gemini 3.8 Flash that is an introductory price; Google lists "
           f"double from January 1, 2027. Web search fees are not included. The time chart comes from the run with {held['parallel_cases']} cases "
-          "at a time, when Google was limiting the request rate, so its bars are longer than normal use. Turning precedents off in the app saves "
+          "at a time. The precedent step normally also reads web results, so expect it to cost and take a little more than shown here. Turning precedents off in the app saves "
           f"${cost['per_stage_cost_usd_mean'].get('precedent', 0):.3f} per case.", ""]
 
     P += ["## Limits of this evaluation", "",
@@ -256,7 +268,7 @@ def main() -> None:
           "The changes were designed and chosen on the development cases only.",
           "- Each case ran once. Results move a little between runs.",
           "- Scenarios are short and mostly involve one clear federal issue. Real situations are messier.",
-          "- Nothing here measures whether the legal analysis is right.", "",
+          "- Nothing here measures whether the legal analysis is right. The precedents were reviewed by an AI, and only for 10 stories.", "",
           "Regenerate with `python -m evaluation.runners.build_results_md`. Metric definitions: "
           "[evaluation/README.md](../README.md).", ""]
     (RES / "README.md").write_text("\n".join(P))

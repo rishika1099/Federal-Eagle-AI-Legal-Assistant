@@ -268,7 +268,7 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
 
     except Exception as e:
         log_event("precedent.web_search_failed", {"error": repr(e)[:300]}, "warn")
-        return []
+        raise
 
 def search_precedents_cached(query: str) -> list[dict]:
     """Wrap raw search with the SQLite Tavily cache so identical queries return

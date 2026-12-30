@@ -6,7 +6,7 @@ word-for-word quote, and code confirms that the quote really is in the opinion.
 """
 import re
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Tuple
 
 from tasks.claim_check import quote_found
 from tools import caselaw_search_tool as local
@@ -62,21 +62,28 @@ Return JSON only: {{"fit": "direct|similar|none", "holding": "...", "quote": "..
 "name": "...", "outdated": ""}}"""
 
 
-def _candidates(citations: List[str], issue: str, facts: str) -> List[Dict]:
+def _candidates(citations: List[str], issue: str, facts: str) -> Tuple[List[Dict], bool]:
+    """Decisions from the saved opinions and the web, and whether the web search worked."""
+    def web_search(query: str) -> Optional[List[Dict]]:
+        try:
+            return search_precedents_cached(query)
+        except Exception:  # logged there; the saved opinions can still answer
+            return None
+
     queries = [f"{issue} {c} {court}" for c, court in zip(citations, ("circuit court opinion", "Supreme Court opinion"))]
     with ThreadPoolExecutor(3) as pool:
         opinions = pool.submit(local.search_opinions, citations, f"{issue} {facts}")
-        web = [hit for hits in pool.map(search_precedents_cached, queries or [issue]) for hit in hits]
+        pages = list(pool.map(web_search, queries or [issue]))
         found = opinions.result()
     seen = set()
-    for hit in web:
+    for hit in (hit for page in pages for hit in page or []):
         page = re.sub(r"^https?://[^/]+", "", hit["url"]).rstrip("/")  # courts serve the same file from several hosts
         if page not in seen and hit.get("text"):
             seen.add(page)
             found.append({"origin": "web", "name": hit["title"], "citation": "", "court": "", "year": "", "cites": [],
                           "url": hit["url"], "text": hit["text"],
                           "passage": f"{hit['snippet'][:500]} [...] {local.ruling_sentence(hit['text'])}"})
-    return found
+    return found, None not in pages
 
 
 def _court_year(case: Dict) -> str:
@@ -118,9 +125,11 @@ def find_precedents(user_input: str, intake: Dict, citations: List[str]) -> Dict
     from tools.reliability import generate_json
 
     issue = intake.get("primary_issue") or ""
-    found = _candidates(citations, issue, " ".join([intake.get("summary") or "", *(intake.get("key_facts") or [])]))
+    found, web_worked = _candidates(citations, issue, " ".join([intake.get("summary") or "", *(intake.get("key_facts") or [])]))
+    gap = [] if web_worked else ["The web search was not available, so only saved opinions were searched. For appeals courts "
+                                 "these end in early 2018, so newer decisions are missing."]
     if not found:
-        return {"precedents": [], "notes": ["No court decisions were found for this issue."]}
+        return {"precedents": [], "notes": ["No court decisions were found for this issue."] + gap}
     listing = "\n".join(
         f"[{i}] {c['name']} | {_court_year(c) or 'court not stated'} | {'cites ' + ', '.join(c['cites']) if c['cites'] else 'web result'}"
         f" | {c['passage'][:900]}" for i, c in enumerate(found, start=1))
@@ -134,4 +143,4 @@ def find_precedents(user_input: str, intake: Dict, citations: List[str]) -> Dict
     log_event("precedent.search", {"found": len(found), "picked": len(picks), "kept": len(read)})
     notes = ["Check that a decision is still good law before relying on it. Later courts may have changed or overruled it."]
     return {"precedents": read[:MAX_PRECEDENTS],
-            "notes": notes if read else ["No court decision was found that clearly answers this question."]}
+            "notes": (notes if read else ["No court decision was found that clearly answers this question."]) + gap}

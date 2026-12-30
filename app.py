@@ -485,7 +485,7 @@ if data:
                         st.write(f"- {n}")
         else:
             if notes:
-                with st.expander("Notes", expanded=False):
+                with st.expander("Notes", expanded=True):
                     for n in notes:
                         if str(n).strip():
                             st.write(f"- {n}")

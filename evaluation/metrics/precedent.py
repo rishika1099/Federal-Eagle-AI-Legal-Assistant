@@ -1,11 +1,6 @@
-"""Metrics for the legal precedent search agent.
+"""Metrics for the precedent step: confirmed quotes, trusted links, duplicates and court level.
 
-We can't verify holdings without a labeled corpus, so we evaluate:
-  - source-trust precision (URL whitelist)
-  - opinion vs non-opinion detection (regex on title/snippet/url)
-  - dedup correctness (no near-duplicate case names)
-  - court-tier breakdown (SCOTUS / Circuit / District / unknown)
-  - schema validity
+None of these says whether a decision is truly relevant. That needs a person reading it.
 """
 from __future__ import annotations
 

@@ -9,25 +9,22 @@ from tools.observability import log_event
 
 load_dotenv()
 
+# Only sites that publish opinions. Court websites mostly return filings, forms and jury instructions.
 LEGAL_SOURCES = [
-    "supremecourt.gov",
-    "uscourts.gov",
-    "law.cornell.edu",
     "courtlistener.com",
-    "justia.com",
     "law.justia.com",
-    "cases.justia.com",
-    "findlaw.com",
+    "supreme.justia.com",
+    "caselaw.findlaw.com",
 ]
+_NOT_FEDERAL_OPINION_RE = re.compile(r"storage\.courtlistener\.com|justia\.com/cases/(?!federal)|justia\.com/codes", re.IGNORECASE)
 
 # Strong "this is a case/opinion" markers
 _CASE_SIGNAL_RE = re.compile(
-    r"\bv\.\b|S\. Ct\.|F\.\d+d|F\. Supp\.|U\.S\.\s*\d+|WL\s*\d+|Fed\.\s*Appx\.",
+    r"\bvs?\.\s|S\. Ct\.|F\.\d+d|F\. Supp\.|U\.S\.\s*\d+|WL\s*\d+|Fed\.\s*Appx\.",
     re.IGNORECASE,
 )
 
 _CASE_TITLE_RE = re.compile(r"\bvs?\.?\s|\bin re\b|\bex parte\b|\bmatter of\b", re.IGNORECASE)
-_COURT_OPINION_FILE_RE = re.compile(r"uscourts\.gov/.*(?:opinions?|opinarch|opn)\b", re.IGNORECASE)
 MAX_TEXT_CHARS = 250_000
 
 # Usually NOT opinions (often commentary, journals, filings, etc.)
@@ -215,17 +212,12 @@ def search_legal_precedents_raw(query: str) -> list[dict]:
             if not _pdf_allowed(url, title, snippet):
                 continue
 
-            # Jury instructions and court manuals are not decisions. Courts often post opinions without the case name.
-            if not _CASE_TITLE_RE.search(title) and not _COURT_OPINION_FILE_RE.search(url):
+            # Filings, statutes, state courts and pages that do not name a case
+            if _NOT_FEDERAL_OPINION_RE.search(url) or not _CASE_TITLE_RE.search(title):
                 continue
 
             case_marker_hit = bool(_CASE_SIGNAL_RE.search(f"{title} {snippet}"))
             opinion_url_hint = _is_opinionish_url(url)
-
-            # If it doesn't look like a case AND doesn't look like an opinion URL, drop it
-            # (prevents index pages and generic “US Supreme Court cases” pages)
-            if not case_marker_hit and not opinion_url_hint:
-                continue
 
             score = 0
 
@@ -292,7 +284,7 @@ def search_precedents_cached(query: str) -> list[dict]:
     params = {
         "max": int(os.getenv("TAVILY_MAX_RESULTS", "10")),
         "depth": os.getenv("TAVILY_SEARCH_DEPTH", "advanced"),
-        "filter": 4,  # raise when the filtering above changes, so old cached lists are not reused
+        "filter": 6,  # raise when the filtering above changes, so old cached lists are not reused
     }
     hit = cache.get(query, params)
     if hit is not None:

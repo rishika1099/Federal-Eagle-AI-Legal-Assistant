@@ -32,7 +32,8 @@ Labels outside `doj.json` were written by AI models. Every held-out citation was
 | Drafter | schema, format | Required structure and plain-text draft rules. |
 | Drafter | LLM judge: `faithfulness` | "Why relevant" claims follow from the facts and statute text. |
 | Drafter | LLM judge: `specific`, `needless_doubt` | The claim ties a stated fact to a specific rule, and does not question something the facts already settle or a side issue. These stop `faithfulness` from being won with vague wording. |
-| Precedent | trusted source, opinion page | URL and title checks only. Holdings are not verified. |
+| Precedent | `with_confirmed_quote`, trusted source | Code found the quoted ruling word for word in the opinion, and the link is a known legal site. |
+| Precedent | `same_legal_question` | Share the model marked as deciding the same question, rather than only similar conduct. |
 | Judge | `judge_model` | An OpenAI model grades the Gemini pipeline, because a model tends to be lenient with its own family. Set with `FEDERAL_EAGLE_JUDGE_MODEL`. |
 | Cost | tokens, dollars, seconds | Provider token counts on every call and measured stage times. No estimates. |
 

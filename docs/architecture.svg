@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-labelledby="federal-eagle-ai-legal-assistant-title federal-eagle-ai-legal-assistant-desc">
 <title id="federal-eagle-ai-legal-assistant-title">Federal Eagle architecture</title>
-<desc id="federal-eagle-ai-legal-assistant-desc">Intake turns the story into facts and five to ten search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Three jobs then run at the same time: a legal analysis, a draft document, and an optional precedent search on trusted legal sites. A claim check requires an exact quote for every statement in the analysis, and plain code confirms each quote. The Streamlit app shows the finished report. A background worker saves every step, so an interrupted run continues where it stopped.</desc>
+<desc id="federal-eagle-ai-legal-assistant-desc">Intake turns the story into facts and five to ten search queries. Statute search looks through the full U.S. Code by meaning, keywords and citation, then reranks the results. Three jobs then run at the same time: a legal analysis, a draft document, and an optional search for court precedents on trusted legal sites. A claim check requires an exact quote for every statement in the analysis, and plain code confirms each quote. The Streamlit app shows the finished report. A background worker saves every step, so an interrupted run continues where it stopped.</desc>
 <defs>
 <marker id="federal-eagle-ai-legal-assistant-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6f6a62"/></marker>
 <marker id="federal-eagle-ai-legal-assistant-link" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3f6c8c"/></marker>
@@ -51,10 +51,10 @@
 <text x="612" y="166" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Draft document</text>
 <text x="612" y="180" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">memo or letter</text>
 <rect x="600" y="216" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
-<rect x="612" y="226" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
-<text x="616" y="235" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">AGENT 4</text>
+<rect x="612" y="226" width="40" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="235" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SEARCH</text>
 <text x="612" y="254" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find precedents</text>
-<text x="612" y="268" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">optional, up to 3</text>
+<text x="612" y="268" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">quotes confirmed</text>
 <rect x="792" y="44" width="144" height="64" rx="6" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
 <rect x="804" y="54" width="92" height="12" rx="2" fill="none" stroke="#b5543a" stroke-width="0.8"/>
 <text x="808" y="63" fill="#b5543a" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">LLM + PLAIN CODE</text>
@@ -71,10 +71,10 @@
 <text x="420" y="358" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">U.S. Code sections</text>
 <text x="420" y="372" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">53 titles + keywords</text>
 <rect x="600" y="320" width="144" height="64" rx="6" fill="#fffdf9" stroke="#3f6c8c" stroke-width="1"/>
-<rect x="612" y="330" width="40" height="12" rx="2" fill="none" stroke="#3f6c8c" stroke-width="0.8"/>
-<text x="616" y="339" fill="#3f6c8c" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">TAVILY</text>
-<text x="612" y="358" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Legal websites</text>
-<text x="612" y="372" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">trusted sites only</text>
+<rect x="612" y="330" width="86" height="12" rx="2" fill="none" stroke="#3f6c8c" stroke-width="0.8"/>
+<text x="616" y="339" fill="#3f6c8c" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SQLITE + TAVILY</text>
+<text x="612" y="358" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Court opinions</text>
+<text x="612" y="372" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">saved + trusted web</text>
 <line x1="24" y1="414" x2="936" y2="414" stroke="rgba(30,28,25,0.12)" stroke-width="0.8"/>
 <rect x="24" y="430" width="16" height="10" rx="2" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
 <text x="48" y="438" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">FOCAL: THE CLAIM CHECK</text>

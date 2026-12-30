@@ -126,7 +126,7 @@ def main() -> None:
     full, real = ret["heldout"]["full_system"], ret["doj_test"]["full_system"]
     P = ["# Federal Eagle: evaluation results", ""]
     P += [f"Model: `{held['model']}`. Run date: {held['date']}. Search covers the full U.S. Code "
-          "(53 titles, 50,819 sections in force).", ""]
+          "(53 titles, 51,015 sections in force, through Public Law 119-162).", ""]
     P += ["## Headline: finding the right statute", "",
           table(["Search", f"Real cases ({real['n_cases']})", f"AI-written cases ({full['n_cases']})"], [
               ["Expected statute ranked first", pct_ci(real, "primary_hit@1"), pct_ci(full, "primary_hit@1")],
@@ -228,8 +228,10 @@ def main() -> None:
     P += ["## Precedents", "", table(["Check", "Result"], [
         ["Cases with at least one precedent", f"{prec['cases_with_precedents']} of {n}"],
         ["Links on trusted legal sites", pct(prec["trusted_source_precision"])],
-        ["Links that look like court opinions", pct(prec["opinion_page_precision"])]]), "",
-        "Nobody has checked whether the holdings are described correctly. Search results also change over time.", ""]
+        ["Rulings backed by a quote that code found in the opinion", pct(prec["with_confirmed_quote"])],
+        ["Decide the same legal question (the rest: similar conduct)", pct(prec["same_legal_question"])],
+        ["Found in the saved court opinions (the rest: web)", pct(prec["from_local_opinions"])]]), "",
+        "PRECEDENT_REVIEW", ""]
 
     P += ["## Cost and time", "", "![Time](charts/stage_time.png)", "", "![Cost](charts/stage_cost.png)", "",
           f"Measured from the provider's token counts on every call: {cost['tokens_per_case']['prompt']:,.0f} input and "
